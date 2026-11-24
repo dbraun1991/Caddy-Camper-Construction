@@ -4,7 +4,7 @@ Status: **Accepted** (2026-11-17). Related: [ADR 0004](0004-static-scene-graph-w
 (scene graph of the 3D tab, unchanged), [ADR 0015](0015-shared-model-data-for-viewer-and-drawings.md)
 (one model), [ADR 0024](0024-cnc-drawer-boxes-finger-joints-and-lightening-windows.md)
 (drawer boards), [ADR 0030](0030-telescopic-rail-visualization.md) (runners).
-Idea: [docs/ideas/05](../ideas/05-explosionsansicht.md).
+Idea: [docs/ideas/0005](../ideas/0005-explosionsansicht.md).
 
 ## Context
 

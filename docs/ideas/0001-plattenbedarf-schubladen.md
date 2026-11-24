@@ -1,6 +1,10 @@
-# Idee: Plattenbedarf für den CNC-Auftrag Schubladen + C1–C3
+# 0001: Plattenbedarf für den CNC-Auftrag Schubladen + C1–C3
 
-Status: umgesetzt 2026-11-17 → [ADR 0033](../adrs/0033-plate-count-estimate-shop-nests.md) · notiert 2026-11-17
+Status: Umgesetzt · Value: – · Stand: 2026-11-24
+Quelle: übernommen aus `docs/ideas/01-plattenbedarf-schubladen.md` am 2026-11-24 (alter Status: umgesetzt 2026-11-17 → [ADR 0033](../adrs/0033-plate-count-estimate-shop-nests.md) · notiert 2026-11-17)
+Berührt: –
+Konflikte: –
+Hängt ab von: –
 
 ## Frage
 

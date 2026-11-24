@@ -4,7 +4,7 @@ Status: **Accepted** (2026-11-17). Related: [ADR 0023](0023-cnc-dxf-export-with-
 (DXF layers), [ADR 0024](0024-cnc-drawer-boxes-finger-joints-and-lightening-windows.md),
 [ADR 0026](0026-windows-for-outer-drawers-hole-grid-for-middle-drawer.md),
 [ADR 0027](0027-no-drawer-front-panels-box-front-with-grip-cut-out.md) (windows,
-hole grid, grip). Idea: [docs/ideas/03](../ideas/03-kanten-abrunden.md).
+hole grid, grip). Idea: [docs/ideas/0003](../ideas/0003-kanten-abrunden.md).
 
 ## Context
 

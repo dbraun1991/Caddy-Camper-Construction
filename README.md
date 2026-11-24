@@ -277,3 +277,23 @@ Bewusst offen gelassen (keine Entscheidung nötig, um weiterzubauen):
 - Zuladung im Zulassungsschein prüfen (Feld F.1 − Leergewicht) — siehe [Hinweise-Sommernutzung.md §2](./Hinweise-Sommernutzung.md#2--zulassung--stvzo-serienfahrzeug-bleibt-verkehrssicher)
 - 12V-Anschluss / Beleuchtung
 - Belüftung / Feuchteschutz Unterbau — nur für Nutzung außerhalb des Sommers relevant, siehe [Hinweise-Sommernutzung.md](./Hinweise-Sommernutzung.md)
+
+## Ideen und Runner
+
+Neue Ideen landen als nummerierte Dateien in [docs/ideas/](docs/ideas/README.md). Eine zweite
+Claude-Code-Sitzung, der **Runner**, setzt Ideen mit Status `Agent Ready` nacheinander um, die mit dem
+höchsten Value zuerst ([ADR 0038](docs/adrs/0038-idea-backlog-with-runner-agent.md)):
+
+```sh
+cd ~/code/devland/Caddy-Camper-Construction
+claude
+> /runner            # ein Lauf
+> /loop 2h /runner   # über Nacht alle zwei Stunden
+```
+
+- Die Hauptsitzung (das normale Gespräch) legt Ideen ab, schreibt Akzeptanzkriterien, vergibt Value
+  und `Agent Ready`, fragt bei Unklarem und schreibt selbst keinen Code ([ADR 0039](docs/adrs/0039-main-session-directs-the-backlog.md)).
+- Der Runner entscheidet nichts und schreibt keine ADRs; bei offenen Fragen setzt er `Klärung nötig`.
+  Er beginnt eine neue Idee nur, solange die Auslastung unter 80 % (5 h) und 60 % (Woche) liegt.
+- Jede umgesetzte Idee wird ein eigener git-Commit; **pushen machst du.**
+- Protokoll: [docs/ideas/RUNNER.md](docs/ideas/RUNNER.md) (in allen devland-Projekten gleich).

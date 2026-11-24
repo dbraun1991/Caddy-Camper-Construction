@@ -4,3 +4,6 @@ docs/zeichnungen/**/*.png
 
 # Persönliche Einkaufsübersicht
 eingekauft-liste.md
+
+# Runner: usage + per-idea backup (docs/ideas/RUNNER.md)
+.runner/

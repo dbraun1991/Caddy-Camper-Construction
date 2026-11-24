@@ -1,6 +1,10 @@
-# Idee: Explosionsansicht als eigener Reiter
+# 0005: Explosionsansicht als eigener Reiter
 
-Status: umgesetzt 2026-11-17 → [ADR 0036](../adrs/0036-exploded-view-tab.md) · notiert 2026-11-17
+Status: Umgesetzt · Value: – · Stand: 2026-11-24
+Quelle: übernommen aus `docs/ideas/05-explosionsansicht.md` am 2026-11-24 (alter Status: umgesetzt 2026-11-17 → [ADR 0036](../adrs/0036-exploded-view-tab.md) · notiert 2026-11-17)
+Berührt: –
+Konflikte: –
+Hängt ab von: –
 
 ## Wunsch (Bauherr)
 

@@ -5,7 +5,7 @@ until the builder has checked which drill bits they own. Related:
 [ADR 0019](0019-hinged-sleeping-boards-fold-onto-the-corpus.md) (hinged boards),
 [ADR 0032](0032-lightening-the-corpus-boards-hole-grid-or-windows.md) (lightening,
 open; `T1`, `F1/F2` stay solid *for weight*). Idea:
-[docs/ideas/04](../ideas/04-lueftungsloecher-liegeflaeche.md).
+[docs/ideas/0004](../ideas/0004-lueftungsloecher-liegeflaeche.md).
 
 ## Context
 

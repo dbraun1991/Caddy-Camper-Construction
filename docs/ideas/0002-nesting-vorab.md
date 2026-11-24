@@ -1,6 +1,10 @@
-# Idee: Teile selbst auf der Platte anordnen (Nesting)?
+# 0002: Teile selbst auf der Platte anordnen (Nesting)?
 
-Status: umgesetzt 2026-11-17 → [ADR 0033](../adrs/0033-plate-count-estimate-shop-nests.md) · notiert 2026-11-17 (Vorgänger-Notiz in AGENTS.md vom 2026-11-15)
+Status: Umgesetzt · Value: – · Stand: 2026-11-24
+Quelle: übernommen aus `docs/ideas/02-nesting-vorab.md` am 2026-11-24 (alter Status: umgesetzt 2026-11-17 → [ADR 0033](../adrs/0033-plate-count-estimate-shop-nests.md) · notiert 2026-11-17 (Vorgänger-Notiz in AGENTS.md vom 2026-11-15))
+Berührt: –
+Konflikte: –
+Hängt ab von: –
 
 ## Frage
 

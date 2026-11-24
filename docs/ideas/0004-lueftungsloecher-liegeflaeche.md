@@ -1,6 +1,10 @@
-# Idee: Lüftungslöcher in F1, F2 und T1 (Matratzenbelüftung)
+# 0004: Lüftungslöcher in F1, F2 und T1 (Matratzenbelüftung)
 
-Status: umgesetzt 2026-11-17 → [ADR 0035](../adrs/0035-ventilation-holes-in-the-sleeping-boards.md) (Ø/Raster noch Annahme) · notiert 2026-11-17
+Status: Umgesetzt · Value: – · Stand: 2026-11-24
+Quelle: übernommen aus `docs/ideas/04-lueftungsloecher-liegeflaeche.md` am 2026-11-24 (alter Status: umgesetzt 2026-11-17 → [ADR 0035](../adrs/0035-ventilation-holes-in-the-sleeping-boards.md) (Ø/Raster noch Annahme) · notiert 2026-11-17)
+Berührt: –
+Konflikte: –
+Hängt ab von: –
 
 ## Frage
 

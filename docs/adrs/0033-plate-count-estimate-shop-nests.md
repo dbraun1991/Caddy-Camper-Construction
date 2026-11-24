@@ -2,8 +2,8 @@
 
 Status: **Accepted** (2026-11-17). Related: [ADR 0023](0023-cnc-dxf-export-with-dogbones.md)
 (CNC export), [ADR 0024](0024-cnc-drawer-boxes-finger-joints-and-lightening-windows.md)
-(drawer job). Idea: [docs/ideas/01](../ideas/01-plattenbedarf-schubladen.md),
-[02](../ideas/02-nesting-vorab.md).
+(drawer job). Idea: [docs/ideas/0001](../ideas/0001-plattenbedarf-schubladen.md),
+[0002](../ideas/0002-nesting-vorab.md).
 
 ## Context
 
