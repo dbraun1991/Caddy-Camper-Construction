@@ -687,6 +687,7 @@
     var x = sx * (CAW / 4 + 20);
     shell(seatW, seatH, seatD, x, seatY + seatH / 2, zFront + seatD / 2);
     shell(seatW, cushH, cushD, x, seatY + cushH / 2, zFront + seatD + cushD / 2);
+    shell(seatW - 60, seatY, seatD + cushD - 60, x, seatY / 2, zFront + (seatD + cushD) / 2);   // Unterbau bis zum Ladeboden (Platzhalter)
   });
 
   // Lade-Referenzebene im Kofferraum (y = 0): dünne Platte, auf der der Unterbau startet
@@ -720,19 +721,24 @@
   var mRearSeat = new THREE.MeshLambertMaterial({ color: 0x5F6B7A, transparent: true, opacity: 0.75, depthWrite: false });
   var rearSeatsG = new THREE.Group();
   caddyG.add(rearSeatsG);
-  var rsTop = FZ.ruecksitzlehne_hoehe, rsBackH = 80;   // 310 mm nachgemessen → 10 mm Spalt unter F1 (List_of_Materials.md §H4)
+  // Gemessen: rsTop (310 mm → 10 mm Spalt unter F1, List_of_Materials.md §H4) und lzB (Rückseite der Lehne).
+  // Alle übrigen Sitzmaße sind Platzhalter (2026-12-02 keine Quelle gefunden), je Maß eine Größe für beide Stellungen.
+  var rsTop = FZ.ruecksitzlehne_hoehe, lzB = FZ.ladetiefe_min;
+  var lehneD = 80, rsBreite = CAW - 40, sitzH = rsTop - lehneD, lehneH = sitzH + 520;   // Lehnendicke, Breite, Oberkanten Sitzfläche / Lehne
+  var sitzD = lehneD + 500;                                  // Sitzfläche samt Streifen unter der hochgeklappten Lehne
+  var auflageZ = UD + LF1;                                   // Ende der umgeklappten Lehne = Auflage unter F1
+  var kopfH = 180;
   var rsFlach = new THREE.Group(), rsHoch = new THREE.Group();
   rearSeatsG.add(rsFlach, rsHoch);
-  wireframe(box(CAW - 40, rsTop - rsBackH, LF1, mRearSeat, 0, (rsTop - rsBackH) / 2, UD + LF1 / 2, rsFlach), 0x2E3640); // Sitzfläche/Unterbau
-  wireframe(box(CAW - 40, rsBackH, LF1, mRearSeat, 0, rsTop - rsBackH / 2, UD + LF1 / 2, rsFlach), 0x2E3640);           // umgeklappte Lehne
-  // Hochgeklappt (3 Sitzplätze): Lehne steht an der gemessenen Ladetiefe, Sitzfläche davor.
-  // Platzhaltermaße — nur die Lage der Lehnenrückseite (Ladetiefe 920 mm) ist nachgemessen.
-  var lzB = FZ.ladetiefe_min, lehneD = 90, sitzD = 500;
-  var sitzH = rsTop - rsBackH, lehneH = sitzH + 520;   // Sitzfläche gleich hoch wie umgeklappt (230 mm); Lehne 520 mm darüber (Platzhalter)
-  wireframe(box(CAW - 40, lehneH, lehneD, mRearSeat, 0, lehneH / 2, lzB + lehneD / 2, rsHoch), 0x2E3640);              // Lehne
-  wireframe(box(CAW - 40, sitzH, sitzD, mRearSeat, 0, sitzH / 2, lzB + lehneD + sitzD / 2, rsHoch), 0x2E3640);         // Sitzfläche
-  [-1, 0, 1].forEach(function (i) {                                                                                       // Kopfstützen
-    wireframe(box(220, 180, 70, mRearSeat, i * (CAW / 3), lehneH + 120, lzB + 35, rsHoch), 0x2E3640);
+  [rsFlach, rsHoch].forEach(function (g) {                                                                               // Sitzfläche/Unterbau, in beiden Stellungen gleich
+    wireframe(box(rsBreite, sitzH, sitzD, mRearSeat, 0, sitzH / 2, lzB + sitzD / 2, g), 0x2E3640);
+  });
+  // Umgeklappt: länger gezeichnet als hochgeklappt (680 statt 520 mm), weil F1 bis z = 1600 aufliegt
+  wireframe(box(rsBreite, lehneD, auflageZ - lzB, mRearSeat, 0, rsTop - lehneD / 2, (lzB + auflageZ) / 2, rsFlach), 0x2E3640);
+  // Hochgeklappt (3 Sitzplätze): Lehne steht an der gemessenen Ladetiefe auf der Sitzfläche, Kopfstützen direkt darauf
+  wireframe(box(rsBreite, lehneH - sitzH, lehneD, mRearSeat, 0, (sitzH + lehneH) / 2, lzB + lehneD / 2, rsHoch), 0x2E3640);
+  [-1, 0, 1].forEach(function (i) {
+    wireframe(box(220, kopfH, 70, mRearSeat, i * (CAW / 3), lehneH + kopfH / 2, lzB + 35, rsHoch), 0x2E3640);
   });
   rsHoch.visible = false;
   // Heckklappe, immer geöffnet: Scharnier an der Dachhinterkante, ca. 15° über der Waagerechten
@@ -951,7 +957,8 @@
   };
 
   window.toggleRearSeats = function () {
-    var folge = ['umgeklappt', 'hochgeklappt', 'ausgebaut'];
+    // Hochgeklappt nur in den Fahrmodi (ADR 0019): sonst liegt F1 dort, wo die Lehne steht
+    var folge = modus === 'fahren1' || modus === 'fahren2' ? ['umgeklappt', 'hochgeklappt', 'ausgebaut'] : ['umgeklappt', 'ausgebaut'];
     setRuecksitze(folge[(folge.indexOf(rsZustand) + 1) % folge.length]);
   };
 

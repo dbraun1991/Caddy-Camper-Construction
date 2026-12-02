@@ -1,6 +1,6 @@
 # 0011: Sitze im Viewer auf Plausibilität prüfen und korrigieren
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-02
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-02
 Quelle: Auftrag 2026-12-02 („nochmal checken, was auffällt, fixen“)
 Berührt: index.html
 Konflikte: –
@@ -38,3 +38,39 @@ Auffälliges gleich zu korrigieren, im Rahmen der Regeln unten. Schon aufgefalle
 ## Offene Fragen
 
 ## Umsetzung
+
+Runner, 2026-12-02. Geändert: `index.html`. Maße in mm, z = Abstand vom Heck.
+
+### Funde
+
+| Fund | vorher | nachher | Grund | Stand |
+|---|---|---|---|---|
+| Sitzfläche hinten, Lage und Tiefe | umgeklappt z 900–1600, hochgeklappt z 1010–1510 | beide z 920–1500 | gleiches Teil | behoben |
+| Lehne hinten, Dicke | umgeklappt 80, hochgeklappt 90 | beide 80 | gleiches Teil; 80 ergibt mit 230 die gemessenen 310 | behoben |
+| Breite von Lehne und Sitzfläche | zweimal einzeln berechnet | eine gemeinsame Größe, weiter 1090 | gleiches Teil | behoben |
+| Hochgeklappte Lehne | ging bis zum Ladeboden | steht auf der Sitzfläche (230–750) | Sitzfläche liegt jetzt auch darunter | behoben |
+| Umgeklappte Lehne, hinteres Ende | z 900 | z 920 | gemessene Ladetiefe | behoben |
+| Umgeklappte Lehne, Länge | 700 | 680, hochgeklappt 520 | F1 braucht die Auflage bis z 1600 | gelassen |
+| Kopfstützen hinten | schweben 30 über der Lehne, enden bei 960 | sitzen auf der Lehne, enden bei 930 | Spalt | behoben |
+| Kopfstützen hinten höher als vorn | 110 | 80 | Platzhalter, keine Quelle | gelassen |
+| Vordersitze | schweben 150 | Unterbau bis zum Ladeboden | schwebten | behoben |
+| Knopf „Rücksitze“ im Schlaf-, Bank- und Packmodus | Lehne ging durch F1 und Matratze | Knopf überspringt „hochgeklappt“ | F1 liegt dort | behoben |
+
+### Quellen
+
+- Höhe der umgeklappten Bank: rund 320 ([Forum, Nutzerangabe zum Caddy 3 Maxi](https://www.hochdachkombi.de/threads/unterschied-hoehe-umgelegter-ruecksitzbank-caddy-3-4.18814/), im Suchergebnis gelesen, Seite nicht geöffnet). Passt zu den gemessenen 310.
+- Sitztiefe, Lehnenhöhe, Lehnendicke, Sitzbreite, Kopfstützen, alle Vordersitzmaße: **keine Quelle** in drei Suchen. Deshalb gelassen.
+
+### Kriterien
+
+1. Feste Werte und `modell/` unverändert.
+2. Gemeinsame Größen für beide Stellungen. Einzige Abweichung: Länge der umgeklappten Lehne (siehe Tabelle).
+3. Überschneidungen in einer Prüfkopie berechnet: fünf Modi, alle erreichbaren Stellungen des Knopfs, 0 Treffer. Spalt unter F1 bleibt 10.
+4. Siehe „Quellen“.
+5. Kommentare nennen gemessene Werte und Platzhalter.
+6. Alle fünf Modi in Chrome (ohne sichtbares Fenster) von hinten und von der Seite angesehen. Keine Konsolenfehler. Der neue Unterbau der Vordersitze ist auf den Bildern hinter der Hülle kaum zu sehen; seine Lage ist nur berechnet.
+7. Keine Frage offen: kein fester Wert musste geändert werden.
+
+Für die Hauptsitzung: Der Knopf verhält sich anders. Die README nennt alle drei Stellungen ohne diese Einschränkung.
+
+Test: `python3 modell/modell.py` läuft, weiterhin 0 Überschneidungen.
