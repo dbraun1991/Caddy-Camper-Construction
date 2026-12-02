@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0011](0011-sitze-plausibilitaet.md) | Sitze im Viewer auf Plausibilität prüfen und korrigieren | 7 | – |
 
 ## In Arbeit
 
