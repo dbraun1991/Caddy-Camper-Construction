@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0010](0010-ruecksitz-hoehe-fahrmodus.md) | Rücksitze im Viewer: Sitzfläche immer gleich hoch | 6 | – |
 
 ## In Arbeit
 
