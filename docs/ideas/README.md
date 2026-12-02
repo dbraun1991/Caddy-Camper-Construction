@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0008](0008-makerspace-karte-osm-sperre.md) | Makerspace-Karte: OSM-Sperre „Access blocked“ prüfen und lösen | 9 | `makerspaces/` ist nicht in git: Dateien sichern |
 
 ## In Arbeit
 
