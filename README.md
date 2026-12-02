@@ -18,6 +18,7 @@ modell/cnc.py               — CNC-Dateien (DXF) + Auftrag für den Fräs-Diens
 List_of_Materials.md        — Holzteile, Schienen, Befestigungsmaterial, Verbindungstechnik
 Einkaufsliste.md            — Einkaufsliste, Preise und Gesamtbudget
 Hinweise-Sommernutzung.md   — Rechtliches, Zuladung, Lüftung, Sicht-/Insektenschutz (Sommerbetrieb)
+makerspaces/index.html      — Makerspaces mit CNC-Fräse um Duisburg: Liste + OpenStreetMap-Karte mit Filtern (nur lokal, nicht in git)
 README.md
 docs/adrs/                   — Architecture Decision Records
 docs/pics/                   — Screenshots des Viewers

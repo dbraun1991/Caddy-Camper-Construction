@@ -48,6 +48,9 @@ docs/zeichnungen/          — generated drawings, one folder per `eckausbildung
 docs/cnc/                  — generated DXF + AUFTRAG.md + vorschau/*.svg per variant and for the
                               drawer boxes (docs/cnc/schubladen/, ADR 0024),
                               cnc.js (parts + notes for the viewer tab, via <script src>)
+makerspaces/               — standalone page: makerspaces with CNC routers, list + Leaflet/OSM map (ADR 0040), local only (gitignored);
+                              leaflet/ is a vendored copy. `daten.js` mirrors the table in `Einkaufsliste.md` §1:
+                              always change both together
 ```
 
 There are no tests or linter. "Running" the project means opening `index.html` in

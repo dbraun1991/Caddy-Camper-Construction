@@ -1,6 +1,6 @@
 # 0007: Lokale HTML-Seite: Makerspaces als Liste und OpenStreetMap-Karte
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-02
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-02
 Quelle: Diktat 2026-12-02
 Berührt: makerspaces/ (neu: index.html, daten.js, karte.js, stil.css, leaflet/), README.md, AGENTS.md, Einkaufsliste.md
 Konflikte: –
@@ -46,4 +46,25 @@ Entscheidung: [ADR 0040](../adrs/0040-makerspace-map-page-leaflet-osm.md).
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-02.
+
+- `makerspaces/`: `index.html`, `daten.js` (16 Orte), `karte.js`, `stil.css`, `leaflet/` (1.9.4 mit Lizenz). **Nicht im Commit:** Commit `53ceb08` hat den Ordner während des Laufs auf „nur lokal“ gesetzt. Die Links in README und Einkaufsliste gehen deshalb nur lokal.
+- `README.md`, `AGENTS.md`, `Einkaufsliste.md`: Verweise. In der Tabelle fünf Entfernungen um 1–2 km berichtigt (genauere Koordinaten).
+
+Test: `python3 modell/modell.py` läuft, weiterhin 0 Überschneidungen. Seite in Chrome und Firefox geprüft (ohne Fenster, per Skript und Bildschirmfoto).
+
+Kriterien:
+
+1. Ordner ohne Build, npm und CDN.
+2. 13 + 2 + 1 Orte. GarageLab/Maschinendorf: gleiche Adresse, ein Eintrag.
+3. Adressen von Betreiberseiten, Kamp-Lintfort und Krefeld (Straße) als „Hinweis“. Alle Koordinaten gefunden, „Lage ungefähr“ nicht nötig.
+4. Breit 1400 px und schmal 420 px angesehen.
+5. Alle Felder da. Namen nur für Bochum und Kamp-Lintfort (dort als Kontakt genannt).
+6. Pins, Kreise, Haus, Legende (schmal eingeklappt) gesehen; Mausrad erst nach Klick: getestet.
+7. Klick auf Pin und Eintrag sowie Leertaste auf dem Pin getestet. Enter: nicht eigens getestet (Leaflet-Standard).
+8. Suche, Entfernung, Zugang (Mitglieder), Fläche (ja), leeres Ergebnis, Zurücksetzen und alle Einschätzungen getestet. Die Urbanisten erscheinen nur bei Zugang „alle“, weil keine der drei Stufen stimmt.
+9. Ergebnis `file://`: Chrome lädt die Kacheln, Firefox bekommt von OSM „Access blocked“. Die Sperre ist im Skript nicht erkennbar, deshalb steht der Hinweis bei `file://` immer da. Über lokalen Server laden beide Browser. Ohne Kacheln: Liste und Pins gehen, Hinweis erscheint.
+10. Text steht auf der Seite, niemand kontaktiert.
+11. Erledigt, Viewer und Modell unverändert.
+
+Nicht geprüft: Safari und echte Telefone.
