@@ -1,6 +1,6 @@
 # 0009: Anfragetext für das Anmeldeformular des HRW FabLab
 
-Status: Agent Ready · Value: 9 · Stand: 2026-12-02
+Status: Umgesetzt · Value: 9 · Stand: 2026-12-02
 Quelle: Auftrag 2026-12-02
 Berührt: makerspace-anfrage.txt (neu, nicht in git)
 Konflikte: –
@@ -46,3 +46,27 @@ Gelesen am 2026-12-02 (Anmeldung, offener Abend, FAQ, Geräte):
 ## Offene Fragen
 
 ## Umsetzung
+
+Runner, 2026-12-02.
+
+**Neu:** `makerspace-anfrage.txt` (nur lokal, nicht im Commit). Die Vorlage ist unverändert (Prüfsumme verglichen).
+
+### Zahlen
+
+- **Geprüft in `AUFTRAG.md`:** 24 Teile, längstes 870 mm, Birke-Multiplex 18 und 12 mm, Fräser Ø 6 mm, DXF 1:1 in mm, ein Layer je Bearbeitung, Dogbones, R2 optional, Haltestege fehlen.
+- **Geprüft in `PLATTENOPTIMUM.md`:** 3 Platten 18 mm und 1 Platte 12 mm, je 900 × 1250 mm.
+- **Abweichungen:** keine.
+- **Nicht geprüft** (steht dort nicht, aus der Vorlage): ca. 67 m Fräsweg in 18 mm, ca. 8 m in 12 mm, ca. 32 m Kantenbruch.
+
+### Kriterien
+
+1. Datei im Hauptordner, UTF-8, deutsch, „ihr“-Form: gelesen.
+2. Ausfüllhilfe und getrennter Text: 1533 Zeichen, mit Telefonnummer.
+3. Reihenfolge Vorhaben, Umfang, Fragen. Nach Urbanisten, High-Z, 1:1-Betreuung und Spende gesucht: nicht enthalten.
+4. Alle Angaben da. Telefonnummer und Gruß unverändert aus der Vorlage. Die Zahl der Fenster und Löcher fehlt, weil die Fräsmeter kurz sein sollten.
+5. Sieben nummerierte Fragen mit allen geforderten Punkten.
+6. Satz zur Dokumentation enthalten.
+7. Siehe „Zahlen“.
+8. Nichts ausgefüllt, nichts abgesendet, niemanden kontaktiert.
+
+Test: `python3 modell/modell.py` läuft, weiterhin 0 Überschneidungen.
