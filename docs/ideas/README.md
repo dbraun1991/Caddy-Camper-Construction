@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0006](0006-makerspaces-cnc-umkreis-duisburg.md) | Makerspaces mit CNC-Fräse im Umkreis von 100 km um Duisburg | 8 | Recherche |
 
 ## In Arbeit
 
