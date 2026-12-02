@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0009](0009-anfrage-hrw-fablab.md) | Anfragetext für das Anmeldeformular des HRW FabLab | 9 | nur lokal, enthält Telefonnummer |
 
 ## In Arbeit
 
