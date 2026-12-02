@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0010](0010-ruecksitz-hoehe-fahrmodus.md) | Rücksitze im Viewer: Sitzfläche immer gleich hoch | 6 | – |
 
 ## In Arbeit
 
@@ -96,6 +95,7 @@ flowchart TD
 | [0007](0007-makerspace-karte-html.md) | Lokale HTML-Seite: Makerspaces als Liste und OpenStreetMap-Karte | 8 | 2026-12-02 · `makerspaces/` (nur lokal) |
 | [0008](0008-makerspace-karte-osm-sperre.md) | Makerspace-Karte: OSM-Sperre „Access blocked“ prüfen und lösen | 9 | 2026-12-02 · Start mit `makerspaces/starten.sh` |
 | [0009](0009-anfrage-hrw-fablab.md) | Anfragetext für das Anmeldeformular des HRW FabLab | 9 | 2026-12-02 · `makerspace-anfrage.txt` (nur lokal) |
+| [0010](0010-ruecksitz-hoehe-fahrmodus.md) | Rücksitze im Viewer: Sitzfläche immer gleich hoch | 6 | 2026-12-02 · Sitzfläche immer 230 mm |
 
 ## Verworfen
 

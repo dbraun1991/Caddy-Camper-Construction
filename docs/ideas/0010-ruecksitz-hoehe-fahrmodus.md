@@ -1,6 +1,6 @@
 # 0010: Rücksitze im Viewer: Sitzfläche immer gleich hoch
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-02
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-02
 Quelle: Auftrag 2026-12-02
 Berührt: index.html
 Konflikte: –
@@ -28,3 +28,33 @@ Rest sind Platzhalter (ADR 0010, ADR 0019). Die Höhe der Lehne (950 mm ab Ladeb
 ## Offene Fragen
 
 ## Umsetzung
+
+Runner, 2026-12-02.
+
+**Geändert:** `index.html`. Die Höhe der hochgeklappten Sitzfläche wird jetzt aus `rsTop - rsBackH` berechnet. Die Lehne ist
+520 mm höher, die Kopfstützen hängen an der Lehne.
+
+### Höhen (Oberkante in mm über dem Ladeboden)
+
+| Teil | vorher | nachher |
+|---|---|---|
+| Rücksitz, Sitzfläche umgeklappt | 230 | 230 |
+| Rücksitz, Sitzfläche hochgeklappt | 430 | 230 |
+| Rücksitz, Lehne hochgeklappt | 950 | 750 |
+| Rücksitz, Kopfstützen hochgeklappt | 1160 | 960 |
+| Vordersitz, Sitzfläche | 250 | 250 |
+| Vordersitz, Lehne mit Kopfstütze | 850 | 850 |
+| Dach | 1200 | 1200 |
+
+Es passt zusammen: Die Sitzflächen vorn und hinten liegen nur 20 mm auseinander, und unter dem Dach bleiben 240 mm frei.
+Auffällig, nicht geändert: Die Kopfstützen hinten sind 110 mm höher als die vorn. Fast alle Werte sind Platzhalter.
+
+### Kriterien
+
+1. Sitzfläche 230 mm aus derselben Größe. `modell/` unverändert.
+2. Lehne 750, Kopfstützen 960 mm. Der Kommentar nennt sie weiter Platzhalter.
+3. Nur die eine Zeile mit Höhen und Tiefen geändert (git diff).
+4. Siehe Tabelle.
+5. Chrome ohne sichtbares Fenster: Schlafmodus, Fahrmodus 1 und 2 sowie alle drei Stellungen des Knopfs von hinten und von der Seite fotografiert, die wichtigsten Bilder angesehen. Sitze berühren weder Box noch Klappbretter. Keine Konsolenfehler.
+
+Test: `python3 modell/modell.py` läuft, weiterhin 0 Überschneidungen.

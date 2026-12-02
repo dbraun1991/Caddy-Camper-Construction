@@ -727,7 +727,8 @@
   wireframe(box(CAW - 40, rsBackH, LF1, mRearSeat, 0, rsTop - rsBackH / 2, UD + LF1 / 2, rsFlach), 0x2E3640);           // umgeklappte Lehne
   // Hochgeklappt (3 Sitzplätze): Lehne steht an der gemessenen Ladetiefe, Sitzfläche davor.
   // Platzhaltermaße — nur die Lage der Lehnenrückseite (Ladetiefe 920 mm) ist nachgemessen.
-  var lzB = FZ.ladetiefe_min, lehneD = 90, lehneH = 950, sitzD = 500, sitzH = 430;
+  var lzB = FZ.ladetiefe_min, lehneD = 90, sitzD = 500;
+  var sitzH = rsTop - rsBackH, lehneH = sitzH + 520;   // Sitzfläche gleich hoch wie umgeklappt (230 mm); Lehne 520 mm darüber (Platzhalter)
   wireframe(box(CAW - 40, lehneH, lehneD, mRearSeat, 0, lehneH / 2, lzB + lehneD / 2, rsHoch), 0x2E3640);              // Lehne
   wireframe(box(CAW - 40, sitzH, sitzD, mRearSeat, 0, sitzH / 2, lzB + lehneD + sitzD / 2, rsHoch), 0x2E3640);         // Sitzfläche
   [-1, 0, 1].forEach(function (i) {                                                                                       // Kopfstützen
