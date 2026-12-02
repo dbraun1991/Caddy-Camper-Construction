@@ -1,6 +1,6 @@
 # 0006: Makerspaces mit CNC-Fräse im Umkreis von 100 km um Duisburg
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-02
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-02
 Quelle: Diktat 2026-12-02
 Berührt: Einkaufsliste.md, AGENTS.md
 Konflikte: –
@@ -40,4 +40,22 @@ Reine Recherche (Web), kein Modell- oder Viewer-Umbau.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-02.
+
+- `Einkaufsliste.md` §1: neuer Abschnitt mit 13 Treffern, besten Kandidaten, „zu klein“, „fällt weg“, „nicht prüfbar“.
+- `AGENTS.md`, „CNC job not placed yet“: Absage der Urbanisten und Verweis auf die Tabelle.
+
+Test: `python3 modell/modell.py` läuft, weiterhin 0 Überschneidungen.
+
+Kriterien:
+
+1. Suche in allen genannten Regionen, dazu drei Verzeichnisse. Luftlinie aus Koordinaten gerechnet; Siegen (108 km) und Maastricht weggelassen.
+2. Abschnitt mit Datum und allen geforderten Spalten vorhanden.
+3. Einschätzung je Treffer; „zu klein“-Liste vorhanden (Eindhoven nur nach dem Wort „Small“, ohne Maß).
+4. Fehlendes heißt „nicht angegeben“; Angaben Dritter sind als „Hinweis“ markiert.
+5. Sortiert: passt, dann unklar, je nach Entfernung. Bottrop eingeordnet.
+6. Niemand kontaktiert, keine Formulare, keine persönlichen Daten in Suchanfragen.
+7. Erledigt.
+8. Modell, Zeichnungen und DXF unverändert (git).
+
+Nicht geprüft: Geräteseite Kamp-Lintfort (nicht erreichbar) und die unter „Nicht prüfbar“ genannten Orte. Das fablabs.io-Verzeichnis war nur teilweise ladbar.

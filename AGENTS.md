@@ -275,7 +275,7 @@ down.
   the corpus was finished by hand (2026-11-24). Candidate besides a service
   (2026-11-24): DIY workshop "die Urbanisten", Dortmund, CNC-Step High-Z
   S-1400/T-105 (travel 1400 × 1050 × 110 mm, only with 1:1 supervision, own
-  material/prices/spindle not stated; inquiry e-mail sent by the builder 2026-11-24, link to the live `#cnc` tab, milled R2 edge break offered as optional); bring 900 × 1250
+  material/prices/spindle not stated; inquiry e-mail sent by the builder 2026-11-24, link to the live `#cnc` tab, milled R2 edge break offered as optional; they declined, reported 2026-12-02: the router is not yet open to outsiders. Alternatives within 100 km of Duisburg: table "Makerspaces mit CNC-Fräse (Umkreis 100 km)" in `Einkaufsliste.md` §1, nobody contacted); bring 900 × 1250
   pieces (Fräsbett variant in `docs/plattenoptimum/`). Clear section widths of
   the hand-built corpus are not measured (builder may skip it, 2026-11-24) —
   drawer widths still come from the planned dimensions.

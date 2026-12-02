@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0006](0006-makerspaces-cnc-umkreis-duisburg.md) | Makerspaces mit CNC-Fräse im Umkreis von 100 km um Duisburg | 8 | Recherche |
 
 ## In Arbeit
 
@@ -92,6 +91,7 @@ flowchart TD
 | [0003](0003-kanten-abrunden.md) | Gefräste Kanten leicht abrunden | – | vor 2026-11-24 · übernommen, siehe Quelle |
 | [0004](0004-lueftungsloecher-liegeflaeche.md) | Lüftungslöcher in F1, F2 und T1 (Matratzenbelüftung) | – | vor 2026-11-24 · übernommen, siehe Quelle |
 | [0005](0005-explosionsansicht.md) | Explosionsansicht als eigener Reiter | – | vor 2026-11-24 · übernommen, siehe Quelle |
+| [0006](0006-makerspaces-cnc-umkreis-duisburg.md) | Makerspaces mit CNC-Fräse im Umkreis von 100 km um Duisburg | 8 | 2026-12-02 · 13 Treffer, bester: HRW FabLab Bottrop |
 
 ## Verworfen
 
