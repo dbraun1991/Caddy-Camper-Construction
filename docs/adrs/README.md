@@ -57,3 +57,4 @@ Decision, Consequences.
 | [0037](0037-strap-hinges-layout-plate-on-the-fixed-side.md) | Strap hinges: 3 large on top, small–large–small underneath at x = ±400 / 0, base plate on the fixed side | Accepted |
 | [0038](0038-idea-backlog-with-runner-agent.md) | Idea backlog with a runner agent (`/runner`) | Accepted |
 | [0039](0039-main-session-directs-the-backlog.md) | Main session directs the backlog (Value, criteria), never writes code | Accepted |
+| [0040](0040-makerspace-map-page-leaflet-osm.md) | Makerspace page in its own folder, with Leaflet and live OpenStreetMap tiles | Accepted |

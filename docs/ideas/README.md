@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0007](0007-makerspace-karte-html.md) | Lokale HTML-Seite: Makerspaces als Liste und OpenStreetMap-Karte | 8 | ADR 0040 |
 
 ## In Arbeit
 
