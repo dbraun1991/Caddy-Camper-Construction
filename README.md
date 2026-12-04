@@ -266,6 +266,7 @@ Offen:
 - [x] **Kantenbruch R2** an den gefrästen Schubladen- und Brettteilen, von oben auf eigenem DXF-Layer, Unterseite von Hand — [ADR 0034](docs/adrs/0034-milled-r2-edge-break-top-side-only.md)
 - [ ] **Lüftungslöcher T1/F1/F2**: Raster, Modell, Viewer und Bohrplan stehen ([ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)); offen: vorhandene Bohrer nachschauen und `lueftung.durchmesser` in `modell/parameter.json` eintragen (angenommen Ø 20 mm)
 - [x] **Explosionsansicht** als eigener Reiter (Box, Schubladen, Sitz-/Tischbretter einzeln) — [ADR 0036](docs/adrs/0036-exploded-view-tab.md)
+- [x] **Holz für den CNC-Auftrag gekauft** (2026-12-04, Hornbach Duisburg-Wanheimerort, Online-Zuschnitt, 193,51 €): 18 mm 3 × 900 × 1190 + Probestück 300 × 300, 12 mm 1 × 900 × 1190 + Probestück 300 × 300 — [Einkaufsliste.md §1](./Einkaufsliste.md#hrw-fablab--antwort-und-vorbereitung-stand-2026-12-04)
 - [x] Schienen vollständig bestellt: 3 Paare 170 kg + 3 Paare 80 kg (2026-11-12) — [ADR 0021](docs/adrs/0021-table-board-on-170-kg-runners.md)
 - [x] Schienenstärke gemessen (2026-11-12): beide Typen 19 mm wie geplant, Höhe 53 mm bestätigt
 - [ ] Schienen weiter prüfen: Arretierung im ausgezogenen Zustand (170 kg), Höhe der 170-kg-Schiene (gemessen ~74 mm, Modell 76 mm laut Datenblatt), Lage der Schraublöcher (gegen das Schienenband der Schubladen-Seitenwände)

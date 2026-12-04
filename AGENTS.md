@@ -297,10 +297,12 @@ down.
   add a second set. Machine per the lab's Fab Academy page: Versatil 2500 SB
   with automatic tool changer; EAS sells that changer for SK30 holders —
   collet type not confirmed, so the builder buys no cutter for now.
-  Material for the sessions: 3 × 900 × 1250 in 18 mm + 1 × 900 × 1250 in 12 mm,
-  bought at a DIY store with straight cuts (`docs/plattenoptimum/`, Fräsbett
-  900 × 1250); builder measures the real thickness with a caliper (slots
-  assume 12 mm + 0.2) and asks for a quick test cut in offcut first.
+  Material for the sessions, **bought 2026-12-04** (193.51 €) via Hornbach's
+  online cut service, pickup at Duisburg-Wanheimerort: 3 × 900 × 1190 in 18 mm +
+  1 × 900 × 1190 in 12 mm, plus one 300 × 300 test piece per thickness (Hornbach
+  trims the 2500 × 1220 sheet, max piece 2470 × 1190; the parts fit 900 × 1190
+  like 900 × 1250; `docs/zuschnitt-baumarkt.md` is superseded); builder measures the real thickness with a caliper (slots
+  assume 12 mm + 0.2) and asks for a quick test cut in the test pieces first.
   The `cnc` values in `modell/parameter.json`: cutter Ø 6 mm is now confirmed
   by the lab (2026-12-04); clearance 0.2 mm is still an assumption until the
   test cut.

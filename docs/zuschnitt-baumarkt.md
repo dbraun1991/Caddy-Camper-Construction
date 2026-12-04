@@ -1,5 +1,7 @@
 # Zuschnitt im Baumarkt — Material für das HRW FabLab (Termin 09.12.2026)
 
+> **Überholt (2026-12-04):** Gekauft wurde stattdessen über den Online-Zuschnitt von Hornbach (Duisburg-Wanheimerort): 3 × 900 × 1190 in 18 mm, 1 × 900 × 1190 in 12 mm und je ein Probestück 300 × 300. Mehr als 1190 mm Breite schneidet Hornbach nicht. Details in [`Einkaufsliste.md`](../Einkaufsliste.md) §1 „HRW FabLab — Antwort und Vorbereitung“. Diese Seite bleibt als Vorlage, falls einmal ein Zuschnitt mit Resten nötig wird.
+
 Stand 2026-12-04. Von Hand geschrieben, nicht generiert. Grundlage: Fräsbett-Variante 900 × 1250 in [`plattenoptimum/PLATTENOPTIMUM.md`](plattenoptimum/PLATTENOPTIMUM.md). Hintergrund zum FabLab: [`Einkaufsliste.md`](../Einkaufsliste.md) §1 „HRW FabLab — Antwort und Vorbereitung“.
 
 Ziel: **4 Stücke 900 × 1250 mm** (3 × 18 mm, 1 × 12 mm) und **alle Reststücke mitnehmen**. Beim letzten Zuschnitt gab es nur die ausdrücklich bestellten Teile. Deshalb stehen die Reste diesmal als eigene Positionen im Auftrag.
