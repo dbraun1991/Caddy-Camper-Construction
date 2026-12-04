@@ -44,6 +44,7 @@ Hinweise-Sommernutzung.md  — legal (rasten vs. campen), payload, ventilation, 
 README.md                  — usage, controls, dimensions overview, render architecture notes
 docs/adrs/                 — architecture decision records (see below)
 docs/ideas/                — idea backlog, NNNN-kebab.md, German (README.md = backlog, RUNNER.md = runner protocol)
+docs/zuschnitt-baumarkt.md — hand-written DIY-store cut order (4 × 900 × 1250, keep all offcuts) for the HRW FabLab sessions
 docs/zeichnungen/          — generated drawings, one folder per `eckausbildung` variant
 docs/cnc/                  — generated DXF + AUFTRAG.md + vorschau/*.svg per variant and for the
                               drawer boxes (docs/cnc/schubladen/, ADR 0024),
