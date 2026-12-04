@@ -282,12 +282,31 @@ down.
   pieces (Fräsbett variant in `docs/plattenoptimum/`). Clear section widths of
   the hand-built corpus are not measured (builder may skip it, 2026-11-24) —
   drawer widths still come from the planned dimensions.
-  The `cnc` values in `modell/parameter.json` (cutter Ø 6 mm, clearance 0.2 mm)
-  are assumptions until a service answers — don't present them as confirmed.
+  **Booked: HRW FabLab Bottrop, first session 2026-12-09** (Holzbereich, open
+  evening; further dates 2027-01-20, -01-27, -02-03). Answer from the lab's wood
+  supervisor, received 2026-12-04: use with supervision yes, own material yes,
+  no costs; 6 mm end mill available (own cutter welcome, but needs the article
+  number to set it up), **no R2 rounding cutter** → R2 edge break by hand
+  (ADR 0034 fallback); CAM is Autodesk Fusion (DXF imported as sketch,
+  extruded, toolpaths there; tabs are set there); MDF spoil board with vacuum
+  table, whole sheets need no screws; the first session goes to Fusion setup
+  and probably only **one sheet** gets milled, total duration unknown. They
+  "saw no dogbones" — the DXF do contain them (R3 arcs at every inner corner,
+  verified 2026-12-04, also on the live site); the builder tells them not to
+  add a second set. Machine per the lab's Fab Academy page: Versatil 2500 SB
+  with automatic tool changer; EAS sells that changer for SK30 holders —
+  collet type not confirmed, so the builder buys no cutter for now.
+  Material for the sessions: 3 × 900 × 1250 in 18 mm + 1 × 900 × 1250 in 12 mm,
+  bought at a DIY store with straight cuts (`docs/plattenoptimum/`, Fräsbett
+  900 × 1250); builder measures the real thickness with a caliper (slots
+  assume 12 mm + 0.2) and asks for a quick test cut in offcut first.
+  The `cnc` values in `modell/parameter.json`: cutter Ø 6 mm is now confirmed
+  by the lab (2026-12-04); clearance 0.2 mm is still an assumption until the
+  test cut.
   The builder is near Duisburg and wants to pick the parts up in person; the
   provider search (2026-11-07, websites only, nobody contacted) is in
   `Einkaufsliste.md` §1 "Option: CNC-Fräsen statt Zuschnitt", first candidate
-  Brockmann Holz, Krefeld. Next step the user named: a draft e-mail to providers.
+  Brockmann Holz, Krefeld (superseded by the HRW FabLab booking above).
   Nesting decided by [ADR 0033](docs/adrs/0033-plate-count-estimate-shop-nests.md)
   (2026-11-17): the shop nests, `alle-teile.dxf` stays un-nested; `cnc.py`
   only estimates the plate count (grain along / rotated, `cnc.platte`) for the

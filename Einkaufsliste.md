@@ -46,7 +46,7 @@ Mit Karte und Filtern: [`makerspaces/index.html`](makerspaces/index.html) (nur l
 
 | Name | Ort · km | Fräse | Arbeitsfläche (mm) | Holz / 18-mm-Multiplex | Zugang für Externe | Kosten | Kontakt | Offen | Einschätzung |
 |---|---|---|---|---|---|---|---|---|---|
-| [HRW FabLab](https://hrw-fablab.de/geraete/) | Bottrop · 16 | Portalfräse EAS Versatil 2500; auch Shaper Origin | 2500 × 1250 × 170 ([eigene Kursseite 2025](https://fabacademy.org/2025/labs/bottrop/Assignments/week07/)) | Fräse steht im Holzbereich; 18 mm: nicht angegeben | öffentlich, [offener Abend](https://hrw-fablab.de/der-offene-abend/) Mi 15:30–19:30 mit Anmeldung; Einweisung: nicht angegeben | offene Angebote [kostenlos](https://hrw-fablab.de/faq/), solange der Materialverbrauch sich in Grenzen hält | info@hrw-fablab.de · 0208 88254-767 | Portalfräse am offenen Abend nutzbar? Zeit reicht? | **passt** |
+| [HRW FabLab](https://hrw-fablab.de/geraete/) | Bottrop · 16 | Portalfräse EAS Versatil 2500 SB mit Werkzeugwechsler; auch Shaper Origin | 2500 × 1250 × 170 ([eigene Kursseite 2025](https://fabacademy.org/2025/labs/bottrop/Assignments/week07/)) | Fräse steht im Holzbereich; eigenes Material ok (Antwort 2026-12-04) | öffentlich, [offener Abend](https://hrw-fablab.de/der-offene-abend/) Mi 15:30–19:30 mit Anmeldung; CNC mit Betreuung (Antwort 2026-12-04) | keine Kosten (Antwort 2026-12-04) | info@hrw-fablab.de · 0208 88254-767 | — | **angemeldet, 1. Termin 09.12.2026** |
 | [RUB-Makerspace](https://makerspace.ruhr-uni-bochum.de/en/holzwerkstatt/) | Bochum · 35 | SmartBench Precision Pro (Yeti); auch 2 × Shaper Origin | nicht angegeben; Hinweis (Händler/Hersteller, V1.3): 2500 × 1250 | Holzwerkstatt; 18 mm: nicht angegeben | ja, privat: [Do 13–19](https://makerspace.ruhr-uni-bochum.de/ms-nutzen/), weitere Termine nach Absprache; Sicherheits- + Maschinenunterweisung Pflicht | Yeti: Unterweisung 40 €, dann 14 €/h ([Preisliste ab 2026-09-01](https://makerspace.ruhr-uni-bochum.de/data/rub-makerspace_gebuehren.pdf)); Sicherheitsunterweisung dort mal 20 €, mal kostenlos | makerspace@rub.de | Termin für die Yeti-Unterweisung; Maschinenversion | **passt** |
 | [MakerSpace Bonn](https://makerspacebonn.de/index.php/werkeug-und-raeume/geraete-maschinen-werkzeug) | Bonn · 86 | SmartBench (Yeti) | Werkstück bis 2500 × 1250 | „Holz, Acrylglas usw.“; 18 mm: nicht angegeben | nur Mitglieder; Einweisung im [CNC-Workshop](https://makerspacebonn.de/index.php?view=article&id=369:workshop-grundlagen-cnc-fraese-einweisung-yeti&catid=10) (zuletzt gefunden: 2026-01-29) | 10 €/Monat + 6 Arbeitsstunden je Quartal, sonst 10 € je Stunde ([Beitragsordnung 2023](https://makerspacebonn.de/images/MSB-Files/beitragsordnung.pdf)); Workshop kostenlos | anmeldung@makerspacebonn.de | nächster Workshop; Mindestlaufzeit | **passt**, aber weit |
 | [FabLab Kamp-Lintfort](https://www.hochschule-rhein-waal.de/go/cpX-15e03) | Kamp-Lintfort · 17 | Hinweis (Suchergebnis zur [Geräteseite](https://fablab.hochschule-rhein-waal.de/fab-tools), selbst nicht erreichbar): EasyWorker Master Pro 2513 | Hinweis (wie links): 2600 × 1400 × 300 | Hinweis: Holzbearbeitung; 18 mm: nicht angegeben | „offene Werkstatt“; Hinweis ([Schoolfablab](https://www.schoolfablab.de/workshops)): OpenLab 1. + 3. Mo 16–20 | nicht angegeben | FabLab@hochschule-rhein-waal.de | Fräse noch da? Die aktuelle Hochschulseite nennt keine. Für Externe? | unklar |
@@ -63,6 +63,28 @@ Mit Karte und Filtern: [`makerspaces/index.html`](makerspaces/index.html) (nur l
 **Beste Kandidaten:**
 
 1. **HRW FabLab Bottrop:** Öffentlich, kostenlos, nah, und die Fräse nimmt ganze Platten auf. Früher stand es hier nur als „CNC milling gelistet“; jetzt ist die Portalfräse belegt.
+
+#### HRW FabLab — Antwort und Vorbereitung (Stand 2026-12-04)
+
+Antwort des Betreuers für den Holzbereich (2026-12-04) auf die Fragen der Anfrage (`makerspaces/makerspace-anfrage.txt`):
+
+- Portalfräse mit Betreuung: **ja**. Eigenes Material: **ja**. Weitere Kosten: **nein**.
+- Schaftfräser Ø 6 mm: **vorhanden**. Ein eigener Fräser ist willkommen, dann aber mit Artikelnummer, damit er in Fusion angelegt werden kann. **Kein Abrundfräser R2** → Kantenbruch von Hand (Rückfallebene aus [ADR 0034](docs/adrs/0034-milled-r2-edge-break-top-side-only.md)).
+- CAM: **Autodesk Fusion**. Die DXF werden als Skizze importiert und extrudiert, die Werkzeugwege und Haltestege entstehen dort.
+- Opferplatte aus MDF mit **Vakuumtisch**: Ganze Platten brauchen keine Schrauben.
+- Am ersten Termin werden die Teile in Fusion angelegt und die Werkzeugwege programmiert; danach reicht die Zeit wahrscheinlich nur noch für **eine Platte**. Wie viele Termine es insgesamt werden, ist offen (weitere Termine: 20.01., 27.01., 03.02.2027).
+- „Keine Dogbones gesehen“: Sie **sind drin**, als Bögen R3 an jeder Innenecke (geprüft 2026-12-04, auch online). Bei Ø 6 mm stehen sie nur knapp 1 mm über die Ecke hinaus und sind in der Gesamtansicht kaum zu sehen → dem FabLab sagen, dass es **keine zweiten** setzen soll.
+- Spindel und Spannzange sind nicht beantwortet. Laut [Kursseite 2025](https://fabacademy.org/2025/labs/bottrop/Assignments/week07/) ist es eine Versatil 2500 SB mit automatischem Werkzeugwechsler; EAS bietet den Wechsler für [SK30-Aufnahmen](https://easgmbh.de/produkt/werkzeugwechsler-36kw-iso-30/) an. Welche Spannzange darin sitzt, ist nicht bekannt → **keinen eigenen Fräser kaufen**, solange das nicht geklärt ist.
+
+**Bis zum 09.12. besorgen:**
+
+| Was | Menge | Zuschnitt | ca. |
+|---|---|---|---|
+| Birke-Multiplex 18 mm | 1 × 2500 × 1250 + 1 × 1250 × 1250 (halbe Platte) | Querschnitte → 3 × 900 × 1250 (Reste 700 × 1250, 350 × 1250) | 160 – 220 € |
+| Birke-Multiplex 12 mm | 1 × 1250 × 1250 (sonst eine ganze Platte) | Querschnitt → 1 × 900 × 1250 (Rest 350 × 1250) | 25 – 55 € |
+| Digitaler Messschieber 150 mm, Auflösung 0,01 mm, Stahl | 1 | — | 15 – 35 € |
+
+Ist noch eine dritte 18-mm-Platte oder ein großer Rest vom Korpus da, entsprechend weniger kaufen. Verteilung der Teile auf die vier Stücke: [`docs/plattenoptimum/`](docs/plattenoptimum/) (Fräsbett 900 × 1250). Im Baumarkt **plane Platten** wählen, wegen des Vakuumtischs, und zu Hause liegend lagern. Die **Plattendicke messen**: Die Schlitze sind auf 12 mm + 0,2 mm Luft gezeichnet. Liegt die Platte deutlich darüber, müssen die DXF vor dem Termin neu erzeugt werden. Mitnehmen: Reststücke für einen kurzen Probeschnitt (Zinken in Lücke, Bodenzapfen in Schlitz), Messschieber, DXF auf USB-Stick. Nicht nötig: Fräser, Opferplatte, Spannmittel.
 2. **RUB-Makerspace Bochum:** Privatpersonen sind ausdrücklich willkommen, und die Preise für die Yeti-Fräse stehen fest.
 3. **Halle 1 Gelsenkirchen:** Offen für alle, kostenlos und nah; nur die Arbeitsfläche muss noch bestätigt werden.
 
