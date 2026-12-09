@@ -297,5 +297,7 @@ claude
   und `Agent Ready`, fragt bei Unklarem und schreibt selbst keinen Code ([ADR 0039](docs/adrs/0039-main-session-directs-the-backlog.md)).
 - Der Runner entscheidet nichts und schreibt keine ADRs; bei offenen Fragen setzt er `Klärung nötig`.
   Er beginnt eine neue Idee nur, solange die Auslastung unter 80 % (5 h) und 60 % (Woche) liegt.
+  Unter 50 % (5 h) setzt er bis zu drei Ideen ohne gemeinsame Dateien gleichzeitig über Sub-Agents um;
+  zwei Runner auf einmal verhindert die Sperre `.runner/lock` ([ADR 0041](docs/adrs/0041-runner-parallel-waves-and-lock.md)).
 - Jede umgesetzte Idee wird ein eigener git-Commit; **pushen machst du.**
 - Protokoll: [docs/ideas/RUNNER.md](docs/ideas/RUNNER.md) (in allen devland-Projekten gleich).

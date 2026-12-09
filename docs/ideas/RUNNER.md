@@ -1,8 +1,10 @@
 # Runner protocol
 
 How the **runner agent** works. The runner is a separate Claude Code session in a
-second terminal. It implements ideas from `docs/ideas/` that are marked **Agent Ready**,
-one after another, without touching the main (conversation) session.
+second terminal. It implements ideas from `docs/ideas/` that are marked **Agent Ready**, one after another
+or — while usage is low — in small parallel waves of sub-agents (see "Parallel waves"),
+without touching the main (conversation) session. Only one runner session per project may run
+at a time (see "Lock").
 
 This file is **the same in every project** (master copy: `~/code/devland/_vorlage/`, derived
 from `ideastorm` and `ultimate-quiz`). Everything project-specific — ADR folder, the numbers of
@@ -77,12 +79,35 @@ created), and — without git — the copies.
 
 ## A run
 
-A run works through ideas **strictly one at a time**. Each idea is finished completely
-(code, check, docs, report, commit) before the next one is picked. The run ends when no
-pickable idea is left, or when it is aborted (see step 6).
+A run works through ideas **one at a time** by default. Each idea is finished completely
+(code, check, docs, report, commit) before the next one is picked. While the 5-hour usage is
+below 50 %, the runner may instead start a **parallel wave** of up to 3 ideas, each implemented by
+a sub-agent (see "Parallel waves"). The run ends when no pickable idea is left, or when it is
+aborted (see step 6).
+
+### Lock
+
+Only one runner session per project may run at a time; two runners on the same backlog
+overwrite each other's work and use the budget twice.
+
+1. At the very start (before step 0), read `.runner/lock`. It is a small JSON file:
+   `{"started": "<ISO time>", "heartbeat": "<ISO time>", "idea": "NNNN or –"}`.
+2. If it exists and `heartbeat` is **less than 3 hours** old: change nothing and stop with
+   "Runner läuft bereits (seit <started>, zuletzt <heartbeat>, Idee <idea>)".
+3. If it is older (an orphaned lock from a crashed run): delete it, note "verwaister Lock entfernt"
+   for the final report, and continue.
+4. Write your own lock. Refresh `heartbeat` (and `idea`) before every idea or wave and at least
+   every hour during long work.
+5. Delete `.runner/lock` at the end of the run — also when the run is aborted or stops at the
+   usage limit.
+6. When claiming an idea (step 3), read its status again right before writing `In Arbeit`. If it is
+   no longer `Agent Ready`, skip it.
+
+`.runner/` is gitignored, so the lock is never committed.
 
 ### 0. Before the first idea
 
+0. Take the lock (see "Lock").
 1. Read `AGENTS.md` (incl. "Runner settings"), this file and the ADR folder's README.
 2. Look for ideas with `Status: In Arbeit`. They come from an interrupted run. For each one:
    roll back using `.runner/backup/NNNN/` (see "Safety net"), set the status to
@@ -103,7 +128,7 @@ Before **every** new idea (also the first one):
 2. Start a new idea only if **both** hold:
    - 5-hour window: used **below 80 %**
    - week: used **below 60 %** (keeps about 40 % of the week for the main session)
-3. If one is at or above its limit, **do not start a new idea.** End the run normally with
+3. If one is at or above its limit, **do not start a new idea.** Release the lock and end the run normally with
    "Grenze erreicht: 5 h NN % / Woche NN %, Reset <resets_at as local time>".
 4. If the file is missing, older than 15 minutes, or a value is `null`: send one short message
    (this refreshes the status line), then read it again. Still unknown → end the run with
@@ -121,6 +146,62 @@ Candidates: every `docs/ideas/NNNN-*.md` with `Status: Agent Ready`. Skip a cand
 Of the rest, take the **highest Value**. On a tie, the **lower number** (older idea).
 Value `–` (not rated) counts as lower than 0, so unrated ideas come last.
 No candidate left → go to "End of the run".
+
+If the 5-hour usage is **below 50 %** (week still below 60 %) and more than one candidate is
+pickable, go to "Parallel waves" instead of handling a single idea.
+
+### Parallel waves (sub-agents)
+
+A wave runs up to **3 ideas at the same time**, each in its own sub-agent (the Agent tool,
+`subagent_type: general-purpose`). The runner session itself is the **coordinator**: it never
+implements wave ideas itself, and it is the only one that writes idea headers,
+`docs/ideas/README.md`, backups, new idea files and git commits.
+
+**Building a wave.** Go through the candidates in pick order (highest Value, then lower number).
+Run step 2 for each; an idea that fails it becomes `Klärung nötig` as usual. Add an idea to the
+wave only if:
+
+- its affected files (`Berührt` plus every file it will create) share **no file** with any idea
+  already in the wave — compare whole paths; a folder in `Berührt` blocks every file below it;
+- it does not depend on another idea in the wave (`Hängt ab von`);
+- the wave has fewer than 3 ideas.
+
+A wave of one idea is just the normal sequential path. Shared files such as `README.md`,
+`AGENTS.md` or one central `index.html` therefore keep ideas that touch them in separate waves.
+
+**Running a wave.**
+
+1. Claim and secure every wave idea as in step 3 (status, backup folder, `DATEIEN.txt`, `NEU.txt`,
+   copies without git). Refresh the lock.
+2. Start one sub-agent per idea, all at once, in the background. Each prompt contains: the idea
+   file path, the exact list of files it may change or create (from `DATEIEN.txt` / `NEU.txt`),
+   and these rules:
+   - Read `AGENTS.md`, `docs/ideas/RUNNER.md` (step 4 and 5) and the idea. Do step 4 and step 5.2–5.3
+     for this idea only.
+   - Change or create **only** the listed files. If another file is needed, do not touch it: stop
+     and report which file and why.
+   - Do **not** edit any idea file or `docs/ideas/README.md`, do not run git commands that change
+     anything, do not run the self-test, do not start sub-agents, do not decide open questions —
+     report them instead.
+   - Report back: files changed/created, how each acceptance criterion was met and checked, what
+     could not be checked, open questions, new thoughts (as text, not as files).
+3. Wait until all sub-agents of the wave have reported. Do not start further ideas meanwhile.
+4. For a sub-agent that touched a file outside its list (compare with its report and the backup),
+   or reports an unmet criterion or an open question: roll back that idea alone (its files are
+   disjoint from the others) and set `Klärung nötig` with the reason.
+5. Run the **self-test once** for the whole wave.
+   - **Green:** finish each remaining wave idea as in step 6 (green path), one after another:
+     status, `## Umsetzung` from the sub-agent's report, README row, and — git — one commit per idea
+     with only that idea's files. File the reported new thoughts as `Rohidee`s (step 7; only the
+     coordinator assigns numbers).
+   - **Red:** roll back **all** ideas of the wave, set each to `Klärung nötig` ("Selbsttest rot nach
+     paralleler Welle mit NNNN, NNNN — einzeln neu starten?") with the error output, and **abort the
+     run.**
+6. If any idea of the wave was rolled back in point 4, abort the run after point 5 as well (same
+   rule as the sequential path). Otherwise continue with step 1 (usage check, next idea or wave).
+
+Sub-agent usage counts towards the same plan. The usage check happens only between waves; a wave
+that has started is finished.
 
 ### 2. Check before touching anything
 
@@ -185,7 +266,7 @@ marked `Runner, YYYY-MM-DD`) and go back to step 1 if any of these holds:
 - Roll back (see "Safety net") and delete the backup folder.
 - `Status: Klärung nötig`, and under `## Offene Fragen` the error output / what failed.
 - Update the row in `docs/ideas/README.md`.
-- **Abort the run.** Do not pick another idea.
+- **Abort the run.** Do not pick another idea. Release the lock.
 
 ### 7. New thoughts during the run
 
@@ -210,7 +291,10 @@ Print a short German summary in the terminal:
 - übersprungen: NNNN, plus the reason (blocked by NNNN, …)
 - neue Rohideen: NNNN
 - abgebrochen: yes/no, why
+- parallel: number of waves and which ideas ran together (or "keine Wellen")
 - Auslastung am Ende: 5 h NN % · Woche NN %
+
+Release the lock (delete `.runner/lock`).
 
 Do not edit `README.md` (beyond what an idea's criteria require) or the memory. The user and
 the main session take the results from there.

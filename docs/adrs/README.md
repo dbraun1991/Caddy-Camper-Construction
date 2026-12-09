@@ -58,3 +58,4 @@ Decision, Consequences.
 | [0038](0038-idea-backlog-with-runner-agent.md) | Idea backlog with a runner agent (`/runner`) | Accepted |
 | [0039](0039-main-session-directs-the-backlog.md) | Main session directs the backlog (Value, criteria), never writes code | Accepted |
 | [0040](0040-makerspace-map-page-leaflet-osm.md) | Makerspace page in its own folder, with Leaflet and live OpenStreetMap tiles | Accepted |
+| [0041](0041-runner-parallel-waves-and-lock.md) | Runner may run parallel waves of sub-agents; one runner at a time (lock) | Accepted |

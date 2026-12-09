@@ -15,7 +15,8 @@ Stichpunkten bestehen.
 - Vor `Agent Ready` braucht die Idee **Akzeptanzkriterien** („Was ist fertig?“), und
   alle Konflikte sind gelöst (`Konflikte: ADR … (…) — gelöst: …`).
 - Der **Runner** (zweites Terminal, `/runner`, [ADR 0038](../adrs/0038-idea-backlog-with-runner-agent.md)) nimmt die Agent-Ready-Idee mit dem höchsten
-  Value. Bei Gleichstand nimmt er die ältere. Er arbeitet eine nach der anderen, bis keine mehr übrig ist.
+  Value. Bei Gleichstand nimmt er die ältere. Er arbeitet eine nach der anderen, bis keine mehr übrig ist; unter 50 % Auslastung (5 h)
+  auch bis zu drei gleichzeitig über Sub-Agents, wenn sie keine Datei gemeinsam haben. Es läuft immer nur ein Runner (Sperre `.runner/lock`).
   Protokoll: [RUNNER.md](RUNNER.md).
 - Der Runner entscheidet nichts und schreibt keine ADRs. Bei offenen Fragen, Konflikten oder
   fehlenden Kriterien setzt er `Klärung nötig` und schreibt die Frage in die Idee. Ist der Test

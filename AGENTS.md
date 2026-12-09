@@ -414,8 +414,7 @@ project, master copy in `~/code/devland/_vorlage/`. In short:
   `Hängt ab von`, and sections Idee / Akzeptanzkriterien / Offene Fragen / Umsetzung (German).
 - `Value` and `Agent Ready` are set by the user or by the main session ([ADR 0039](docs/adrs/0039-main-session-directs-the-backlog.md): once criteria are
   complete and no question is open; otherwise it asks). The runner never sets them.
-- The runner takes `Agent Ready` ideas by highest Value (tie: lower number), strictly one after
-  another, only while usage is below 80 % (5 h) and 60 % (week). It sets `Klärung nötig` instead
+- The runner takes `Agent Ready` ideas by highest Value (tie: lower number), one after another (below 50 % 5-h usage also in parallel waves of up to 3 sub-agents with disjoint files, [ADR 0041](docs/adrs/0041-runner-parallel-waves-and-lock.md); only one runner at a time via `.runner/lock`), only while usage is below 80 % (5 h) and 60 % (week). It sets `Klärung nötig` instead
   of deciding, never writes ADRs, and rolls back + aborts the run when the self-test is red.
 - **Main session** (conversation) is the **director, not a coder** ([ADR 0039](docs/adrs/0039-main-session-directs-the-backlog.md)): file and split ideas,
   write acceptance criteria, set Value / Agent Ready, ask when unclear, write ADRs on the user's
@@ -429,7 +428,7 @@ Read by `docs/ideas/RUNNER.md`. Keep them current.
 | Setting | Value |
 |---|---|
 | ADR folder | `docs/adrs/` |
-| Backlog ADRs | runner: [ADR 0038](docs/adrs/0038-idea-backlog-with-runner-agent.md), director: [ADR 0039](docs/adrs/0039-main-session-directs-the-backlog.md) |
+| Backlog ADRs | runner: [ADR 0038](docs/adrs/0038-idea-backlog-with-runner-agent.md), director: [ADR 0039](docs/adrs/0039-main-session-directs-the-backlog.md), parallel waves + lock: [ADR 0041](docs/adrs/0041-runner-parallel-waves-and-lock.md) |
 | Safety net | git, branch `main`: the runner commits each finished idea (`Idee NNNN: …`), never pushes |
 | Self-test | no test suite. `python3 modell/modell.py` must run; its overlap count is the closest thing to a test and must not go up. If drawings/CNC are affected, also `.venv/bin/python modell/zeichnungen.py` and `.venv/bin/python modell/cnc.py`. Viewer changes: open `index.html` in a browser. |
 
