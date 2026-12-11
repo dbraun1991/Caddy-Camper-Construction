@@ -1,6 +1,6 @@
 # 0016: Blattliste auf dem Übersichtsblatt läuft in den Schriftkopf
 
-Status: Rohidee · Value: – · Stand: 2026-12-11
+Status: Agent Ready · Value: 4 · Stand: 2026-12-11
 Quelle: Runner, 2026-12-11, bei Idee 0015 (Folge von Idee 0012)
 Berührt: modell/zeichnungen.py, docs/zeichnungen/
 Konflikte: –
@@ -14,9 +14,18 @@ R1 (1:10)“ unten auf Blatt 1 „Bezeichnungen“ so lang, dass sie in den Schr
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- Die Blattliste unten auf Blatt 1 „Bezeichnungen“ (`zeichne_uebersicht()`) überlappt den Schriftkopf nicht mehr,
+  weder in `gezapft` noch in `stumpf` (Sichtprüfung am SVG/PNG, `--png`).
+- Alle 14 Blätter stehen weiter mit Nummer, Name und Maßstab in der Liste (auf zwei Zeilen umbrochen oder kürzer
+  gefasst, ohne ein Blatt wegzulassen).
+- Der Text bleibt innerhalb des Zeichnungsrahmens und überlappt keine andere Beschriftung auf Blatt 1.
+- Die Zeichnungen sind für beide Eckvarianten neu erzeugt, inklusive `werkzeichnungen.pdf`
+  (`.venv/bin/python modell/zeichnungen.py`).
+- Am Modell ändert sich nichts. `python3 modell/modell.py` läuft, und die Zahl der Überlappungen bleibt gleich.
 
 ## Offene Fragen
+
+Keine.
 
 ## Umsetzung
 

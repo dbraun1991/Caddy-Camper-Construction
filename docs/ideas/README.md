@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0016](0016-blattliste-uebersicht-ueberlappt.md) | Blattliste auf dem Übersichtsblatt läuft in den Schriftkopf | 4 | nur `zeichnungen.py`, vom Runner gefunden (Folge von 0012) |
 
 ## In Arbeit
 
@@ -83,7 +84,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0013](0013-griffloecher-seitenwaende.md) | Grifflöcher in S1/S2 zum Ein- und Ausheben | – | 4 Fragen offen (Fingerplatz 20 mm, Form, Lage, R1?) |
-| [0016](0016-blattliste-uebersicht-ueberlappt.md) | Blattliste auf dem Übersichtsblatt läuft in den Schriftkopf | – | vom Runner gefunden (Folge von 0012) |
 
 ## Umgesetzt
 
