@@ -1,6 +1,6 @@
 # 0014: Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-11
+Status: Klärung nötig · Value: 7 · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: Seil durch zwei Ø-20-Löcher, Karabiner an die Öse, Reepschnur, Dehnung bei der kurzen Länge vernachlässigbar) → [ADR 0016](../adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
 Konflikte: ADR 0016 (Stahlwinkel außen an S1/S2) — gelöst: Nachtrag 2026-12-11, Seil statt Winkel
@@ -88,6 +88,17 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
   zählt die 50-mm-Regel nur zur Unterkante (87 mm, erfüllt). Der 24-mm-Steg zur Hinterkante liegt quer zur
   Zugrichtung und ist hinten mit R1 verleimt, die Mindestabstände zu den anderen Kanten sind jetzt 20 mm.
   Lage bleibt (z 866, y 115 / 215). Kriterium 2 ist angepasst.
+
+- **Runner, 2026-12-11 (zweiter Lauf) — Code V18 ist schon vergeben, nichts geändert.** Kriterium 7/8 verlangen
+  neu **V18** Reepschnur und **V19** Schraubkarabiner. `V18` gibt es aber bereits seit
+  [ADR 0028](../adrs/0028-height-plan-board-on-cheeks-foolproof-runner-layout.md): „Spanplattenschrauben Torx
+  5 × 16 mm (170-kg-Schienen an Wände und Wangen)“, ~60 Stk. — in `List_of_Materials.md` (Tabelle V, Zeile
+  Schraubenlänge), `Einkaufsliste.md` (Zeile V18 + Fußnote ²) und `modell/parameter.json` (`_rand_lochreihe`).
+  Codes sind stabil (AGENTS.md) und dürfen nicht umnummeriert werden. Auch der Nachtrag in ADR 0016 nennt V18/V19.
+  **Frage:** Welche Codes sollen Reepschnur und Karabiner bekommen — Vorschlag **V19** Reepschnur, **V20**
+  Schraubkarabiner (nächste freie)? Dann bitte Kriterien 7/8 und den ADR-0016-Nachtrag anpassen. Alles andere
+  ist geprüft und passt (Abstände siehe erste Frage; mit der neuen Randregel erfüllt: Unterkante 87 ≥ 50,
+  Hinterkante 24 ≥ 20).
 
 ## Umsetzung
 

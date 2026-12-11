@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur + Karabiner | 7 | Randregel geklärt (50 mm nur nach unten) |
 | [0015](0015-klappbein-sitzbretter.md) | Klappbares, verstellbares Bein unter C1/C2 | 3 | Erwartungswerte, Verriegelung bewusst offen |
 
 ## In Arbeit
@@ -79,6 +78,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel | 7 | V18 schon vergeben (Schrauben 5 × 16, ADR 0028) — V19/V20 nehmen? |
 
 ## Rohideen
 
