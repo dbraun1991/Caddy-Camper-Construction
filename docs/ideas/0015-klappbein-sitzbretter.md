@@ -1,7 +1,7 @@
 # 0015: Klappbares, längenverstellbares Bein unter den Sitzbrettern C1/C2
 
-Status: Rohidee · Value: – · Stand: 2026-12-11
-Quelle: Gespräch 2026-12-11 (Bauherr: unter den Sitzbänken an der äußersten Kante ein Bein zum Abklappen, je nach Untergrund leicht kürzer oder länger)
+Status: Rohidee · Value: 3 · Stand: 2026-12-11
+Quelle: Gespräch 2026-12-11 (Bauherr: unter den Sitzbänken an der äußersten Kante ein Bein zum Abklappen, je nach Untergrund leicht kürzer oder länger; nicht für den Tisch C3; im Viewer mit Umschalter „ausgeklappt“; Umbau für später, vorerst mit Erwartungswerten arbeiten)
 Berührt: – (offen; vermutlich modell/parameter.json, modell/modell.py, modell/modell.js, index.html, modell/zeichnungen.py, List_of_Materials.md, Einkaufsliste.md, README.md)
 Konflikte: –
 Hängt ab von: –
@@ -29,12 +29,20 @@ so einstellen, dass es ohne Last gerade aufsteht, dann erst setzen. Ein zu lange
 
 ## Offene Fragen
 
-1. Nur C1/C2 oder auch der Tisch C3? Unter C3 ist nur zwischen den Wangen etwa 24 mm Platz, das Bein wäre etwa 640 mm lang.
-2. Bauart: Teleskop, Teleskop mit Stellfuß oder nur Stellfuß? Kaufen oder selbst bauen?
-3. Soll das Bein ins Modell (Viewer im Bankmodus ausgeklappt, Zeichnungen)? Oder reicht ein Eintrag in Bauteil- und
-   Einkaufsliste?
-4. Messung am Auto: Wie weit ist es von der Unterseite des ausgezogenen Sitzbretts bis zum Boden? Damit wäre auch
-   `fahrzeug.ladekante_hoehe` geklärt.
+Geklärt 2026-12-11:
+- Nur C1/C2, nicht C3.
+- Das Bein kommt ins Modell. Im Viewer gibt es einen Umschalter „Bein ausgeklappt“.
+- Es ist ein Umbau für später. Die Maße sind Erwartungswerte; Ladekante 350 gilt, bis sie gemessen ist.
+
+Offen:
+1. **Wie bleibt das Bein bei 90°?** Vorschlag des Directors, Entscheidung fehlt:
+   - Ein selbstarretierender Klappbeschlag für Tischbeine, 38 × 38 mm, rastet bei 90° ein und wird mit einem Hebel
+     gelöst. Zusammengeklappt ist er etwa 42 mm hoch; frei sind 47,5 mm, das ist knapp, vor dem Kauf nachmessen.
+   - Darin steckt ein Holzbein aus zwei Leisten. Die untere Leiste hat ein Langloch und wird mit einer
+     Sterngriffschraube festgeklemmt, das ergibt etwa 100 mm stufenlosen Verstellweg.
+   - Unten kommt ein Gummifuß dran.
+   - Alternativen: ein Scharnier mit Anschlag, das Bein ein paar Grad über 90° nach außen gestellt, sodass die Last
+     es an den Anschlag drückt, dazu ein Riegel. Oder Teleskop-Rohr Ø 25–30 mit Rastknopf.
 
 ## Umsetzung
 
