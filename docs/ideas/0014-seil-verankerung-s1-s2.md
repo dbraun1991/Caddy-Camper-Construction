@@ -1,6 +1,6 @@
 # 0014: Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-11
+Status: Klärung nötig · Value: 7 · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: Seil durch zwei Ø-20-Löcher, Karabiner an die Öse, Reepschnur, Dehnung bei der kurzen Länge vernachlässigbar) → [ADR 0016](../adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
 Konflikte: ADR 0016 (Stahlwinkel außen an S1/S2) — gelöst: Nachtrag 2026-12-11, Seil statt Winkel
@@ -59,6 +59,28 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
 10. Unter „Umsetzung“: gemessene Mindestabstände der Löcher zu Schienen, Schublade und R1 pro Seite.
 
 ## Offene Fragen
+
+- **Runner, 2026-12-11 — Kriterium 2 verletzt, nichts geändert.** Mit den Werten aus Kriterium 1 (Ø 20, z = 866,
+  y = 115 / 215) liegt der Lochrand nur **24 mm** vor der Hinterkante des Wandkörpers (z = 900), gefordert sind
+  mindestens 50 mm. Alle anderen Bedingungen sind erfüllt. Gemessen im Modell (Lochrand bis Teil, in der Wandebene,
+  für S1 und S2 gleich):
+
+  | Abstand | Loch y 115 | Loch y 215 | gefordert |
+  |---|---|---|---|
+  | Hinterkante Wandkörper (z 900) | **24** | **24** | ≥ 50 |
+  | Vorderkante / Unterkante / Oberkante | 856 / 87 / 195 | 856 / 187 / 95 | ≥ 50 |
+  | R1 (z ab 882) | 6 | 6 | ≥ 5 |
+  | Schublade D1/D2 eingefahren (bis z 846,5) | 9,5 | 9,5 | ≥ 5 |
+  | Schublade-Schiene E-D1-b / E-D2-a (bis z 850, y 99–152) | 6 | — | ≥ 5 |
+  | Sitz-Schiene E-C1-b / E-C2-a (bis z 870, y bis 94) | 11 | — | ≥ 5 |
+  | Sitzbrett C1/C2 / Wange | 21,5 / 39,5 | — | ≥ 5 |
+  | Zapfen | > 40 | > 40 | ≥ 5 |
+
+  Die 50-mm-Kantenregel lässt sich hinten gar nicht einhalten: Die Lochmitte müsste bei z ≤ 840 liegen, und dort
+  steht die eingefahrene Schublade (bis z 846,5). Die Löcher liegen zwangsläufig im Streifen z 850–882 (ADR 0016).
+  **Frage:** Gilt die 50-mm-Regel hinten nicht (z. B. nur oben/unten/vorn, hinten reicht der R1-Abstand ≥ 5 mm
+  bzw. ein kleinerer Randabstand wie 20 mm)? Oder soll die Lage geändert werden? Das Holz zwischen Lochrand und
+  Hinterkante ist 24 mm breit, dahinter ist S1/S2 mit R1 verleimt.
 
 ## Umsetzung
 

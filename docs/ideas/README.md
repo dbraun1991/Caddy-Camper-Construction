@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur + Karabiner | 7 | 2 Löcher Ø 20 je Seitenwand, V3/V10 weniger, V18/V19 neu |
 
 ## In Arbeit
 
@@ -78,6 +77,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel | 7 | Lochrand nur 24 mm vor der Hinterkante von S1/S2, Regel verlangt 50 — gilt sie hinten? |
 
 ## Rohideen
 
