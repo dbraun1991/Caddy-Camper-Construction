@@ -1,6 +1,6 @@
 # 0014: Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel
 
-Status: Klärung nötig · Value: 7 · Stand: 2026-12-11
+Status: Agent Ready · Value: 7 · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: Seil durch zwei Ø-20-Löcher, Karabiner an die Öse, Reepschnur, Dehnung bei der kurzen Länge vernachlässigbar) → [ADR 0016](../adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
 Konflikte: ADR 0016 (Stahlwinkel außen an S1/S2) — gelöst: Nachtrag 2026-12-11, Seil statt Winkel
@@ -21,7 +21,9 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
 2. `modell.py` prüft die Löcher und bricht mit klarer Meldung ab, wenn eine Bedingung verletzt ist:
    - Der Lochrand hält mindestens 5 mm Abstand zu den Schienen an S1/S2, zu den eingefahrenen Schubladen und
      Brettern (mit Wangen), zu R1 und zu Zapfen.
-   - Der Lochrand hält mindestens 50 mm Abstand zu den Kanten des Wandkörpers.
+   - Der Lochrand hält mindestens 50 mm Abstand zur **Unterkante** des Wandkörpers, in Zugrichtung (das Seil zieht
+     nach unten). Zu Ober-, Vorder- und Hinterkante sind es mindestens 20 mm. (Geändert 2026-12-11 nach der Rückfrage
+     des Runners, siehe unten.)
 
    Gibt es eine Kollision, die Werte **nicht** selbst verschieben, sondern die Idee auf „Klärung nötig“ setzen,
    mit den gemessenen Abständen.
@@ -81,6 +83,11 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
   **Frage:** Gilt die 50-mm-Regel hinten nicht (z. B. nur oben/unten/vorn, hinten reicht der R1-Abstand ≥ 5 mm
   bzw. ein kleinerer Randabstand wie 20 mm)? Oder soll die Lage geändert werden? Das Holz zwischen Lochrand und
   Hinterkante ist 24 mm breit, dahinter ist S1/S2 mit R1 verleimt.
+
+  **Antwort Director, 2026-12-11 — gelöst:** Die 50-mm-Regel war zu pauschal. Das Seil zieht nach unten, deshalb
+  zählt die 50-mm-Regel nur zur Unterkante (87 mm, erfüllt). Der 24-mm-Steg zur Hinterkante liegt quer zur
+  Zugrichtung und ist hinten mit R1 verleimt, die Mindestabstände zu den anderen Kanten sind jetzt 20 mm.
+  Lage bleibt (z 866, y 115 / 215). Kriterium 2 ist angepasst.
 
 ## Umsetzung
 
