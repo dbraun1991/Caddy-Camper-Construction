@@ -459,7 +459,7 @@ def zeichne_bretter(variante, png=False):
                    25, 26, 2.2, papier=True, ausrichtung=links)
     blatt.text(f"Ohne Schubladen und Sitz-/Tischbretter — die kommen gefräst, bemaßt auf den Blättern "
                f"{BLATT_ELEMENTE - len(SCHUBLADENBLAETTER)}–{BLATT_ELEMENTE}. Lüftungslöcher: Blätter "
-               f"{BLATT_GESAMT - 1}–{BLATT_GESAMT}.",
+               f"{BLATT_GESAMT - 2}–{BLATT_GESAMT}.",
                25, 14, 2.2, papier=True, ausrichtung=links)
     x0, y0 = 120, 46
     for x, kopf in ((x0, "Pos."), (x0 + 22, "Langname"), (x0 + 72, "Maß"), (x0 + 96, "mm"), (x0 + 104, "Stk.")):
@@ -495,8 +495,9 @@ SCHUBLADENBLAETTER = [  # (Dateiname, Titel, Kasten)
 ELEMENTBLATT = ("elemente-c1-c3", "Sitz-/Tischbretter C1–C3")   # Bretter + Wangen zum Nachmessen (ADR 0029/0031)
 BOHRPLAN = ("bohrplan-liegeflaeche", "Bohrplan Liegefläche T1 / F1 / F2")   # Lüftungslöcher von Hand (ADR 0035)
 BOHRPLAN_RAND = ("bohrplan-randmasse", "Bohrplan Liegefläche — Randmaße")    # Schräglinien ab Brettkante
-BLATT_GESAMT = 1 + len(ANSICHTEN) + 1 + len(DETAILBLAETTER) + len(SCHUBLADENBLAETTER) + 1 + 2   # Blatt 1 = „Bezeichnungen“
-BLATT_ELEMENTE = BLATT_GESAMT - 2                                    # die letzten zwei = Bohrplan
+BOHRPLAN_R1 = ("bohrplan-r1", "Bohrplan Rückwand R1")   # Lüftungslöcher R1, beide Anreißmethoden (ADR 0035, 2026-12-11)
+BLATT_GESAMT = 1 + len(ANSICHTEN) + 1 + len(DETAILBLAETTER) + len(SCHUBLADENBLAETTER) + 1 + 3   # Blatt 1 = „Bezeichnungen“
+BLATT_ELEMENTE = BLATT_GESAMT - 3                                    # die letzten drei = Bohrplan
 
 
 def brett_geometrie(alle, p, id, ansicht):
@@ -1019,26 +1020,46 @@ def zeichne_elemente(variante, datei, titel, nr, png=False):
     return pfad
 
 
-# ── Letzte Blätter: Bohrplan Lüftungslöcher T1 / F1 / F2, 1:10 (ADR 0035) ─────────
+# ── Letzte Blätter: Bohrplan Lüftungslöcher T1 / F1 / F2 und R1, 1:10 (ADR 0035) ────
 BOHRPLAN_LAGE = {"T1": (40, 128), "F1": (215, 148), "F2": (215, 62)}   # Papier: linke untere Ecke je Brett
 RANDMASS_LAGE = dict(BOHRPLAN_LAGE, F1=(215, 160), F2=(215, 68))                    # Randmaße brauchen mehr Platz zwischen F1/F2
 
 
 def _bohrbrett(alle, id):
-    """Brett in Blattkoordinaten (u = Fahrerseite links, v = ab Vorderkante): Maße, Hilfslinien, Löcher,
-    alle Rasterpunkte (auch ausgelassene) und die Schräglinien (u + v = s bzw. u − v = d) bei Muster diagonal."""
+    """Brett in Blattkoordinaten: Maße, Hilfslinien, Löcher, alle Rasterpunkte (auch ausgelassene) und die
+    Schräglinien (u + v = s bzw. u − v = d) bei Muster diagonal.
+    Liegebrett (Ebene x–z): Blick von oben, u = ab Fahrerseite (links), v = ab Vorderkante.
+    Rückwand R1 (Ebene x–y): Blick von hinten auf die Außenseite (von den Rücksitzen her), so wie das Brett auf
+    der Werkbank liegt — u = ab Beifahrerseite (links), v = ab Unterkante des Brettkörpers (ohne Zapfen)."""
     t = teil(alle, id)
-    (x0, x1), _, (z0, z1) = t["box"]
+    (x0, x1), (y0, y1), (z0, z1) = t["box"]
     l = t["lueftung"]
-    us = [round(x1 - x, 2) for x in l["x"]]                     # Index i wie im Modell (x aufsteigend)
-    vs = [round(z - z0, 2) for z in l["z"]]
+    if l.get("ebene") == "xy":
+        fu, b0, hoehe, bs = (lambda x: x - x0), y0, y1 - y0, l["y"]
+    else:
+        fu, b0, hoehe, bs = (lambda x: x1 - x), z0, z1 - z0, l["z"]
+    us = [round(fu(x), 2) for x in l["x"]]                       # Index i wie im Modell (x aufsteigend)
+    vs = [round(b - b0, 2) for b in bs]
     punkte = [(us[i], vs[j]) for j in range(len(vs)) for i in range(len(us))
               if l["muster"] != "diagonal" or (i + j) % 2 == l["paritaet"]]
-    loecher = [(round(x1 - x, 2), round(z - z0, 2)) for x, z in l["mitten"]]
+    loecher = [(round(fu(x), 2), round(b - b0, 2)) for x, b in l["mitten"]]
     summen = sorted({round(u + v, 2) for u, v in punkte})
     differenzen = sorted({round(u - v, 2) for u, v in punkte})
-    return {"t": t, "l": l, "breite": x1 - x0, "hoehe": z1 - z0, "us": sorted(us), "vs": vs, "punkte": punkte,
-            "loecher": loecher, "summen": summen, "differenzen": differenzen}
+    return {"t": t, "l": l, "breite": x1 - x0, "hoehe": hoehe, "us": sorted(us), "vs": vs, "punkte": punkte,
+            "loecher": loecher, "summen": summen, "differenzen": differenzen, "fu": fu, "b0": b0}
+
+
+def _liegebretter(lu):
+    """Die Liegebretter mit Lüftungslöchern (Blätter Bohrplan Liegefläche); R1 hat ein eigenes Blatt."""
+    return [id for id in lu["bretter"] if id != "R1"]
+
+
+def _schlitze_r1(blatt, alle, b):
+    """Durchgehende Schlitze in R1 für die hinteren Zapfen von M1/M2 als Kontur (zur Orientierung)."""
+    for z in (z for z in alle if "R1" in z.get("steckt_in", [])):
+        (zx0, zx1), (zy0, zy1), _ = z["box"]
+        u0, u1 = sorted((b["fu"](zx0), b["fu"](zx1)))
+        blatt.rechteck(u0, zy0 - b["b0"], u1, zy1 - b["b0"], "kontur")
 
 
 def _schraeglinie(art, c, breite, hoehe):
@@ -1097,6 +1118,50 @@ def _min_abstand_scharnier(alle, lu):
     return round(beste, 1)
 
 
+def _kante(id):
+    """Beschriftung der unteren Brettkante im Bohrplan."""
+    return {"T1": "Kante zur Heckklappe", "F1": "Kante zu T1", "F2": "Kante zu F1",
+            "R1": "Unterkante (auf B1), Beifahrerseite links"}[id]
+
+
+def _zeichne_raster(blatt, alle, id, lu):
+    """Ein Brett mit Hilfsraster, Bohrungen und Maßketten an blatt.mitte (1:10). Gibt die Lochzahl zurück."""
+    m = blatt.m
+    links = (bd.TextAlign.LEFT, bd.TextAlign.CENTER)
+    b = _bohrbrett(alle, id)
+    breite, hoehe, us, vs, l = b["breite"], b["hoehe"], b["us"], b["vs"], b["l"]
+    blatt.rechteck(0, 0, breite, hoehe, "kontur")
+    for u in us:
+        blatt.linie(blatt.p(u, 0)[:2], blatt.p(u, hoehe)[:2], ebene="verdeckt")
+    for v in vs:
+        blatt.linie(blatt.p(0, v)[:2], blatt.p(breite, v)[:2], ebene="verdeckt")
+    zeichne_scharniere(blatt, alle, id)
+    for u, v in b["loecher"]:
+        px, py, _ = blatt.p(u, v)
+        blatt.ebenen["sichtbar"].append(bd.Pos(px, py) * bd.Circle(l["durchmesser"] / 2 * m).edges()[0])
+    for i, zeile in enumerate(scharnier_text(alle, id)):
+        blatt.text(zeile, blatt.mitte[0], blatt.mitte[1] - 9 - i * 3.6, 2.2, papier=True, ausrichtung=links)
+    a = us[1] - us[0] if len(us) > 1 else lu["abstand"]
+    # quer: Rand · n × Abstand · Rand (über dem Brett), längs: dasselbe links
+    blatt.mass((us[0], hoehe), (0, hoehe), 6)                    # von rechts nach links: Maß über dem Brett
+    blatt.mass((us[-1], hoehe), (us[0], hoehe), 6, f"{len(us) - 1} × {fmt(a)} = {fmt(us[-1] - us[0])}")
+    blatt.mass((breite, hoehe), (us[-1], hoehe), 6)
+    blatt.mass((breite, hoehe), (0, hoehe), 14, f"{fmt(breite)} gesamt")
+    blatt.mass((0, vs[0]), (0, 0), 6)
+    if len(vs) > 1:
+        blatt.mass((0, vs[-1]), (0, vs[0]), 6, f"{len(vs) - 1} × {fmt(a)}")
+    blatt.mass((0, hoehe), (0, vs[-1]), 6)
+    blatt.mass((0, hoehe), (0, 0), 16, f"{fmt(hoehe)} gesamt")
+    if id == "R1":
+        _schlitze_r1(blatt, alle, b)
+    kante = _kante(id)
+    blatt.text(f"{id} — {langname(alle, id)}: {len(b['loecher'])} Löcher Ø {fmt(l['durchmesser'])}"
+               + (", von hinten gesehen (Außenseite)" if id == "R1" else ""),
+               blatt.mitte[0], blatt.mitte[1] + hoehe * m + 22, 3.0, papier=True, ausrichtung=links)
+    blatt.text(f"↓ {kante}", blatt.mitte[0] + breite * m / 2, blatt.mitte[1] - 4, 2.4, papier=True)
+    return len(b["loecher"])
+
+
 def zeichne_bohrplan(variante, datei, titel, nr, png=False):
     """Lüftungslöcher (ADR 0035) zum Anreißen mit Hilfsraster: Längs- und Querlinien gestrichelt, Bohrungen als
     Kreis — bei Muster diagonal nur an jeder zweiten Kreuzung (Schachbrett). Blick von oben, Fahrerseite links,
@@ -1108,45 +1173,17 @@ def zeichne_bohrplan(variante, datei, titel, nr, png=False):
     blatt = Blatt((0, 0), m)
     links = (bd.TextAlign.LEFT, bd.TextAlign.CENTER)
     summe = 0
-    for id in lu["bretter"]:
-        b = _bohrbrett(alle, id)
-        breite, hoehe, us, vs, l = b["breite"], b["hoehe"], b["us"], b["vs"], b["l"]
+    for id in _liegebretter(lu):
         blatt.mitte = BOHRPLAN_LAGE[id]
-        blatt.rechteck(0, 0, breite, hoehe, "kontur")
-        for u in us:
-            blatt.linie(blatt.p(u, 0)[:2], blatt.p(u, hoehe)[:2], ebene="verdeckt")
-        for v in vs:
-            blatt.linie(blatt.p(0, v)[:2], blatt.p(breite, v)[:2], ebene="verdeckt")
-        zeichne_scharniere(blatt, alle, id)
-        for u, v in b["loecher"]:
-            px, py, _ = blatt.p(u, v)
-            blatt.ebenen["sichtbar"].append(bd.Pos(px, py) * bd.Circle(l["durchmesser"] / 2 * m).edges()[0])
-        for i, zeile in enumerate(scharnier_text(alle, id)):
-            blatt.text(zeile, blatt.mitte[0], blatt.mitte[1] - 9 - i * 3.6, 2.2, papier=True, ausrichtung=links)
-        summe += len(b["loecher"])
-        a = us[1] - us[0] if len(us) > 1 else lu["abstand"]
-        # quer: Rand · n × Abstand · Rand (über dem Brett), längs: dasselbe links
-        blatt.mass((us[0], hoehe), (0, hoehe), 6)                    # von rechts nach links: Maß über dem Brett
-        blatt.mass((us[-1], hoehe), (us[0], hoehe), 6, f"{len(us) - 1} × {fmt(a)} = {fmt(us[-1] - us[0])}")
-        blatt.mass((breite, hoehe), (us[-1], hoehe), 6)
-        blatt.mass((breite, hoehe), (0, hoehe), 14, f"{fmt(breite)} gesamt")
-        blatt.mass((0, vs[0]), (0, 0), 6)
-        if len(vs) > 1:
-            blatt.mass((0, vs[-1]), (0, vs[0]), 6, f"{len(vs) - 1} × {fmt(a)}")
-        blatt.mass((0, hoehe), (0, vs[-1]), 6)
-        blatt.mass((0, hoehe), (0, 0), 16, f"{fmt(hoehe)} gesamt")
-        kante = "Kante zur Heckklappe" if id == "T1" else f"Kante zu {'T1' if id == 'F1' else 'F1'}"
-        blatt.text(f"{id} — {langname(alle, id)}: {len(b['loecher'])} Löcher Ø {fmt(l['durchmesser'])}",
-                   blatt.mitte[0], blatt.mitte[1] + hoehe * m + 22, 3.0, papier=True, ausrichtung=links)
-        blatt.text(f"↓ {kante}", blatt.mitte[0] + breite * m / 2, blatt.mitte[1] - 4, 2.4, papier=True)
+        summe += _zeichne_raster(blatt, alle, id, lu)
 
     diagonal = lu.get("muster") == "diagonal"
     schritt = lu["abstand"] / 2 if diagonal else lu["abstand"]
     flaeche = 3.1416 * (lu["durchmesser"] / 2) ** 2 / (2 * schritt ** 2 if diagonal else schritt ** 2)
     hinweise = [
-        f"Ø {fmt(lu['durchmesser'])} mm — ANNAHME, bis die vorhandenen",
-        "Bohrer nachgeschaut sind (parameter.json →",
-        "lueftung, neu erzeugen).",
+        f"Ø {fmt(lu['durchmesser'])} mm — bestätigt: Forstnerbohrer,",
+        "F1 so gebohrt (Bauherr 2026-12-11).",
+        f"Rückwand R1 mit demselben Raster: Blatt {nr + 2}.",
         "",
     ] + ([
         "Muster um 45° gedreht: Löcher auf Schräglinien,",
@@ -1183,14 +1220,9 @@ def zeichne_bohrplan(variante, datei, titel, nr, png=False):
     return _bohrblatt_schreiben(blatt, variante, datei, png)
 
 
-def zeichne_bohrplan_rand(variante, datei, titel, nr, png=False):
-    """Randmaße der Schräglinien (ADR 0035, Muster diagonal): wo jede Lochlinie die Brettkanten trifft, als
-    Koordinate ab der Ecke unten links — so lassen sich die Linien mit Lineal von Kante zu Kante ziehen."""
-    p = modell.lade_parameter()
-    alle = modell.teile(p, variante)
-    lu = p["lueftung"]
-    m = 1 / 10
-    blatt = Blatt((0, 0), m)
+def _zeichne_randmasse(blatt, alle, id):
+    """Ein Brett mit Schräglinien und Randmarken (Ordinaten ab Ecke unten links) an blatt.mitte (1:10)."""
+    m = blatt.m
     links = (bd.TextAlign.LEFT, bd.TextAlign.CENTER)
 
     def marke(u, v, kante, lang=False):
@@ -1207,42 +1239,58 @@ def zeichne_bohrplan_rand(variante, datei, titel, nr, png=False):
         blatt.ebenen["text"].append(bd.Pos(x, y) * bd.Rot(0, 0, drehung) *
                                     bd.Text(fmt(round(wert, 1)), 2.0, font=SCHRIFT, text_align=ausr))
 
-    for id in lu["bretter"]:
-        b = _bohrbrett(alle, id)
-        breite, hoehe, l = b["breite"], b["hoehe"], b["l"]
+    b = _bohrbrett(alle, id)
+    breite, hoehe, l = b["breite"], b["hoehe"], b["l"]
+    blatt.rechteck(0, 0, breite, hoehe, "kontur")
+    treffer = set()
+    for art, werte in (("s", b["summen"]), ("d", b["differenzen"])):
+        for c in werte:
+            strecke = _schraeglinie(art, c, breite, hoehe)
+            if not strecke:
+                continue
+            blatt.linie(blatt.p(*strecke[0])[:2], blatt.p(*strecke[1])[:2], ebene="verdeckt")
+            treffer |= set(strecke)
+    je_kante = {}
+    for u, v in sorted(treffer):
+        kanten = [k for k, ok in (("unten", abs(v) < 1e-6), ("oben", abs(v - hoehe) < 1e-6),
+                                  ("links", abs(u) < 1e-6), ("rechts", abs(u - breite) < 1e-6)) if ok]
+        for k in kanten[:1]:                                      # Ecke: nur einmal beschriften
+            je_kante.setdefault(k, []).append((u, v))
+    for k, marken in je_kante.items():
+        marken.sort(key=lambda q: q[0] if k in ("unten", "oben") else q[1])
+        vorher, lang = None, False
+        for u, v in marken:
+            pos = u if k in ("unten", "oben") else v
+            lang = vorher is not None and pos - vorher < 40 and not lang   # eng: abwechselnd lang
+            marke(u, v, k, lang)
+            vorher = pos
+    zeichne_scharniere(blatt, alle, id)
+    for u, v in b["loecher"]:
+        px, py, _ = blatt.p(u, v)
+        blatt.ebenen["sichtbar"].append(bd.Pos(px, py) * bd.Circle(l["durchmesser"] / 2 * m).edges()[0])
+    if id == "R1":
+        _schlitze_r1(blatt, alle, b)
+    kante = _kante(id)
+    blatt.text(f"{id} — {langname(alle, id)}: {fmt(breite)} × {fmt(hoehe)}, {len(b['loecher'])} Löcher"
+               + (", von hinten gesehen (Außenseite)" if id == "R1" else ""),
+               blatt.mitte[0], blatt.mitte[1] + hoehe * m + 22, 3.0, papier=True, ausrichtung=links)
+    blatt.text(f"↓ {kante}", blatt.mitte[0] + breite * m / 2, blatt.mitte[1] - 18, 2.4, papier=True)
+    blatt.text("0", blatt.mitte[0] - 2.5, blatt.mitte[1] - 2.5, 2.0, papier=True)
+
+
+def zeichne_bohrplan_rand(variante, datei, titel, nr, png=False):
+    """Randmaße der Schräglinien (ADR 0035, Muster diagonal): wo jede Lochlinie die Brettkanten trifft, als
+    Koordinate ab der Ecke unten links — so lassen sich die Linien mit Lineal von Kante zu Kante ziehen."""
+    p = modell.lade_parameter()
+    alle = modell.teile(p, variante)
+    lu = p["lueftung"]
+    m = 1 / 10
+    blatt = Blatt((0, 0), m)
+    links = (bd.TextAlign.LEFT, bd.TextAlign.CENTER)
+
+    for id in _liegebretter(lu):
         blatt.mitte = RANDMASS_LAGE[id]
-        blatt.rechteck(0, 0, breite, hoehe, "kontur")
-        treffer = set()
-        for art, werte in (("s", b["summen"]), ("d", b["differenzen"])):
-            for c in werte:
-                strecke = _schraeglinie(art, c, breite, hoehe)
-                if not strecke:
-                    continue
-                blatt.linie(blatt.p(*strecke[0])[:2], blatt.p(*strecke[1])[:2], ebene="verdeckt")
-                treffer |= set(strecke)
-        je_kante = {}
-        for u, v in sorted(treffer):
-            kanten = [k for k, ok in (("unten", abs(v) < 1e-6), ("oben", abs(v - hoehe) < 1e-6),
-                                      ("links", abs(u) < 1e-6), ("rechts", abs(u - breite) < 1e-6)) if ok]
-            for k in kanten[:1]:                                      # Ecke: nur einmal beschriften
-                je_kante.setdefault(k, []).append((u, v))
-        for k, marken in je_kante.items():
-            marken.sort(key=lambda q: q[0] if k in ("unten", "oben") else q[1])
-            vorher, lang = None, False
-            for u, v in marken:
-                pos = u if k in ("unten", "oben") else v
-                lang = vorher is not None and pos - vorher < 40 and not lang   # eng: abwechselnd lang
-                marke(u, v, k, lang)
-                vorher = pos
-        zeichne_scharniere(blatt, alle, id)
-        for u, v in b["loecher"]:
-            px, py, _ = blatt.p(u, v)
-            blatt.ebenen["sichtbar"].append(bd.Pos(px, py) * bd.Circle(l["durchmesser"] / 2 * m).edges()[0])
-        kante = "Kante zur Heckklappe" if id == "T1" else f"Kante zu {'T1' if id == 'F1' else 'F1'}"
-        blatt.text(f"{id} — {langname(alle, id)}: {fmt(breite)} × {fmt(hoehe)}, {len(b['loecher'])} Löcher",
-                   blatt.mitte[0], blatt.mitte[1] + hoehe * m + 22, 3.0, papier=True, ausrichtung=links)
-        blatt.text(f"↓ {kante}", blatt.mitte[0] + breite * m / 2, blatt.mitte[1] - 18, 2.4, papier=True)
-        blatt.text("0", blatt.mitte[0] - 2.5, blatt.mitte[1] - 2.5, 2.0, papier=True)
+        _zeichne_randmasse(blatt, alle, id)
 
     hinweise = [
         "Randmaße der Schräglinien (Muster 45°).",
@@ -1268,6 +1316,61 @@ def zeichne_bohrplan_rand(variante, datei, titel, nr, png=False):
                       nr, hinweise, [("kontur", "Brettkante"), ("verdeckt", "Schräglinie durch die Bohrungen"),
                                      ("kreis", "Bohrung"), ("scharnier", "Scharnierblatt oben (V17)"),
                                      ("scharnier_unten", "Scharnierblatt unten (V17)")])
+    return _bohrblatt_schreiben(blatt, variante, datei, png)
+
+
+def zeichne_bohrplan_r1(variante, datei, titel, nr, png=False):
+    """Lüftungslöcher in der Rückwand R1 (ADR 0035, Nachtrag 2026-12-11): oben Hilfsraster, unten Randmaße der
+    Schräglinien — beide Anreißmethoden auf einem Blatt. Blick von hinten auf die Außenseite, wie das Brett auf
+    der Werkbank liegt; Ordinaten ab der Ecke unten links (Beifahrerseite, Unterkante des Brettkörpers)."""
+    p = modell.lade_parameter()
+    alle = modell.teile(p, variante)
+    lu = p["lueftung"]
+    blatt = Blatt((0, 0), 1 / 10)
+    blatt.mitte = (60, 190)
+    anzahl = _zeichne_raster(blatt, alle, "R1", lu)
+    diagonal = lu.get("muster") == "diagonal"
+    if diagonal:
+        blatt.mitte = (60, 110)
+        _zeichne_randmasse(blatt, alle, "R1")
+    l = teil(alle, "R1")["lueftung"]
+    schritt = lu["abstand"] / 2 if diagonal else lu["abstand"]
+    weg = len(l["ausgelassen"])
+    hinweise = [
+        "Rückwand R1: Ausgang nach hinten für die Luft,",
+        "die durch T1 in den Stauraum zieht (ADR 0035).",
+        f"Ø {fmt(lu['durchmesser'])} mm — bestätigt (Forstnerbohrer, Bauherr",
+        "2026-12-11). Bohren, solange die Box noch",
+        "nicht verleimt ist: R1 flach auf der Werkbank.",
+        "",
+        "Blick von hinten auf die Außenseite (die Seite",
+        "zu den Rücksitzen), so wie das Brett auf der",
+        "Werkbank liegt: links = Beifahrerseite,",
+        "unten = Unterkante auf B1. Maße ab dem",
+        "Brettkörper (302 hoch), nicht ab den Zapfen.",
+        "",
+        f"Oben: Hilfsraster {fmt(schritt)} mm, gebohrt wird nur, wo ein",
+        "Kreis gezeichnet ist." + (" Unten: Randmaße der" if diagonal else ""),
+    ] + ([
+        "Schräglinien — Marken an den Kanten setzen und",
+        "mit dem Lineal verbinden; Kreuzung = Bohrung.",
+        "Beide Methoden ergeben dieselben Löcher.",
+    ] if diagonal else []) + [
+        "",
+        f"Ausgelassen ({weg}): Lochrand näher als {fmt(lu['abstand_hindernis'])} mm an",
+        "einem Teil, das an R1 anliegt — Stirnflächen",
+        "und Zapfen von M1/M2, eigene Zapfen. Die",
+        "Schlitze für M1/M2 sind eingezeichnet.",
+        "",
+        "Bohren: Opferbrett darunter fest anpressen,",
+        "senkrecht bohren, beide Seiten leicht brechen.",
+        "",
+        f"R1: {anzahl} Löcher. Liegefläche: Blätter {nr - 2}–{nr - 1}.",
+    ]
+    _bohrblatt_rahmen(blatt, titel, "Lüftungslöcher in der Rückwand, von Hand gebohrt — Hilfsraster und Randmaße "
+                      "(ADR 0035)", nr, hinweise,
+                      [("kontur", "Brettkante, Schlitz für M1/M2"),
+                       ("verdeckt", f"Hilfslinie (alle {fmt(schritt)} mm) bzw. Schräglinie"), ("kreis", "Bohrung")])
     return _bohrblatt_schreiben(blatt, variante, datei, png)
 
 
@@ -1378,7 +1481,7 @@ def zeichne_uebersicht(variante, png=False):
     blatt.text("Blätter: 1 Bezeichnungen · 2–4 Ansichten (1:5) · 5 Box-Bretter (1:10) · "
                f"6–{5 + len(DETAILBLAETTER)} Einzelbretter zum Sägen (1:5) · "
                f"{6 + len(DETAILBLAETTER)}–{BLATT_ELEMENTE} Schubladen und Sitz-/Tischbretter, gefräst (1:5) · "
-               f"{BLATT_GESAMT - 1}–{BLATT_GESAMT} Bohrplan Liegefläche (1:10)",
+               f"{BLATT_GESAMT - 2}–{BLATT_GESAMT - 1} Bohrplan Liegefläche, {BLATT_GESAMT} Bohrplan R1 (1:10)",
                25, 14, 2.2, papier=True, ausrichtung=links)
 
     ordner = ZIEL / variante
@@ -1435,9 +1538,10 @@ def main():
         for nr, (datei, titel, kasten) in enumerate(SCHUBLADENBLAETTER, len(ANSICHTEN) + 3 + len(DETAILBLAETTER)):
             blaetter.append(zeichne_schublade(variante, datei, titel, kasten, nr, png))
         blaetter.append(zeichne_elemente(variante, *ELEMENTBLATT, BLATT_ELEMENTE, png))
-        blaetter.append(zeichne_bohrplan(variante, *BOHRPLAN, BLATT_GESAMT - 1, png))
+        blaetter.append(zeichne_bohrplan(variante, *BOHRPLAN, BLATT_GESAMT - 2, png))
         if p_lueftung_diagonal():
-            blaetter.append(zeichne_bohrplan_rand(variante, *BOHRPLAN_RAND, BLATT_GESAMT, png))
+            blaetter.append(zeichne_bohrplan_rand(variante, *BOHRPLAN_RAND, BLATT_GESAMT - 1, png))
+        blaetter.append(zeichne_bohrplan_r1(variante, *BOHRPLAN_R1, BLATT_GESAMT, png))
         print("\n".join(str(b.relative_to(ZIEL.parent.parent)) for b in blaetter if b.parent.name == variante
                         and b.stem not in ANSICHTEN))
         try:

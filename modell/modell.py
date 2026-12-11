@@ -331,14 +331,18 @@ def _raster(a, b, rand, abstand):
 
 
 def _lueftung(p, alle):
-    """Lüftungslöcher in T1, F1, F2 (ADR 0035).
+    """Lüftungslöcher in T1, F1, F2 (ADR 0035) und R1 (ADR 0035, Nachtrag 2026-12-11).
 
-    muster "gerade": Raster längs (z) × quer (x) im `abstand`, Loch an jedem Schnittpunkt.
+    muster "gerade": Raster längs × quer im `abstand`, Loch an jedem Schnittpunkt.
     muster "diagonal": dasselbe Raster um 45° gedreht — achsparallel ein Hilfsraster von abstand/2, Loch an
     jeder zweiten Kreuzung (Schachbrett); die Schräglinien treffen die Brettkanten alle `abstand` mm.
-    Ein Loch fällt weg, wenn sein Rand näher als `abstand_hindernis` an ein Scharnierblatt oder (bei T1)
-    an eine Wand darunter kommt. Ergebnis als `lueftung` am Brett (Welt-mm): durchmesser, muster,
-    x/z (Hilfslinien), paritaet (diagonal: Kreuzung i + j ≡ paritaet mod 2 wird gebohrt), mitten [[x, z], …]."""
+    Das Raster liegt in der Brettebene: liegende Bretter (dünn in y) in x–z, stehende (R1, dünn in z) in x–y.
+    Ein Loch fällt weg, wenn sein Rand näher als `abstand_hindernis` an ein Hindernis kommt, in der Brettebene
+    gemessen. Liegend: Scharnierblätter und (bei T1) die Wände darunter. Stehend: jedes Teil, das das Brett
+    berührt oder durchdringt (Abstand ≤ 1 mm in allen Achsen) — Stirnflächen und Zapfen der Trennwände, die
+    eigenen Zapfen usw. Ergebnis als `lueftung` am Brett (Welt-mm): durchmesser, muster, ebene ("xz"/"xy"),
+    Hilfslinien x und z bzw. y, paritaet (diagonal: Kreuzung i + j ≡ paritaet mod 2 wird gebohrt),
+    mitten [[x, z], …] bzw. [[x, y], …], ausgelassen (gebohrt wäre, fällt aber wegen eines Hindernisses weg)."""
     lu = p.get("lueftung")
     if not lu:
         return
@@ -348,29 +352,46 @@ def _lueftung(p, alle):
     nach_id = {t["id"]: t for t in alle}
     scharniere = [t["box"] for t in alle if t["gruppe"] == "scharnier"]
 
-    def frei(x, z, hindernisse):
-        for (x0, x1), _, (z0, z1) in hindernisse:
-            dx = max(x0 - x, 0, x - x1)
-            dz = max(z0 - z, 0, z - z1)
-            if (dx * dx + dz * dz) ** 0.5 < r + ab:
+    def frei(a, b, hindernisse):
+        for (a0, a1), (b0, b1) in hindernisse:
+            da = max(a0 - a, 0, a - a1)
+            db = max(b0 - b, 0, b - b1)
+            if (da * da + db * db) ** 0.5 < r + ab:
                 return False
         return True
 
+    def luecke(i, j):
+        return max(i[0] - j[1], j[0] - i[1], 0)
+
     for id in lu["bretter"]:
         t = nach_id[id]
-        (x0, x1), (y0, y1), (z0, z1) = t["box"]
-        # alles, was direkt unter oder auf dem Brett liegt bzw. es durchdringt
-        hindernisse = scharniere + [w["box"] for w in alle
-                                    if w["gruppe"] == "korpus" and w["box"][1][1] >= y0 - 1e-6
-                                    and w["box"][1][0] < y1 and w["box"][2][0] < z1 and w["box"][2][1] > z0]
-        xs, zs = _raster(x0, x1, lu["rand"], schritt), _raster(z0, z1, lu["rand"], schritt)
-        kreuzungen = [(i, j) for j in range(len(zs)) for i in range(len(xs))]
+        box = t["box"]
+        (x0, x1), (y0, y1), (z0, z1) = box
+        dicke = [b[1] - b[0] for b in box]
+        stehend = dicke[2] < dicke[1]                    # dünn in z: Brett steht in der Ebene x–y
+        if stehend:
+            achse_b = 1
+            # alles, was das Brett berührt oder durchdringt, in die Brettebene projiziert
+            hindernisse = [(w["box"][0], w["box"][1]) for w in alle if w["id"] != id
+                           and all(luecke(w["box"][k], box[k]) <= 1 for k in range(3))]
+        else:
+            achse_b = 2
+            # alles, was direkt unter oder auf dem Brett liegt bzw. es durchdringt
+            hindernisse = [(b[0], b[2]) for b in scharniere] + [
+                (w["box"][0], w["box"][2]) for w in alle
+                if w["gruppe"] == "korpus" and w["box"][1][1] >= y0 - 1e-6
+                and w["box"][1][0] < y1 and w["box"][2][0] < z1 and w["box"][2][1] > z0]
+        b0, b1 = box[achse_b]
+        xs, bs = _raster(x0, x1, lu["rand"], schritt), _raster(b0, b1, lu["rand"], schritt)
+        kreuzungen = [(i, j) for j in range(len(bs)) for i in range(len(xs))]
         if diagonal:     # die Schachbrett-Hälfte mit mehr Kreuzungen, bei Gleichstand die mit der Ecke unten links
             paritaet = max((0, 1), key=lambda q: (sum((i + j) % 2 == q for i, j in kreuzungen), -q))
             kreuzungen = [(i, j) for i, j in kreuzungen if (i + j) % 2 == paritaet]
-        mitten = [[xs[i], zs[j]] for i, j in kreuzungen if frei(xs[i], zs[j], hindernisse)]
+        mitten = [[xs[i], bs[j]] for i, j in kreuzungen if frei(xs[i], bs[j], hindernisse)]
+        ausgelassen = [[xs[i], bs[j]] for i, j in kreuzungen if [xs[i], bs[j]] not in mitten]
         t["lueftung"] = {"durchmesser": lu["durchmesser"], "muster": "diagonal" if diagonal else "gerade",
-                         "abstand": lu["abstand"], "x": xs, "z": zs, "mitten": mitten}
+                         "abstand": lu["abstand"], "ebene": "xy" if stehend else "xz",
+                         "x": xs, ("y" if stehend else "z"): bs, "mitten": mitten, "ausgelassen": ausgelassen}
         if diagonal:
             t["lueftung"]["paritaet"] = paritaet
 

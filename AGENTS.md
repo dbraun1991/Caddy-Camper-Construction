@@ -24,7 +24,7 @@ index.html                 — viewer: tab "Dynamisch" (Three.js r128 via CDN), 
 modell/parameter.json      — single source of all build dimensions (mm)
 modell/modell.py           — derives every part as a box + overlap check → modell/modell.js
                               (stdlib only; generated file is committed)
-modell/zeichnungen.py      — build123d: 11 A3 sheets as SVG per corner variant plus
+modell/zeichnungen.py      — build123d: 14 A3 sheets as SVG per corner variant plus
                               werkzeichnungen.pdf (all sheets, for printing)
                               → docs/zeichnungen/ (committed)
 modell/cnc.py              — 2D DXF per board for a CNC routing service, dogbones +
@@ -139,14 +139,18 @@ down.
   tenons green; own scene/camera,
   geometry via `window.BAUTEILE3D` from the 3D tab, directions from
   `modell.explosion()` → `MODELL.explosion` (add new parts there).
-- Ventilation holes in `T1`/`F1`/`F2` ([ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)):
+- Ventilation holes in `T1`/`F1`/`F2` and the rear wall `R1` ([ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)):
   pattern rotated 45° (`lueftung.muster: diagonal`, builder 2026-11-17: diagonal
   lines every 140 mm along an edge = 70 mm helper grid, every other crossing
-  drilled; Ø 20 is an ASSUMPTION until the builder checks their drill bits), holes skipped near hinges and walls
-  under `T1` (`_lueftung()`), drawn with real holes in the viewer
-  (`lochBrett()`), last two drawing sheets "Bohrplan Liegefläche" (helper grid,
-  `zeichne_bohrplan()`) and "… Randmaße" (where each diagonal meets the board
-  edges, ordinates from the bottom-left corner, `zeichne_bohrplan_rand()`),
+  drilled; Ø 20 confirmed 2026-12-11, Forstner, F1 drilled), holes skipped near hinges and walls
+  under `T1` (`_lueftung()`); `R1` (idea 0012) has the grid in its own plane
+  (`lueftung.ebene: xy`, holes `[x, y]`), skipping holes near every part that
+  touches it (`M1/M2` end faces + tenons, own tenons) → 19 holes, 197 in total.
+  Drawn with real holes in the viewer (`lochBrett()`, both planes), drawing
+  sheets "Bohrplan Liegefläche" (helper grid, `zeichne_bohrplan()`), "… Randmaße"
+  (where each diagonal meets the board edges, ordinates from the bottom-left
+  corner, `zeichne_bohrplan_rand()`) and "Bohrplan Rückwand R1" (both methods,
+  seen from behind = outer face, passenger side left, `zeichne_bohrplan_r1()`),
   1:10, drilled by hand — not in any DXF.
 - Drawer CNC job: R2 edge break on the top side as DXF layer `KANTE_R2`
   ([ADR 0034](docs/adrs/0034-milled-r2-edge-break-top-side-only.md), `_kanten_r2()`
@@ -364,8 +368,7 @@ down.
 
 - Ventilation hole Ø 20 confirmed (builder, 2026-12-11: F1 drilled with a
   Forstner Ø 20 in the planned diagonal grid, worked well; F2 and T1 next).
-  `R1` gets the same grid — idea 0012 (Agent Ready) sets the parameter, drawings
-  and viewer. Grip holes in `S1/S2` for lifting the box: idea 0013, open questions.
+  `R1` gets the same grid — done by idea 0012 (model, drawings, viewer). Grip holes in `S1/S2` for lifting the box: idea 0013, open questions.
 - Check on the car whether the upright rear seat back clears the top hinge
   knuckle (~4 mm proud of the box at z 900, ~340 mm high) in Fahrmodus 2
   ([ADR 0037](docs/adrs/0037-strap-hinges-layout-plate-on-the-fixed-side.md)).

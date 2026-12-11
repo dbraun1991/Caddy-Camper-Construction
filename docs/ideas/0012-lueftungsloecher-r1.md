@@ -1,6 +1,6 @@
 # 0012: Lüftungslöcher auch in der Rückwand R1, Ø 20 bestätigt
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-11
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: F1 mit Forstner Ø 20 im geplanten Diagonalraster gebohrt, „sehr gut“; F2 und T1 folgen; R1 „hört sich sinnig an“; Box noch nicht verleimt)
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, README.md, AGENTS.md
 Konflikte: ADR 0032 (R1 einzige Wand gegen seitliches Verwinden, „höchstens Lochraster“) — gelöst: Ø 20 im 140er-Diagonalraster nimmt rund 3 % der Fläche weg, keine Fenster ([ADR 0035](../adrs/0035-ventilation-holes-in-the-sleeping-boards.md), Nachtrag 2026-12-11)
@@ -46,4 +46,54 @@ Annahme mehr.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-11.
+
+**Geändert**
+
+- `modell/parameter.json`: `lueftung.bretter` um `R1` ergänzt, `_durchmesser` = „bestätigt: Forstner Ø 20, F1 so
+  gebohrt (Bauherr 2026-12-11)“, Hinweistexte um R1 ergänzt; `muster`/`abstand`/`rand`/`abstand_hindernis` unverändert.
+- `modell/modell.py` `_lueftung()`: Brettebene aus der dünnsten Achse — liegend (dünn in y) wie bisher x–z mit
+  unveränderter Hindernisregel, stehend (dünn in z, R1) x–y. Hindernisse für stehende Bretter allgemein: jedes Teil,
+  dessen Quader höchstens 1 mm von R1 entfernt ist (berührt/durchdringt), in die Brettebene projiziert — keine
+  festen Koordinaten. `lueftung` trägt jetzt `ebene` ("xz"/"xy"), bei R1 `y` statt `z`, Mitten `[x, y]`, dazu
+  `ausgelassen` (Rasterpunkte, die wegen Hindernissen wegfallen). `modell/modell.js` neu erzeugt.
+- `index.html`: `lochBrett()` kann beide Ebenen (R1 in x–y, um die Stärke in z extrudiert) — gilt für den
+  3D-Reiter und „Explosion“. Legende „T1/F1/F2 und R1 … Ø 20“, Blattauswahl um „Bohrplan Rückwand (R1)“ ergänzt.
+- `modell/zeichnungen.py`: Zeichnen je Brett in `_zeichne_raster()` / `_zeichne_randmasse()` ausgelagert,
+  `_bohrbrett()` kann die Ebene x–y (u ab Beifahrerseite, v ab Unterkante Brettkörper). Neues **Blatt 14
+  „Bohrplan Rückwand R1“** (`zeichne_bohrplan_r1()`, 1:10): oben Hilfsraster, unten Randmaße, Schlitze für M1/M2
+  eingezeichnet. Blätter 12/13 zeigen weiter nur T1/F1/F2 (auf ihnen war kein Platz für R1 mit Randmarken);
+  Hinweis auf Blatt 12: Ø bestätigt statt ANNAHME, Verweis auf Blatt 14. Blattzahl 13 → 14, Verweise auf der
+  Übersicht und Box-Bretter angepasst. `docs/zeichnungen/` (SVG + `werkzeichnungen.pdf`, beide Varianten) neu erzeugt.
+- Doku: `List_of_Materials.md` (Absatz Lüftungslöcher), `README.md` (Blattliste + neue Zeile Bohrplan R1, Absatz
+  Liegefläche, Punkt Lüftungslöcher abgehakt), `AGENTS.md` (Implemented-Eintrag ADR 0035, TODO zu 0012, Blattzahl 14).
+
+**Lochzahlen:** T1 78, F1 65, F2 35 (vorher und nachher gleich), R1 19 — zusammen 197.
+
+**In R1 weggefallen (4):** Mitten x = −210 / +210 bei y = 99 und y = 239 (Welt-mm; auf dem Blatt u = 332 / 752,
+v = 81 / 221) — Lochrand zu nah an den Stirnflächen von M2 bzw. M1 (x ±212…230). Die Mittelreihe (y = 169) hat bei
+x ±210 keinen Rasterpunkt (Schachbrett), dort sitzen die Schlitze `M1-Zh`/`M2-Zh`.
+
+**Selbsttest:** `python3 modell/modell.py` grün, 110 Teile, 0 Überschneidungen (vorher 0). `zeichnungen.py` läuft
+ohne Fehler (beide Varianten, PDF mit 14 Blättern).
+
+**Kriterien**
+
+1. Parameter geprüft (JSON lädt, Werte wie gefordert).
+2. R1-Raster in x–y, Rand ab Brettkörper y 18–320 / x −542…542: Linien x −490…490 (15), y 99/169/239 → 52 mm bzw.
+   81 mm Rand. T1/F1/F2 mit 78/65/35 nachgezählt.
+3. Regel allgemein (≤ 1 mm Abstand in allen Achsen); erfasst M1/M2 samt `M1-Zh`/`M2-Zh`, die eigenen Zapfen
+   `R1-Z*` sowie S1/S2, B1, T1, F1 an den Kanten (deren Projektion liegt außerhalb des Brettkörpers, wirkt dort
+   also nicht).
+4. `modell.js` neu, R1 hat `lueftung` (ebene xy, 19 Mitten).
+5. Eigenes Blatt 14 „Bohrplan Rückwand R1“, beide Methoden, 1:10, als PNG angesehen; Ordinaten ab Ecke unten
+   links von hinten gesehen (Außenseite zu den Rücksitzen, links = Beifahrerseite), so auf dem Blatt beschriftet.
+   Gesamt-PDF neu.
+6. Headless-Chrome (Kopie von `index.html` mit Fehler-Sammler, Erweiterung nicht verbunden): keine Konsolenfehler,
+   R1-Mesh mit 19 Löchern an Welt-Box −542…542 / 18…320 / 882…900, Strahl durch eine Lochmitte trifft nichts,
+   durch volles Holz trifft er. Der Reiter „Explosion“ nutzt dieselbe `lochBrett()`; **dort nicht per Klick im
+   Browser geprüft.**
+7. `cnc.py` neu laufen lassen: DXF unterscheiden sich nur in Zeitstempeln/IDs, keine Löcher; Änderungen
+   zurückgesetzt (`docs/cnc/` nicht committet).
+8. Doku wie oben.
+9. Siehe Lochzahlen und weggefallene Löcher.

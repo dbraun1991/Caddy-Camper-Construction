@@ -29,22 +29,23 @@ window.MODELL = {
    "laenge_f2": 400
   },
   "lueftung": {
-   "_hinweis": "Lüftungslöcher in der Liegefläche gegen Feuchte unter der Matratze (ADR 0035): Raster aus Längs- und Querlinien, Bohrung an jedem Schnittpunkt, von Hand mit Forstnerbohrer gebohrt (nicht in der CNC-Datei). Raster mittig im Brett, Löcher fallen weg, wo sie Rand, Scharnier oder Wand darunter zu nahe kommen",
+   "_hinweis": "Lüftungslöcher in der Liegefläche gegen Feuchte unter der Matratze, dazu in der Rückwand R1 als Ausgang nach hinten (ADR 0035): Raster aus Längs- und Querlinien, Bohrung an jedem Schnittpunkt, von Hand mit Forstnerbohrer gebohrt (nicht in der CNC-Datei). Raster mittig im Brett (bei R1 in der Brettebene x–y), Löcher fallen weg, wo sie Rand, Scharnier, Wand darunter oder (R1) einem anliegenden Teil zu nahe kommen",
    "bretter": [
     "T1",
     "F1",
-    "F2"
+    "F2",
+    "R1"
    ],
    "durchmesser": 20,
    "muster": "diagonal",
    "_muster": "diagonal = Raster um 45° gedreht (Bauherr 2026-11-17): Linien schräg, Loch an jedem Schnittpunkt. Achsparallel entspricht das einem Raster von abstand/2 mit Bohrung an jeder zweiten Kreuzung (Schachbrett) · gerade = Linien längs/quer im `abstand`",
    "abstand": 140,
    "_abstand": "gerade: Abstand der Längs-/Querlinien. diagonal: Abstand der Schräglinien entlang einer Brettkante (140 → Löcher entlang der Linie 99 mm auseinander, Hilfsraster 70 mm)",
-   "_durchmesser": "ANNAHME (2026-11-17), bis der Bauherr seine vorhandenen Bohrer nachgeschaut hat — dann hier eintragen und neu erzeugen",
+   "_durchmesser": "bestätigt: Forstner Ø 20, F1 so gebohrt (Bauherr 2026-12-11)",
    "rand": 50,
    "_rand": "Lochmitte mindestens so weit von jeder Brettkante",
    "abstand_hindernis": 15,
-   "_abstand_hindernis": "Lochrand mindestens so weit von Scharnierblättern (H1/H2) und von den Wänden unter T1 (S1/S2, M1/M2, R1 mit Zapfen)"
+   "_abstand_hindernis": "Lochrand mindestens so weit von Scharnierblättern (H1/H2), von den Wänden unter T1 (S1/S2, M1/M2, R1 mit Zapfen) und bei R1 von allem, was an R1 anliegt (Stirnflächen und Zapfen von M1/M2, eigene Zapfen)"
   },
   "matratze": {
    "breite": 1100,
@@ -339,7 +340,132 @@ window.MODELL = {
    "zuschnitt": [
     1084,
     340
-   ]
+   ],
+   "lueftung": {
+    "durchmesser": 20,
+    "muster": "diagonal",
+    "abstand": 140,
+    "ebene": "xy",
+    "x": [
+     -490.0,
+     -420.0,
+     -350.0,
+     -280.0,
+     -210.0,
+     -140.0,
+     -70.0,
+     0.0,
+     70.0,
+     140.0,
+     210.0,
+     280.0,
+     350.0,
+     420.0,
+     490.0
+    ],
+    "y": [
+     99.0,
+     169.0,
+     239.0
+    ],
+    "mitten": [
+     [
+      -490.0,
+      99.0
+     ],
+     [
+      -350.0,
+      99.0
+     ],
+     [
+      -70.0,
+      99.0
+     ],
+     [
+      70.0,
+      99.0
+     ],
+     [
+      350.0,
+      99.0
+     ],
+     [
+      490.0,
+      99.0
+     ],
+     [
+      -420.0,
+      169.0
+     ],
+     [
+      -280.0,
+      169.0
+     ],
+     [
+      -140.0,
+      169.0
+     ],
+     [
+      0.0,
+      169.0
+     ],
+     [
+      140.0,
+      169.0
+     ],
+     [
+      280.0,
+      169.0
+     ],
+     [
+      420.0,
+      169.0
+     ],
+     [
+      -490.0,
+      239.0
+     ],
+     [
+      -350.0,
+      239.0
+     ],
+     [
+      -70.0,
+      239.0
+     ],
+     [
+      70.0,
+      239.0
+     ],
+     [
+      350.0,
+      239.0
+     ],
+     [
+      490.0,
+      239.0
+     ]
+    ],
+    "ausgelassen": [
+     [
+      -210.0,
+      99.0
+     ],
+     [
+      210.0,
+      99.0
+     ],
+     [
+      -210.0,
+      239.0
+     ],
+     [
+      210.0,
+      239.0
+     ]
+    ],
+    "paritaet": 0
+   }
   },
   {
    "id": "B1",
@@ -436,6 +562,7 @@ window.MODELL = {
     "durchmesser": 20,
     "muster": "diagonal",
     "abstand": 140,
+    "ebene": "xz",
     "x": [
      -490.0,
      -420.0,
@@ -779,6 +906,56 @@ window.MODELL = {
      [
       420.0,
       835.0
+     ]
+    ],
+    "ausgelassen": [
+     [
+      -210.0,
+      65.0
+     ],
+     [
+      210.0,
+      65.0
+     ],
+     [
+      -210.0,
+      205.0
+     ],
+     [
+      210.0,
+      205.0
+     ],
+     [
+      -210.0,
+      345.0
+     ],
+     [
+      210.0,
+      345.0
+     ],
+     [
+      -210.0,
+      485.0
+     ],
+     [
+      210.0,
+      485.0
+     ],
+     [
+      -210.0,
+      625.0
+     ],
+     [
+      210.0,
+      625.0
+     ],
+     [
+      -210.0,
+      765.0
+     ],
+     [
+      210.0,
+      765.0
      ]
     ],
     "paritaet": 0
@@ -3311,6 +3488,7 @@ window.MODELL = {
     "durchmesser": 20,
     "muster": "diagonal",
     "abstand": 140,
+    "ebene": "xz",
     "x": [
      -490.0,
      -420.0,
@@ -3601,6 +3779,20 @@ window.MODELL = {
       1530.0
      ]
     ],
+    "ausgelassen": [
+     [
+      -420.0,
+      1040.0
+     ],
+     [
+      0.0,
+      1040.0
+     ],
+     [
+      420.0,
+      1040.0
+     ]
+    ],
     "paritaet": 0
    }
   },
@@ -3628,6 +3820,7 @@ window.MODELL = {
     "durchmesser": 20,
     "muster": "diagonal",
     "abstand": 140,
+    "ebene": "xz",
     "x": [
      -490.0,
      -420.0,
@@ -3792,6 +3985,20 @@ window.MODELL = {
      [
       490.0,
       1940.0
+     ]
+    ],
+    "ausgelassen": [
+     [
+      -420.0,
+      1730.0
+     ],
+     [
+      0.0,
+      1730.0
+     ],
+     [
+      420.0,
+      1730.0
      ]
     ],
     "paritaet": 0

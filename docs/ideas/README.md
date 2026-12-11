@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0012](0012-lueftungsloecher-r1.md) | Lüftungslöcher auch in der Rückwand R1, Ø 20 bestätigt | 6 | Bohrplan + Viewer, von Hand gebohrt |
 
 ## In Arbeit
 
@@ -100,6 +99,7 @@ flowchart TD
 | [0009](0009-anfrage-hrw-fablab.md) | Anfragetext für das Anmeldeformular des HRW FabLab | 9 | 2026-12-02 · `makerspace-anfrage.txt` (nur lokal) |
 | [0010](0010-ruecksitz-hoehe-fahrmodus.md) | Rücksitze im Viewer: Sitzfläche immer gleich hoch | 6 | 2026-12-02 · Sitzfläche immer 230 mm |
 | [0011](0011-sitze-plausibilitaet.md) | Sitze im Viewer auf Plausibilität prüfen und korrigieren | 7 | 2026-12-02 · 8 Funde behoben, 2 gelassen |
+| [0012](0012-lueftungsloecher-r1.md) | Lüftungslöcher auch in der Rückwand R1, Ø 20 bestätigt | 6 | 2026-12-11 · R1 19 Löcher (4 an M1/M2 weg), Blatt 14 |
 
 ## Verworfen
 

@@ -88,7 +88,7 @@ Die Führungsschienen sind als Teleskop dargestellt ([ADR 0030](docs/adrs/0030-t
 
 ## Werkzeichnungen
 
-Ein Übersichtsblatt „Bezeichnungen“, drei Ansichten nach Dreitafelprojektion (DIN A3 quer, Maßstab 1:5), ein Zuschnittblatt „Box-Bretter“ (1:10), drei Einzelbrett-Blätter (1:5) zum Sägen, zwei Schubladenblätter (1:5: alle Kastenbretter von D1/D2 bzw. D3 flach, Kontur wie die CNC-Dateien, bemaßt), ein Blatt Sitz-/Tischbretter (1:5) und zwei Bohrplan-Blätter für die Lüftungslöcher der Liegefläche (1:10), erzeugt mit [build123d](https://github.com/gumyr/build123d) aus derselben Datenbasis wie der 3D-Viewer:
+Ein Übersichtsblatt „Bezeichnungen“, drei Ansichten nach Dreitafelprojektion (DIN A3 quer, Maßstab 1:5), ein Zuschnittblatt „Box-Bretter“ (1:10), drei Einzelbrett-Blätter (1:5) zum Sägen, zwei Schubladenblätter (1:5: alle Kastenbretter von D1/D2 bzw. D3 flach, Kontur wie die CNC-Dateien, bemaßt), ein Blatt Sitz-/Tischbretter (1:5) und drei Bohrplan-Blätter für die Lüftungslöcher der Liegefläche und der Rückwand R1 (1:10), erzeugt mit [build123d](https://github.com/gumyr/build123d) aus derselben Datenbasis wie der 3D-Viewer:
 
 | Ansicht | Blickrichtung | Wände gezapft |
 |---|---|---|
@@ -103,8 +103,9 @@ Ein Übersichtsblatt „Bezeichnungen“, drei Ansichten nach Dreitafelprojektio
 | **Schublade D1 / D2** (1:5) | Seitenwand, Kastenfront mit Griff, Kastenrückwand, Boden: Zinken, Bodenschlitze/-zapfen, Fenster, Löcher, Griff und Schienenband bemaßt | [SVG](docs/zeichnungen/gezapft/schublade-d1-d2.svg) |
 | **Schublade D3** (1:5) | dieselben vier Bretter für die Mittelschublade (Lochraster statt Fenster) | [SVG](docs/zeichnungen/gezapft/schublade-d3.svg) |
 | **Sitz-/Tischbretter C1–C3** (1:5) | Brett und Wange zum Nachmessen der gefrästen Teile: Aussparungen, Zapfen, Gesamtmaße, Querschnitt | [SVG](docs/zeichnungen/gezapft/elemente-c1-c3.svg) |
-| **Bohrplan Liegefläche T1 / F1 / F2** (1:10) | Lüftungslöcher im 45°-Muster zum Anreißen mit Hilfsraster 70 mm (gebohrt wird jede zweite Kreuzung), Ketten ab Brettkante (Ø angenommen, [ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)) | [SVG](docs/zeichnungen/gezapft/bohrplan-liegeflaeche.svg) |
+| **Bohrplan Liegefläche T1 / F1 / F2** (1:10) | Lüftungslöcher im 45°-Muster zum Anreißen mit Hilfsraster 70 mm (gebohrt wird jede zweite Kreuzung), Ketten ab Brettkante (Ø 20 bestätigt, [ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)) | [SVG](docs/zeichnungen/gezapft/bohrplan-liegeflaeche.svg) |
 | **Bohrplan Liegefläche — Randmaße** (1:10) | wo jede Schräglinie durch die Bohrungen die Brettkanten trifft, als Maß ab der Ecke unten links — Marken setzen, mit dem Lineal verbinden | [SVG](docs/zeichnungen/gezapft/bohrplan-randmasse.svg) |
+| **Bohrplan Rückwand R1** (1:10) | Lüftungslöcher in R1 im selben Muster, Hilfsraster und Randmaße auf einem Blatt, von hinten gesehen (Außenseite, Beifahrerseite links); Löcher an M1/M2 ausgelassen | [SVG](docs/zeichnungen/gezapft/bohrplan-r1.svg) |
 
 Sichtbare Kanten durchgezogen, verdeckte Kanten gestrichelt. **Rot hinterlegt** sind rechnerische Überschneidungen zweier Bauteile — Stellen, an denen der Plan so nicht baubar ist. **Grün** hinterlegt sind gewollte Überdeckungen: Die Zapfen der Wände stecken in Schlitzen und Aussparungen. Dieselben Blätter gibt es für die Rückfallvariante ohne Zapfen (`stumpf`, Ordner nebenan, im Viewer per Auswahlfeld).
 
@@ -187,7 +188,7 @@ Alle Elemente fahren auf **Vollauszug-Schienen 850 mm Schwerlast** aus ([ADR 001
 
 Matratzenbreite: **1.100 mm** (passt in 1.120 mm Innenbreite).
 
-T1, F1 und F2 bekommen Lüftungslöcher unter der Matratze (Muster um 45° gedreht, Schräglinien alle 140 mm an der Kante, Löcher 99 mm auseinander, angenommen Ø 20, von Hand gebohrt, [ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)).
+T1, F1 und F2 bekommen Lüftungslöcher unter der Matratze, die Rückwand R1 dasselbe Raster als Ausgang nach hinten (Muster um 45° gedreht, Schräglinien alle 140 mm an der Kante, Löcher 99 mm auseinander, Ø 20 bestätigt, von Hand gebohrt, [ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)).
 
 ---
 
@@ -264,7 +265,7 @@ Offen:
 - [ ] **CNC-Anbieter anfragen** (Privatkunde, Abholung, Dateiformat, Fräserdurchmesser, Passung, Probestück) und danach `cnc` in `modell/parameter.json` anpassen + `modell/cnc.py` neu erzeugen — Kandidaten im Raum Duisburg: [Einkaufsliste.md §1](./Einkaufsliste.md#option-cnc-fräsen-statt-zuschnitt), erster Kandidat Brockmann Holz (Krefeld)
 - [x] **Plattenbedarf** ([ADR 0033](docs/adrs/0033-plate-count-estimate-shop-nests.md)): `modell/cnc.py` ordnet die Teile grob auf 2.500 × 1.250 an (Faser längs und frei gedreht) und zeigt die Plattenzahl im Reiter „DXF · CNC“. Das Nesting für den Auftrag macht der Anbieter (`alle-teile.dxf` bleibt ungenestet); beim Anfragen nach Reststücken für die beiden D3-Seitenwände fragen
 - [x] **Kantenbruch R2** an den gefrästen Schubladen- und Brettteilen, von oben auf eigenem DXF-Layer, Unterseite von Hand — [ADR 0034](docs/adrs/0034-milled-r2-edge-break-top-side-only.md)
-- [ ] **Lüftungslöcher T1/F1/F2**: Raster, Modell, Viewer und Bohrplan stehen ([ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)); offen: vorhandene Bohrer nachschauen und `lueftung.durchmesser` in `modell/parameter.json` eintragen (angenommen Ø 20 mm)
+- [x] **Lüftungslöcher T1/F1/F2 und R1**: Raster, Modell, Viewer und Bohrplan stehen ([ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)); Ø 20 bestätigt (Forstner, F1 so gebohrt, 2026-12-11), R1 mit demselben Raster
 - [x] **Explosionsansicht** als eigener Reiter (Box, Schubladen, Sitz-/Tischbretter einzeln) — [ADR 0036](docs/adrs/0036-exploded-view-tab.md)
 - [x] **Holz für den CNC-Auftrag gekauft** (2026-12-04, Hornbach Duisburg-Wanheimerort, Online-Zuschnitt, 193,51 €): 18 mm 3 × 900 × 1190 + Probestück 300 × 300, 12 mm 1 × 900 × 1190 + Probestück 300 × 300 — [Einkaufsliste.md §1](./Einkaufsliste.md#hrw-fablab--antwort-und-vorbereitung-stand-2026-12-04)
 - [x] Schienen vollständig bestellt: 3 Paare 170 kg + 3 Paare 80 kg (2026-11-12) — [ADR 0021](docs/adrs/0021-table-board-on-170-kg-runners.md)

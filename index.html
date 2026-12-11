@@ -268,7 +268,7 @@
   <div id="hint">Ziehen: drehen &nbsp;·&nbsp; Rechts ziehen / Shift + Ziehen / 2 Finger: verschieben &nbsp;·&nbsp; Scrollen / Pinch: zoom &nbsp;·&nbsp; Doppelklick: Drehpunkt setzen</div>
 
   <div id="legend">
-    <span style="background:#8B6520;"></span>Holz / Korpus + Liegefläche (Birke-Multiplex · T1/F1/F2 mit Lüftungslöchern im 45°-Muster, Ø angenommen)<br>
+    <span style="background:#8B6520;"></span>Holz / Korpus + Liegefläche (Birke-Multiplex · T1/F1/F2 und R1 mit Lüftungslöchern im 45°-Muster, Ø 20)<br>
     <span style="background:#5DCAA5;"></span>Sitzbrett L/R &nbsp;(Brett 18 mm auf zwei gezapften Wangen, 42,5 mm hoch, bündig mit dem 55-mm-Schienenteil · 870 mm Auszug)<br>
     <span style="background:#EF9F27;"></span>Tischbrett Mitte (Brett 18 mm auf zwei gezapften Wangen, 42,5 mm hoch, bündig mit dem 55-mm-Schienenteil · 870 mm Auszug)<br>
     <span style="background:#378ADD;"></span>Schubladen × 3 &nbsp;(Kasten L/R 226,5 mm, Mitte 229,5 mm hoch, ohne Blende · 850 mm Auszug)<br>
@@ -329,6 +329,7 @@
       <option value="elemente-c1-c3">Sitz-/Tischbretter (C1–C3) — Brett + Wangen bemaßt</option>
       <option value="bohrplan-liegeflaeche">Bohrplan Liegefläche (T1 / F1 / F2) — Lüftungslöcher, Hilfsraster</option>
       <option value="bohrplan-randmasse">Bohrplan Liegefläche — Randmaße der Schräglinien</option>
+      <option value="bohrplan-r1">Bohrplan Rückwand (R1) — Lüftungslöcher, Hilfsraster + Randmaße</option>
     </select>
     <select id="selVariante" onchange="zeigeBlatt()">
       <option value="gezapft">Wände gezapft in Boden- + Deckplatte</option>
@@ -515,24 +516,29 @@
     });
   }
 
-  // Liegebrett mit Lüftungslöchern (ADR 0035): Platte als Umriss mit runden Löchern, um die Stärke
-  // extrudiert. Mittelpunkt wie beim Quader, damit Klappen (anhaengen) und Explosion gleich funktionieren.
+  // Brett mit Lüftungslöchern (ADR 0035): Platte als Umriss mit runden Löchern, um die Stärke
+  // extrudiert. Liegebretter T1/F1/F2 in der Ebene x–z, die Rückwand R1 steht in x–y (lueftung.ebene).
+  // Mittelpunkt wie beim Quader, damit Klappen (anhaengen) und Explosion gleich funktionieren.
   function lochBrett(t, mat, g) {
-    var b = t.box, xm = (b[0][0] + b[0][1]) / 2, zm = (b[2][0] + b[2][1]) / 2;
-    var w = (b[0][1] - b[0][0]) / 2 * S, d = (b[2][1] - b[2][0]) / 2 * S, h = (b[1][1] - b[1][0]) * S;
-    var form = new THREE.Shape();      // u = x, v = −z (nach der Drehung um −90° um x)
+    var b = t.box, stehend = t.lueftung.ebene === 'xy';
+    var xm = (b[0][0] + b[0][1]) / 2, ym = (b[1][0] + b[1][1]) / 2, zm = (b[2][0] + b[2][1]) / 2;
+    var w = (b[0][1] - b[0][0]) / 2 * S;
+    var d = stehend ? (b[1][1] - b[1][0]) / 2 * S : (b[2][1] - b[2][0]) / 2 * S;
+    var h = stehend ? (b[2][1] - b[2][0]) * S : (b[1][1] - b[1][0]) * S;
+    var form = new THREE.Shape();      // liegend: u = x, v = −z (nach der Drehung um −90° um x) · stehend: u = x, v = y
     form.moveTo(-w, -d); form.lineTo(w, -d); form.lineTo(w, d); form.lineTo(-w, d); form.lineTo(-w, -d);
     var r = t.lueftung.durchmesser / 2 * S;
     t.lueftung.mitten.forEach(function (m) {
       var loch = new THREE.Path();
-      loch.absarc((m[0] - xm) * S, -(m[1] - zm) * S, r, 0, Math.PI * 2, true);
+      var v = stehend ? (m[1] - ym) * S : -(m[1] - zm) * S;
+      loch.absarc((m[0] - xm) * S, v, r, 0, Math.PI * 2, true);
       form.holes.push(loch);
     });
     var geo = new THREE.ExtrudeGeometry(form, { depth: h, bevelEnabled: false, curveSegments: 10 });
     geo.translate(0, 0, -h / 2);
-    geo.rotateX(-Math.PI / 2);
+    if (!stehend) geo.rotateX(-Math.PI / 2);
     var mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(xm * S, (b[1][0] + b[1][1]) / 2 * S, zm * S);
+    mesh.position.set(xm * S, ym * S, zm * S);
     (g || sg).add(mesh);
     return mesh;
   }
