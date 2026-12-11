@@ -438,7 +438,8 @@ def zeichne_bretter(variante, png=False):
                 wort += " + 2 Schlitze für Trennwände (M1/M2)"
             blatt.text(wort, breite / 2, hoehe + 30, 2.0)
             if ansicht == "z":
-                zeichne_seilloecher(blatt, alle, p, id, breite, hoehe, 6, 6, text_v=hoehe * 0.12)
+                # Maß ab Hinterkante unter dem oberen Loch, sonst liegt es bei 1:10 auf der Oberkante (Idee 0017)
+                zeichne_seilloecher(blatt, alle, p, id, breite, hoehe, 6, -6, text_v=hoehe * 0.12)
         zeilen.append((kuerzel, name, f"{fmt(breite)} × {fmt(hoehe)}", fmt(staerke), stk))
 
     blatt.rahmen("Box-Bretter", "Zuschnitt aller Platten der Box und der Liegefläche — Birke-Multiplex, "
