@@ -94,3 +94,25 @@ holes:
   against a damp mattress underside. They do not replace airing the mattress.
 - The air under `T1` mixes with the storage space below. Damp textiles in the
   drawers would now also reach the mattress from below.
+
+## Amendment 2026-12-11: Ø 20 confirmed, rear wall R1 added
+
+- The builder drilled `F1` with a Forstner bit Ø 20 in the planned diagonal
+  140 mm grid, and it worked very well. `F2` and `T1` follow. **Ø 20 is no
+  longer an assumption.**
+- **`R1` gets the same grid.** The corpus is not glued yet, so `R1` can still
+  be drilled flat on the bench. The holes in `T1` let the moist air from under
+  the mattress into the storage space. Without holes in `R1` that air only
+  escapes at the front, through the drawer end walls; with them it flows
+  through from front to back. ADR 0032 only ruled out *windows* in `R1`, because
+  `R1` is the only wall against lateral racking. A Ø 20 grid removing about 3 %
+  of the area does not change that. Holes stay clear of the `M1/M2` end faces
+  and their tenons in `R1`, and of `R1`'s own tenons, by `abstand_hindernis`.
+  Implementation: idea [0012](../ideas/0012-lueftungsloecher-r1.md).
+- `S1/S2`, `B1` and `M1/M2` get no ventilation holes:
+  - Behind `S1/S2` is the car's side wall, so little air gets through.
+  - `B1` lies flat on the load floor.
+  - `M1/M2` carry runners on both faces.
+
+  Grip holes in `S1/S2` for lifting the box are a different purpose and still
+  open: idea [0013](../ideas/0013-griffloecher-seitenwaende.md).

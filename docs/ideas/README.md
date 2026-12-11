@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0012](0012-lueftungsloecher-r1.md) | Lüftungslöcher auch in der Rückwand R1, Ø 20 bestätigt | 6 | Bohrplan + Viewer, von Hand gebohrt |
 
 ## In Arbeit
 
@@ -82,6 +83,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0013](0013-griffloecher-seitenwaende.md) | Grifflöcher in S1/S2 zum Ein- und Ausheben | – | 4 Fragen offen (Fingerplatz 20 mm, Form, Lage, R1?) |
 
 ## Umgesetzt
 

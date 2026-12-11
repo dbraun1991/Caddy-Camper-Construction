@@ -362,9 +362,10 @@ down.
 
 ### TODOs
 
-- Builder checks which drill bits they own, then set `lueftung.durchmesser`
-  (and maybe `abstand`) in `modell/parameter.json` and regenerate (ADR 0035,
-  asked 2026-11-17).
+- Ventilation hole Ø 20 confirmed (builder, 2026-12-11: F1 drilled with a
+  Forstner Ø 20 in the planned diagonal grid, worked well; F2 and T1 next).
+  `R1` gets the same grid — idea 0012 (Agent Ready) sets the parameter, drawings
+  and viewer. Grip holes in `S1/S2` for lifting the box: idea 0013, open questions.
 - Check on the car whether the upright rear seat back clears the top hinge
   knuckle (~4 mm proud of the box at z 900, ~340 mm high) in Fahrmodus 2
   ([ADR 0037](docs/adrs/0037-strap-hinges-layout-plate-on-the-fixed-side.md)).
