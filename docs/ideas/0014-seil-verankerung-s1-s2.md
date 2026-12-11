@@ -1,6 +1,6 @@
 # 0014: Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel
 
-Status: Klärung nötig · Value: 7 · Stand: 2026-12-11
+Status: Agent Ready · Value: 7 · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: Seil durch zwei Ø-20-Löcher, Karabiner an die Öse, Reepschnur, Dehnung bei der kurzen Länge vernachlässigbar) → [ADR 0016](../adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
 Konflikte: ADR 0016 (Stahlwinkel außen an S1/S2) — gelöst: Nachtrag 2026-12-11, Seil statt Winkel
@@ -46,12 +46,12 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
    - Der Satz „Winkelpositionen … im Fahrzeug abgenommen“ bezieht sich nur noch auf die optionalen
      Heckklappen-Ösen.
    - Tabelle V: V3 hat 10 Stück (8 innen + 2 optional auf B1). V10 hat 2 Sätze (nur Heckklappen-Ösen).
-   - Neu: **V18** Reepschnur 8 mm, statisch, 2 × ca. 1,5 m. **V19** Schraubkarabiner (Kletterkarabiner mit
+   - Neu: **V19** Reepschnur 8 mm, statisch, 2 × ca. 1,5 m. **V20** Schraubkarabiner (Kletterkarabiner mit
      Verschluss), 2 Stück.
    - In §H oder bei V3 die Regel: Die inneren Eckwinkel bleiben aus dem Seilstreifen hinten an S1/S2 heraus
      (z 850–882, ab 95 mm Höhe).
 8. `Einkaufsliste.md`:
-   - V3, V10 an die neuen Mengen anpassen. V18 und V19 eintragen, mit Preis aus einer aktuellen Shop-Quelle (Link).
+   - V3, V10 an die neuen Mengen anpassen. V19 und V20 eintragen, mit Preis aus einer aktuellen Shop-Quelle (Link).
    - Weil damit Preise neu erhoben sind: Die „Preisstand“-Regel aus AGENTS.md gilt. Entweder nur die neuen Zeilen
      tragen ein eigenes Datum (2026-12-11), oder der Preisstand bleibt und das steht in „Umsetzung“. Keine
      anderen Preise ändern.
@@ -99,6 +99,9 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
   Schraubkarabiner (nächste freie)? Dann bitte Kriterien 7/8 und den ADR-0016-Nachtrag anpassen. Alles andere
   ist geprüft und passt (Abstände siehe erste Frage; mit der neuen Randregel erfüllt: Unterkante 87 ≥ 50,
   Hinterkante 24 ≥ 20).
+
+  **Antwort Director, 2026-12-11 — gelöst:** Mein Fehler. **V19** Reepschnur, **V20** Schraubkarabiner. Kriterien 7/8 und
+  ADR 0016 sind angepasst. V18 (Schrauben 5 × 16) bleibt unverändert.
 
 ## Umsetzung
 

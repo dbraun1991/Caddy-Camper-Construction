@@ -115,7 +115,8 @@ accessory cord, a climbing carabiner and the hole edge in 18 mm birch ply
 - **Parts:**
   - `V3` drops from 12 to 10.
   - `V10` drops from 4 to 2 sets (tailgate eyes only).
-  - New: `V18` accessory cord and `V19` screwgate carabiner.
+  - New: `V19` accessory cord and `V20` screwgate carabiner (`V18` is taken by
+    the 5 × 16 runner screws, ADR 0028).
 - **Limits, unchanged:** this is load securing against tipping while sitting,
   not a certified crash restraint. The ratchet straps (`V11`) stay the redundant
   path and the stop-gap.
