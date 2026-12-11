@@ -30,7 +30,7 @@ Die Holzplatten von Box und Liegefläche tragen seit 2026-11-07 sprechende Buchs
 | | ~~D1-F / D2-F / D3-F~~ | *entfallen (2026-11-12, ADR 0027): früher die Frontblenden — Kürzel nicht neu vergeben* |
 | **E — Schienen** | E1 / E2 | Schwerlastschiene 170 kg (Sitz- und Tischbretter) / Schiene 80 kg (Schubladen) |
 | | E-C1-a … | im Modell je Einzelschiene, z. B. „Schiene Sitzbrett links, an Seitenwand links“ |
-| **V — Verbindungsmittel & Beschläge** | V1 … V17 | Schrauben, Winkel, Dübel, Leim, Gurte, Scharniere — Langnamen in §V |
+| **V — Verbindungsmittel & Beschläge** | V1 … V20 | Schrauben, Winkel, Dübel, Leim, Gurte, Scharniere, Seil und Karabiner der Verankerung — Langnamen in §V |
 | **G — Ausstattung** | G1 … G5 | Matratze, Bezug, Antirutschmatte, Kantenband, Öl |
 | **H — Hinge (Scharniere, Modell)** | H1-1…3 / H2-1…3 | Scharnier Deckplatte ↔ Klappbrett Rücksitz (oben) / Klappbrett Rücksitz ↔ Kopfende (unten); Kaufposition V17 *(S1-1 … S2-3)*. Im Modell je zwei Blätter: `-G` Grundplatte, `-B` Band (ADR 0037) |
 
@@ -264,14 +264,14 @@ Vollauszug 550 mm · 3-teilig · SoftClose · Traglast 105 kg
 | V1 | Spanplattenschrauben (Korpus, Stirnkante) | Torx Senkkopf 4 × 45 mm | ~80 Stk. |
 | V2 | Spanplattenschrauben (80-kg-Schienen an Wände und Schubladen) | Torx 3,5 × 16 mm, Flach-/Tellerkopf — Lochgröße der Schiene prüfen | ~70 Stk. |
 | V18 | Spanplattenschrauben (170-kg-Schienen an Wände und Wangen, M6-Löcher) | Torx 5 × 16 mm, Flach-/Tellerkopf | ~60 Stk. |
-| V3 | Stahlwinkel (Korpus 8× innen + Fahrzeug 4×: 2 außen an S1/S2 hinten, 2 optional auf B1 vorne, → §H5) | 40 × 40 × 2 mm | 12 Stk. |
+| V3 | Stahlwinkel (Korpus 8× innen + 2 optional auf B1 vorne für die Heckklappen-Ösen, → §H5). Die inneren Eckwinkel bleiben aus dem Seilstreifen hinten an S1/S2 heraus: z 850–882, ab 95 mm Höhe ([ADR 0016](docs/adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11) | 40 × 40 × 2 mm | 10 Stk. |
 | V4 | Holzdübel (nur für die Rückfallvariante „stumpf“ nötig) | Ø 8 × 40 mm | ~30 Stk. |
 | V5 | Holzleim D3 (wasserfest) | 750 ml | 1 Flasche |
 | V6 | ~~Schubladengriff~~ — entfällt, Griffausschnitt in der Kastenfront ([ADR 0027](docs/adrs/0027-no-drawer-front-panels-box-front-with-grip-cut-out.md)) | — | — |
 | V7 | Spanplattenschrauben (Winkel) | Torx Senkkopf 4 × 30/40 mm | je ~100 Stk. |
 | V8 | ~~Spanplattenschrauben Schubladenböden~~ — entfällt, Boden mit Zapfen ([ADR 0024](docs/adrs/0024-cnc-drawer-boxes-finger-joints-and-lightening-windows.md)) | — | — |
 | V9 | Durchsteckschrauben Schienen-Vorderkante (→ §H1) | **M6** × 30 mm + U-Scheibe + Stoppmutter (Datenblatt M6, nicht länger, [ADR 0028](docs/adrs/0028-height-plan-board-on-cheeks-foolproof-runner-layout.md)) | 24 Sätze |
-| V10 | Schrauben Zurrösen-Anbindung (→ §H5) | M8 × 30/40 mm + U-Scheibe + Stoppmutter | 4 Sätze |
+| V10 | Schrauben Zurrösen-Anbindung, nur Heckklappen-Ösen (→ §H5) | M8 × 30/40 mm + U-Scheibe + Stoppmutter | 2 Sätze |
 | V11 | Spanngurt (Ratsche) | ≥ 1,5 m, 2-teilig | 2 Stk. |
 | V12 | ~~Eckleiste Weichholz Schubladen-Innenecken~~ — entfällt, Fingerzinken ([ADR 0024](docs/adrs/0024-cnc-drawer-boxes-finger-joints-and-lightening-windows.md)) | — | — |
 | V13 | ~~Überlappungsleisten Liegefläche~~ — entfällt, ersetzt durch Scharniere V17 ([ADR 0019](docs/adrs/0019-hinged-sleeping-boards-fold-onto-the-corpus.md)) | — | — |
@@ -279,6 +279,8 @@ Vollauszug 550 mm · 3-teilig · SoftClose · Traglast 105 kg
 | V15 | Gurtschlaufe F2 ↔ Kopfstütze, verstellbar (→ §H4) | Gurtband ~25 mm mit Klemmschnalle | 2 Stk. |
 | V17 | Kistenband (T-Form), aufschraubbar, **vorhanden** (gemessen 2026-11-22, ab Rollenmitte): Grundplatte 70 × 30 mm, 3 Löcher; Band 35 mm breit, groß 145 mm / 4 Löcher, klein 115 mm / 3 Löcher; Blätter ~2 mm, Rolle Ø 5–10 mm (→ §H4) — 3 groß T1↔F1 oben, klein–groß–klein F1↔F2 unten | Schrauben max. 15 mm (Platte 18 mm) | 4 groß + 2 klein |
 | V16 | Ausgleich unter F1 (→ §H4) | Leiste 10 × 40 × 1.000 mm oder 10-mm-Gummistreifen | 2 Stk. |
+| V19 | Reepschnur, statisch (Seil-Verankerung an den Rücksitz-Ösen, → §H5, [ADR 0016](docs/adrs/0016-rear-lashing-eyes-carry-the-hold-down.md)) | 8 mm | 2 × ca. 1,5 m |
+| V20 | Schraubkarabiner (Kletterkarabiner mit Verschluss) zur Zurröse (→ §H5) | z. B. HMS mit Schraubverschluss | 2 Stk. |
 
 ---
 
@@ -415,12 +417,12 @@ F2 trägt wenig Last (Kopfbereich) — hier ist Sicherung gegen Verrutschen wich
 
 Maßgeblicher Lastfall ist **Sitzen im Bankmodus**: Eine Person auf dem 850 mm ausgefahrenen Brett hebelt den Korpus um seine Unterkante an der Heckklappe; das Ende an den Rücksitzen will hoch. Grob (mit 900 mm gerechnet, also leicht konservativ): 100 kg am Brettende → **ca. 700 N Niederhaltekraft** am hinteren Ende (≈ 350 N je Öse). Da auch auf dem Tischbrett C3 jemand sitzen darf (ADR 0021), können bis zu drei Personen gleichzeitig hebeln — dann grob das Dreifache. Deshalb:
 
-1. **Rücksitz-Ösen (wichtig):** liegen seitlich neben dem Korpus. Je Seite 1 Stahlwinkel (V3) **außen auf die Seitenwand S1/S2**, hinteres Ende, in die Fläche geschraubt (4 × 30 mm), M8-Schraube mit U-Scheibe und Stoppmutter (V10) in die Öse. Winkelform/Biegung nach der tatsächlichen Ösenlage.
+1. **Rücksitz-Ösen (wichtig), Seil-Verankerung** ([ADR 0016](docs/adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11): Die Ösen liegen seitlich neben dem Korpus. Jede Seitenwand S1/S2 bekommt hinten **zwei Löcher Ø 20 übereinander** (Lochmitte 34 mm vor der Hinterkante, 97 und 197 mm über der Unterkante des Wandkörpers, also 115/215 mm über dem Ladeboden; Blatt `brett-s-m`). Von Hand mit dem Forstner bohren, solange die Box offen ist, Opferbrett darunter. Die Lochkanten innen und außen ca. R3 brechen, damit das Seil nicht scheuert. Eine **Reepschnur 8 mm, statisch (V19)** läuft durch beide Löcher, also um das Holz dazwischen, und mit einem **Schraubkarabiner (V20)** in die Öse. Die Länge wird am Auto mit einem Knoten eingestellt. Das Seil zieht gerade zur Öse, egal wo sie genau sitzt, und drückt auf den unteren Lochrand. Innen läuft es senkrecht im freien Streifen hinter der eingefahrenen Schublade und vor R1 (das Modell prüft ≥ 5 mm Abstand zu Schienen, Schublade, Brett und R1). Grob 250 N je Seite, kurz bis etwa das Doppelte.
 2. **Heckklappen-Ösen (optional):** falls unter dem Korpus, je 1 Winkel von innen auf B1 — nur gegen Verrutschen/Klappern; gegen Kippen bringen sie fast nichts, weil sie am Drehpunkt sitzen.
-3. 2 × Spanngurt (V11) als redundanter Pfad — und als einzige Sicherung, solange die Winkel noch nicht sitzen.
+3. 2 × Spanngurt (V11) als redundanter Pfad — und als einzige Sicherung, solange die Seile noch nicht sitzen.
 4. Antirutschmatte (G3) unter den Korpus — gegen Klappern, **nicht** als Sicherung gerechnet.
 
-Die Winkelpositionen lassen sich nicht aus der Zeichnung ableiten: sie werden im Fahrzeug von den tatsächlichen Ösenpositionen abgenommen.
+Die Winkelpositionen der optionalen Heckklappen-Ösen lassen sich nicht aus der Zeichnung ableiten: sie werden im Fahrzeug von den tatsächlichen Ösenpositionen abgenommen.
 
 ### Montagereihenfolge
 
@@ -429,7 +431,7 @@ Die Winkelpositionen lassen sich nicht aus der Zeichnung ableiten: sie werden im
 3. In derselben Reihenfolge verleimen und von unten und oben verschrauben, Zapfen bündig schleifen; Innenwinkel optional
 4. Schienen erst danach einmessen und montieren — der fertige Korpus gibt das verbindliche Innenmaß (→ H1)
 5. Schubladenkästen bauen (→ H2), einhängen, Lauf prüfen
-6. Korpus ins Fahrzeug, Positionen der Rücksitz-Ösen außen an S1/S2 anreißen (ggf. Heckklappen-Ösen auf B1), Winkel setzen (→ H5)
+6. Korpus ins Fahrzeug (die Seillöcher in S1/S2 sind schon vor dem Verleimen gebohrt), Reepschnur V19 durch die Löcher fädeln, mit Schraubkarabiner V20 in die Rücksitz-Ösen hängen und die Länge mit einem Knoten einstellen (ggf. Heckklappen-Ösen: Winkel auf B1) (→ H5)
 7. Klappbretter F1/F2 mit den Scharnieren V17 an der Deckplatte anschlagen, Ausgleich V16 und Kopfstützen-Schlaufen V15 anpassen (→ H4) — im Fahrzeug, bei umgeklappten Sitzen
 
 ### Was vermieden werden sollte

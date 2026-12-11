@@ -47,6 +47,27 @@ window.MODELL = {
    "abstand_hindernis": 15,
    "_abstand_hindernis": "Lochrand mindestens so weit von Scharnierblättern (H1/H2), von den Wänden unter T1 (S1/S2, M1/M2, R1 mit Zapfen) und bei R1 von allem, was an R1 anliegt (Stirnflächen und Zapfen von M1/M2, eigene Zapfen)"
   },
+  "verankerung": {
+   "_hinweis": "Seil-Verankerung an den Rücksitz-Ösen (ADR 0016, Nachtrag 2026-12-11): je Seitenwand S1/S2 zwei Löcher übereinander, eine Reepschnur (V19) läuft durch beide und mit Schraubkarabiner (V20) zur Zurröse. Von Hand mit Forstner gebohrt, solange die Box offen ist; Kanten innen und außen ca. R3 brechen. Gilt für S1 und S2 gespiegelt (gleiche y/z)",
+   "waende": [
+    "S1",
+    "S2"
+   ],
+   "durchmesser": 20,
+   "z": 866,
+   "_z": "Lochmitte ab Heckende (z = 0): im freien Streifen hinter der eingefahrenen Schublade (bis 846,5) und vor R1 (ab 882), Schienen enden bei 850 (Schublade) bzw. 870 (Sitz, bis 94 hoch)",
+   "hoehen": [
+    115,
+    215
+   ],
+   "_hoehen": "Lochmitten über dem Ladeboden (y in Welt-Koordinaten)",
+   "abstand_teile": 5,
+   "_abstand_teile": "Lochrand mindestens so weit von Schienen an S1/S2, eingefahrenen Schubladen und Brettern (mit Wangen), R1 und Zapfen — in der Wandebene gemessen",
+   "abstand_unterkante": 50,
+   "_abstand_unterkante": "Lochrand mindestens so weit über der Unterkante des Wandkörpers — das Seil zieht nach unten",
+   "abstand_kanten": 20,
+   "_abstand_kanten": "Lochrand mindestens so weit von Ober-, Vorder- und Hinterkante des Wandkörpers (Steg quer zur Zugrichtung)"
+  },
   "klappbein": {
    "_hinweis": "Erwartungswerte, Umbau für später, Verriegelung offen (Idee 0015). Klappbares, längenverstellbares Bein an der Außenkante der Sitzbretter: im Bankmodus auf dem Boden, damit das Gewicht der sitzenden Person in den Boden geht statt als Hebel über die Schienen in die Box (ADR 0016, Nachtrag 2026-12-11). Eingeklappt liegt es unter dem Brett zwischen den Wangen, nach innen Richtung Box",
    "elemente": [
@@ -311,7 +332,56 @@ window.MODELL = {
    "zuschnitt": [
     900,
     340
-   ]
+   ],
+   "seilloecher": {
+    "durchmesser": 20,
+    "ebene": "yz",
+    "mitten": [
+     [
+      115,
+      866
+     ],
+     [
+      215,
+      866
+     ]
+    ],
+    "abstaende": {
+     "R1": 6.0,
+     "E-D1-a": 6.0,
+     "E-D1-b": 6.0,
+     "D1": 9.5,
+     "E-C1-a": 11.0,
+     "E-C1-b": 11.0,
+     "C1": 21.5,
+     "Kante hinten": 24.0,
+     "C1-Wa": 39.5,
+     "C1-Wb": 39.5,
+     "C1-Wa-Z5": 47.0,
+     "C1-Wb-Z5": 47.0,
+     "Kante unten": 87.0,
+     "B1": 87.0,
+     "S1-Z3u": 88.31,
+     "R1-Z4u": 88.31,
+     "Kante oben": 95.0,
+     "S1-Z3o": 96.21,
+     "R1-Z4o": 96.21,
+     "C1-Wa-Z4": 219.67,
+     "C1-Wb-Z4": 219.67,
+     "S1-Z2u": 392.85,
+     "S1-Z2o": 394.85,
+     "C1-Wa-Z3": 398.72,
+     "C1-Wb-Z3": 398.72,
+     "C1-K": 404.96,
+     "C1-Wa-Z2": 578.34,
+     "C1-Wb-Z2": 578.34,
+     "C1-Wa-Z1": 758.15,
+     "C1-Wb-Z1": 758.15,
+     "S1-Z1u": 762.12,
+     "S1-Z1o": 763.16,
+     "Kante vorn": 856.0
+    }
+   }
   },
   {
    "id": "S2",
@@ -336,7 +406,56 @@ window.MODELL = {
    "zuschnitt": [
     900,
     340
-   ]
+   ],
+   "seilloecher": {
+    "durchmesser": 20,
+    "ebene": "yz",
+    "mitten": [
+     [
+      115,
+      866
+     ],
+     [
+      215,
+      866
+     ]
+    ],
+    "abstaende": {
+     "R1": 6.0,
+     "E-D2-a": 6.0,
+     "E-D2-b": 6.0,
+     "D2": 9.5,
+     "E-C2-a": 11.0,
+     "E-C2-b": 11.0,
+     "C2": 21.5,
+     "Kante hinten": 24.0,
+     "C2-Wa": 39.5,
+     "C2-Wb": 39.5,
+     "C2-Wa-Z5": 47.0,
+     "C2-Wb-Z5": 47.0,
+     "Kante unten": 87.0,
+     "B1": 87.0,
+     "S2-Z3u": 88.31,
+     "R1-Z1u": 88.31,
+     "Kante oben": 95.0,
+     "S2-Z3o": 96.21,
+     "R1-Z1o": 96.21,
+     "C2-Wa-Z4": 219.67,
+     "C2-Wb-Z4": 219.67,
+     "S2-Z2u": 392.85,
+     "S2-Z2o": 394.85,
+     "C2-Wa-Z3": 398.72,
+     "C2-Wb-Z3": 398.72,
+     "C2-K": 404.96,
+     "C2-Wa-Z2": 578.34,
+     "C2-Wb-Z2": 578.34,
+     "C2-Wa-Z1": 758.15,
+     "C2-Wb-Z1": 758.15,
+     "S2-Z1u": 762.12,
+     "S2-Z1o": 763.16,
+     "Kante vorn": 856.0
+    }
+   }
   },
   {
    "id": "R1",

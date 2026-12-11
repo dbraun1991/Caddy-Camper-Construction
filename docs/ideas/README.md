@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur + Karabiner | 7 | Codes geklärt: V19 Reepschnur, V20 Karabiner |
 
 ## In Arbeit
 
@@ -103,6 +102,7 @@ flowchart TD
 | [0011](0011-sitze-plausibilitaet.md) | Sitze im Viewer auf Plausibilität prüfen und korrigieren | 7 | 2026-12-02 · 8 Funde behoben, 2 gelassen |
 | [0012](0012-lueftungsloecher-r1.md) | Lüftungslöcher auch in der Rückwand R1, Ø 20 bestätigt | 6 | 2026-12-11 · R1 19 Löcher (4 an M1/M2 weg), Blatt 14 |
 | [0015](0015-klappbein-sitzbretter.md) | Klappbares, verstellbares Bein unter C1/C2 | 3 | 2026-12-11 · Bein 415,5 mm, Umschalter „Beine ausgeklappt“, Verriegelung offen |
+| [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur + Karabiner | 7 | 2026-12-11 · 2 × Ø 20 je Seitenwand, V19/V20, Löcher in Viewer + Blättern |
 
 ## Verworfen
 

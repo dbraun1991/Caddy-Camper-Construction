@@ -437,6 +437,8 @@ def zeichne_bretter(variante, png=False):
                     blatt.rechteck(*lage(w["box"]), "verdeckt")
                 wort += " + 2 Schlitze für Trennwände (M1/M2)"
             blatt.text(wort, breite / 2, hoehe + 30, 2.0)
+            if ansicht == "z":
+                zeichne_seilloecher(blatt, alle, p, id, breite, hoehe, 6, 6, text_v=hoehe * 0.12)
         zeilen.append((kuerzel, name, f"{fmt(breite)} × {fmt(hoehe)}", fmt(staerke), stk))
 
     blatt.rahmen("Box-Bretter", "Zuschnitt aller Platten der Box und der Liegefläche — Birke-Multiplex, "
@@ -498,6 +500,28 @@ BOHRPLAN_RAND = ("bohrplan-randmasse", "Bohrplan Liegefläche — Randmaße")   
 BOHRPLAN_R1 = ("bohrplan-r1", "Bohrplan Rückwand R1")   # Lüftungslöcher R1, beide Anreißmethoden (ADR 0035, 2026-12-11)
 BLATT_GESAMT = 1 + len(ANSICHTEN) + 1 + len(DETAILBLAETTER) + len(SCHUBLADENBLAETTER) + 1 + 3   # Blatt 1 = „Bezeichnungen“
 BLATT_ELEMENTE = BLATT_GESAMT - 3                                    # die letzten drei = Bohrplan
+
+
+def zeichne_seilloecher(blatt, alle, p, id, breite, hoehe, abstand_v, abstand_u, text_v=None):
+    """Löcher der Seil-Verankerung in S1/S2 (ADR 0016, Nachtrag 2026-12-11) auf einer Wand in Ansicht "z"
+    (u = ab Vorderkante, v = ab gelieferter Unterkante inkl. Zapfen). Bemaßt ab Unterkante des Brettkörpers
+    (an der Lochstelle ist kein Zapfen, die Brettkante liegt dort) und ab Hinterkante."""
+    t = teil(alle, id)
+    sl = t.get("seilloecher")
+    if not sl:
+        return
+    (_, (y0, y1), (z0, z1)) = t["box"]
+    unten = y0 - (hoehe - (y1 - y0)) / 2                            # Modell-y der gelieferten Unterkante
+    punkte = sorted(((z - z0, y - unten) for y, z in sl["mitten"]), key=lambda q: q[1])
+    for u, v in punkte:
+        px, py, _ = blatt.p(u, v)
+        blatt.ebenen["kontur"].append(bd.Pos(px, py) * bd.Circle(sl["durchmesser"] / 2 * blatt.m).edges()[0])
+    u = punkte[0][0]
+    kante = y0 - unten                                               # Unterkante des Wandkörpers
+    blatt.kette([(u, v) for v in reversed([kante] + [q[1] for q in punkte])], abstand_v)
+    blatt.mass((breite, punkte[-1][1]), (u, punkte[-1][1]), abstand_u)
+    if text_v is not None:
+        blatt.text(f"Seil-Verankerung: 2 × Ø {fmt(sl['durchmesser'])}, Kanten R3 brechen", breite * 0.45, text_v, 2.0)
 
 
 def brett_geometrie(alle, p, id, ansicht):
@@ -588,6 +612,8 @@ def zeichne_brett(blatt, alle, p, id, gleiche, ansicht):
     blatt.ebenen["abfall"] += list(abfall.faces())
     blatt.rechteck(0, 0, breite, hoehe, "verdeckt")                 # gelieferte Plattenkante
     blatt.ebenen["kontur"] += list(fertig.edges())
+    if ansicht == "z":
+        zeichne_seilloecher(blatt, alle, p, id, breite, hoehe, 12, 6)
 
     t = teil(alle, id)
     stk = 1 + len(gleiche)
@@ -709,7 +735,14 @@ def zeichne_detail(variante, datei, titel, bretter, nr, png=False):
             "",
             "Schnitte zwischen den Zapfen mit der",
             "Stichsäge, an Zapfen auf Linie feilen.",
-        ],
+            "",
+        ] + ([
+            "Nur Seitenwände (S1/S2): 2 Löcher Ø "
+            + fmt(p["verankerung"]["durchmesser"]) + " hinten",
+            "übereinander, Maße ab Unterkante und Hinterkante.",
+            "Seil-Verankerung (ADR 0016), Kanten innen und",
+            "außen ca. R3 brechen. Forstnerbohrer, Opferbrett.",
+        ] if p.get("verankerung") else []),
         "brett-r1": [
             "Zapfen oben und unten an denselben Stellen",
             "(Maßkette unten gilt für beide Kanten).",

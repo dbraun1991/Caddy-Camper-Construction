@@ -236,7 +236,10 @@ down.
   rail-to-wall attachment (§H1), drawer boxes (ADR 0024, replacing ADR 0011's
   box joinery) and front panels (ADR 0011),
   sleeping-platform board joints (§H4), and vehicle tie-down (ADR 0012, amended by ADR 0016:
-  rear lashing eyes beside the corpus, brackets on the outside of `S1/S2`).
+  rear lashing eyes beside the corpus; since the 2026-12-11 amendment a rope anchor instead of the
+  brackets — idea 0014: two Ø 20 holes per side wall, `verankerung` in `modell/parameter.json`,
+  `_seilloecher()` checks clearances and hangs `seilloecher` on `S1/S2`, drawn on `brett-s-m` and
+  "Box-Bretter", real holes in the viewer; cord `V19`, screwgate carabiner `V20`).
 - Shopping list with dated price estimates, a three-tier total budget, and a
   buy order derived from the assembly order ([Einkaufsliste.md](Einkaufsliste.md)).
 - Summer-use considerations beyond the physical build — legal distinction between

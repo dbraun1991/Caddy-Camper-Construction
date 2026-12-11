@@ -319,7 +319,57 @@ def teile(p=None, eckausbildung=None):
     alle = _korpus(p, eck) + _einbauten(p) + _liegeflaeche(p)
     alle += _klappbeine(p, alle)
     _lueftung(p, alle)
+    _seilloecher(p, alle)
     return alle
+
+
+def _seilloecher(p, alle):
+    """Löcher für die Seil-Verankerung in S1/S2 (ADR 0016, Nachtrag 2026-12-11; Idee 0014).
+
+    Je Wand ein Loch pro Höhe in `hoehen` bei `z`, Ø `durchmesser`. Prüft in der Wandebene (y–z):
+    - Lochrand ≥ `abstand_teile` zu jedem Teil, das die Wand berührt (Schienen, R1, Zapfen, ≤ 1 mm in x) oder in
+      der angrenzenden Sektion liegt (eingefahrene Schubladen, Bretter mit Wangen, Schienen der Gegenseite);
+    - Lochrand ≥ `abstand_unterkante` zur Unterkante des Wandkörpers, ≥ `abstand_kanten` zu den anderen Kanten.
+    Bricht mit Meldung ab, sonst hängt `seilloecher` an der Wand: durchmesser, ebene "yz", mitten [[y, z], …],
+    abstaende (kleinster Lochrandabstand je Teil-ID und je Kante)."""
+    va = p.get("verankerung")
+    if not va:
+        return
+    r = va["durchmesser"] / 2
+    nach_id = {t["id"]: t for t in alle}
+    wand_x = sorted((t["box"][0], t["id"]) for t in alle if t["id"] in ("S1", "S2", "M1", "M2"))
+
+    def luecke(a, b):
+        return max(a[0] - b[1], b[0] - a[1], 0)
+
+    for id in va["waende"]:
+        w = nach_id[id]
+        (x0, x1), (y0, y1), (z0, z1) = w["box"]
+        # angrenzende Sektion: zwischen der Innenfläche dieser Wand und der nächsten Wand
+        andere = [b for b, i in wand_x if i != id]
+        if x0 > 0:
+            sek = (max(b[1] for b in andere if b[1] <= x0), x0)
+        else:
+            sek = (x1, min(b[0] for b in andere if b[0] >= x1))
+        nah = [t for t in alle if t["id"] != id and t["gruppe"] not in ("liegeflaeche", "matratze", "scharnier")
+               and (luecke(t["box"][0], w["box"][0]) <= 1 or (t["box"][0][0] < sek[1] and t["box"][0][1] > sek[0]))]
+        mitten = [[y, va["z"]] for y in va["hoehen"]]
+        abstaende = {}
+        for y, z in mitten:
+            kanten = {"unten": y - y0 - r, "oben": y1 - y - r, "vorn": z - z0 - r, "hinten": z1 - z - r}
+            for k, d in kanten.items():
+                grenze = va["abstand_unterkante"] if k == "unten" else va["abstand_kanten"]
+                assert d >= grenze - 1e-6, (f"Seilloch {id} (y {y}, z {z}): Lochrand {d:.1f} mm von der Kante {k} "
+                                            f"des Wandkörpers, mindestens {grenze}")
+                abstaende[f"Kante {k}"] = round(min(d, abstaende.get(f"Kante {k}", d)), 2)
+            for t in nah:
+                (_, (ty0, ty1), (tz0, tz1)) = t["box"]
+                d = math.hypot(max(ty0 - y, 0, y - ty1), max(tz0 - z, 0, z - tz1)) - r
+                assert d >= va["abstand_teile"] - 1e-6, (f"Seilloch {id} (y {y}, z {z}): Lochrand {d:.1f} mm von "
+                                                         f"{t['id']}, mindestens {va['abstand_teile']}")
+                abstaende[t["id"]] = round(min(d, abstaende.get(t["id"], d)), 2)
+        w["seilloecher"] = {"durchmesser": va["durchmesser"], "ebene": "yz", "mitten": mitten,
+                            "abstaende": dict(sorted(abstaende.items(), key=lambda kv: kv[1]))}
 
 
 def _klappbeine(p, alle):

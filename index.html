@@ -517,27 +517,34 @@
     });
   }
 
-  // Brett mit Lüftungslöchern (ADR 0035): Platte als Umriss mit runden Löchern, um die Stärke
-  // extrudiert. Liegebretter T1/F1/F2 in der Ebene x–z, die Rückwand R1 steht in x–y (lueftung.ebene).
+  // Brett mit Löchern: Platte als Umriss mit runden Löchern, um die Stärke extrudiert. Lüftungslöcher
+  // (ADR 0035): Liegebretter T1/F1/F2 in der Ebene x–z, Rückwand R1 in x–y (lueftung.ebene). Seillöcher der
+  // Verankerung (ADR 0016, Nachtrag 2026-12-11) in S1/S2: Ebene y–z, Mitten [y, z].
   // Mittelpunkt wie beim Quader, damit Klappen (anhaengen) und Explosion gleich funktionieren.
   function lochBrett(t, mat, g) {
-    var b = t.box, stehend = t.lueftung.ebene === 'xy';
-    var xm = (b[0][0] + b[0][1]) / 2, ym = (b[1][0] + b[1][1]) / 2, zm = (b[2][0] + b[2][1]) / 2;
-    var w = (b[0][1] - b[0][0]) / 2 * S;
-    var d = stehend ? (b[1][1] - b[1][0]) / 2 * S : (b[2][1] - b[2][0]) / 2 * S;
-    var h = stehend ? (b[2][1] - b[2][0]) * S : (b[1][1] - b[1][0]) * S;
-    var form = new THREE.Shape();      // liegend: u = x, v = −z (nach der Drehung um −90° um x) · stehend: u = x, v = y
+    var l = t.lueftung || t.seilloecher, ebene = l.ebene || 'xz';
+    var b = t.box, xm = (b[0][0] + b[0][1]) / 2, ym = (b[1][0] + b[1][1]) / 2, zm = (b[2][0] + b[2][1]) / 2;
+    var w, d, h;                       // halbe Breite (u), halbe Höhe (v), Stärke — in Szeneneinheiten
+    if (ebene === 'xy') { w = (b[0][1] - b[0][0]) / 2; d = (b[1][1] - b[1][0]) / 2; h = b[2][1] - b[2][0]; }
+    else if (ebene === 'yz') { w = (b[2][1] - b[2][0]) / 2; d = (b[1][1] - b[1][0]) / 2; h = b[0][1] - b[0][0]; }
+    else { w = (b[0][1] - b[0][0]) / 2; d = (b[2][1] - b[2][0]) / 2; h = b[1][1] - b[1][0]; }
+    w *= S; d *= S; h *= S;
+    var form = new THREE.Shape();
     form.moveTo(-w, -d); form.lineTo(w, -d); form.lineTo(w, d); form.lineTo(-w, d); form.lineTo(-w, -d);
-    var r = t.lueftung.durchmesser / 2 * S;
-    t.lueftung.mitten.forEach(function (m) {
+    var r = l.durchmesser / 2 * S;
+    l.mitten.forEach(function (m) {
+      var u, v;
+      if (ebene === 'xy') { u = (m[0] - xm) * S; v = (m[1] - ym) * S; }          // stehend quer: u = x, v = y
+      else if (ebene === 'yz') { u = -(m[1] - zm) * S; v = (m[0] - ym) * S; }   // Wand längs: u = −z, v = y
+      else { u = (m[0] - xm) * S; v = -(m[1] - zm) * S; }                       // liegend: u = x, v = −z
       var loch = new THREE.Path();
-      var v = stehend ? (m[1] - ym) * S : -(m[1] - zm) * S;
-      loch.absarc((m[0] - xm) * S, v, r, 0, Math.PI * 2, true);
+      loch.absarc(u, v, r, 0, Math.PI * 2, true);
       form.holes.push(loch);
     });
     var geo = new THREE.ExtrudeGeometry(form, { depth: h, bevelEnabled: false, curveSegments: 10 });
     geo.translate(0, 0, -h / 2);
-    if (!stehend) geo.rotateX(-Math.PI / 2);
+    if (ebene === 'xz') geo.rotateX(-Math.PI / 2);
+    else if (ebene === 'yz') geo.rotateY(Math.PI / 2);   // (u, v, w) → (w, v, −u)
     var mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(xm * S, ym * S, zm * S);
     (g || sg).add(mesh);
@@ -549,7 +556,7 @@
     var mesh;
     if (t.material === 'schublade' && kastenBretter) return;   // Kästen D1–D3 kommen als Bretter (unten)
     if (t.material === 'schiene') { schieneTeleskop(t); return; }   // Teleskop statt Quader (ADR 0030)
-    mesh = t.lueftung ? lochBrett(t, MAT[t.material]) : teilBox(t, MAT[t.material]);
+    mesh = t.lueftung || t.seilloecher ? lochBrett(t, MAT[t.material]) : teilBox(t, MAT[t.material]);
     if (t.gruppe !== 'korpus') wireframe(mesh, KANTE[t.material]);
     if (t.faehrt) beweglich.push({ mesh: mesh, z: (t.box[2][0] + t.box[2][1]) / 2, faehrt: t.faehrt,
                                    element: elementVon(t.id), auszug: t.auszug });
@@ -1108,7 +1115,7 @@
       else if (e.quelle === 'schiene') { obj = new THREE.Group(); gruppe.add(obj); B.schieneTeleskop(t, obj, true); }
       else {
         var mat = e.zapfen ? mZapfen : B.MAT[t.material];
-        obj = t.lueftung ? B.lochBrett(t, mat, gruppe) : B.teilBox(t, mat, gruppe);
+        obj = t.lueftung || t.seilloecher ? B.lochBrett(t, mat, gruppe) : B.teilBox(t, mat, gruppe);
         if (!e.zapfen) B.wireframe(obj, B.KANTE[t.material]);
       }
       var mitte = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());

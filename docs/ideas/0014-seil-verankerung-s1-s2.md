@@ -1,6 +1,6 @@
 # 0014: Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-11
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: Seil durch zwei Ø-20-Löcher, Karabiner an die Öse, Reepschnur, Dehnung bei der kurzen Länge vernachlässigbar) → [ADR 0016](../adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
 Konflikte: ADR 0016 (Stahlwinkel außen an S1/S2) — gelöst: Nachtrag 2026-12-11, Seil statt Winkel
@@ -105,4 +105,11 @@ Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstne
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-11.
+
+- **Modell:** neuer Block `verankerung` in `modell/parameter.json` (Wände S1/S2, Ø 20, z 866, Höhen 115/215 über dem Ladeboden, Abstände 5 / 50 / 20 mm). `_seilloecher()` in `modell/modell.py` hängt `seilloecher` (Mitten, Ebene yz, gemessene Abstände) an S1/S2 und bricht ab, wenn eine Regel verletzt ist. Gegenproben mit z 875, y 60 und z 845 brechen wie gewollt ab. 112 Teile, 0 Überschneidungen (vorher 0).
+- **Gemessene Abstände je Seite** (S1 = S2, Lochrand bzw. Seil im senkrechten Streifen): R1 6,0 · Schubladenschienen 6,0 · Schublade D1/D2 9,5 · Sitzbrettschienen 11,0 · Sitzbrett C1/C2 21,5 · Wangen 39,5 · Hinterkante 24 · Unterkante des Wandkörpers 87 · Oberkante 95 mm.
+- **Viewer:** `lochBrett()` bohrt auch die Seillöcher (Ebene yz), echte Löcher in S1/S2. Headless-Test: Strahlen durch alle Lochmitten treffen nichts (S1/S2 je 2, R1 19, T1 78), keine Konsolenfehler.
+- **Zeichnungen:** `zeichne_seilloecher()` auf `brett-s-m` (1:5, Kette ab Unterkante 97/100, 34 ab Hinterkante, Hinweis Kanten R3 brechen) und „Box-Bretter“ (1:10). Beide Eckvarianten + PDF neu erzeugt. CNC unverändert (die DXF ändern sich nur im Zeitstempel).
+- **Doku:** `List_of_Materials.md` §H5 Punkt 1 und 3, Montagereihenfolge Schritt 6, Winkelsatz nur noch für die Heckklappen-Ösen, V3 → 10 Stk. mit Seilstreifen-Regel (z 850–882 ab 95 mm Höhe frei lassen), V10 → 2 Sätze, neu V19/V20, Glossar V1 … V20. `Einkaufsliste.md`: V3/V10 Menge, V19 (Edelrid PES Cord 8 mm, Bergfreunde, nur als 50-m-Rolle gefunden, ab 71,96 €) und V20 (Salewa HMS Screw G2, Sport-Conrad, 12,70 €) mit eigenem Preisstand 2026-12-11, Kaufreihenfolge Punkte 1 und 3, Summen neu (Planungsgröße ~1.600 €). README und AGENTS ergänzt.
+- **Hinweis:** Meterware 8 mm mit belegtem Meterpreis online nicht gefunden. V19 ist mit der ganzen Rolle gerechnet, im Laden vor Ort wohl deutlich günstiger.

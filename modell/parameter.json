@@ -40,6 +40,22 @@
     "_abstand_hindernis": "Lochrand mindestens so weit von Scharnierblättern (H1/H2), von den Wänden unter T1 (S1/S2, M1/M2, R1 mit Zapfen) und bei R1 von allem, was an R1 anliegt (Stirnflächen und Zapfen von M1/M2, eigene Zapfen)"
   },
 
+  "verankerung": {
+    "_hinweis": "Seil-Verankerung an den Rücksitz-Ösen (ADR 0016, Nachtrag 2026-12-11): je Seitenwand S1/S2 zwei Löcher übereinander, eine Reepschnur (V19) läuft durch beide und mit Schraubkarabiner (V20) zur Zurröse. Von Hand mit Forstner gebohrt, solange die Box offen ist; Kanten innen und außen ca. R3 brechen. Gilt für S1 und S2 gespiegelt (gleiche y/z)",
+    "waende": ["S1", "S2"],
+    "durchmesser": 20,
+    "z": 866,
+    "_z": "Lochmitte ab Heckende (z = 0): im freien Streifen hinter der eingefahrenen Schublade (bis 846,5) und vor R1 (ab 882), Schienen enden bei 850 (Schublade) bzw. 870 (Sitz, bis 94 hoch)",
+    "hoehen": [115, 215],
+    "_hoehen": "Lochmitten über dem Ladeboden (y in Welt-Koordinaten)",
+    "abstand_teile": 5,
+    "_abstand_teile": "Lochrand mindestens so weit von Schienen an S1/S2, eingefahrenen Schubladen und Brettern (mit Wangen), R1 und Zapfen — in der Wandebene gemessen",
+    "abstand_unterkante": 50,
+    "_abstand_unterkante": "Lochrand mindestens so weit über der Unterkante des Wandkörpers — das Seil zieht nach unten",
+    "abstand_kanten": 20,
+    "_abstand_kanten": "Lochrand mindestens so weit von Ober-, Vorder- und Hinterkante des Wandkörpers (Steg quer zur Zugrichtung)"
+  },
+
   "klappbein": {
     "_hinweis": "Erwartungswerte, Umbau für später, Verriegelung offen (Idee 0015). Klappbares, längenverstellbares Bein an der Außenkante der Sitzbretter: im Bankmodus auf dem Boden, damit das Gewicht der sitzenden Person in den Boden geht statt als Hebel über die Schienen in die Box (ADR 0016, Nachtrag 2026-12-11). Eingeklappt liegt es unter dem Brett zwischen den Wangen, nach innen Richtung Box",
     "elemente": ["C1", "C2"],
