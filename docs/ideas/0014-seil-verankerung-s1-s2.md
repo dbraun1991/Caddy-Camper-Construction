@@ -1,0 +1,65 @@
+# 0014: Verankerung an den Rücksitz-Ösen mit Reepschnur und Karabiner statt Stahlwinkel
+
+Status: Agent Ready · Value: 7 · Stand: 2026-12-11
+Quelle: Gespräch 2026-12-11 (Bauherr: Seil durch zwei Ø-20-Löcher, Karabiner an die Öse, Reepschnur, Dehnung bei der kurzen Länge vernachlässigbar) → [ADR 0016](../adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11
+Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
+Konflikte: ADR 0016 (Stahlwinkel außen an S1/S2) — gelöst: Nachtrag 2026-12-11, Seil statt Winkel
+Hängt ab von: –
+
+## Idee
+
+Jede Seitenwand (S1, S2) bekommt hinten zwei Löcher Ø 20 übereinander. Eine Reepschnur läuft durch beide Löcher und
+mit einem Schraubkarabiner zur Zurröse des Fahrzeugs an den Rücksitzen. Sie hält das hintere Ende der Box unten,
+wenn jemand auf den ausgezogenen Sitzbrettern sitzt (Rechnung im Nachtrag von ADR 0016: etwa 250 N pro Seite). Die
+Löcher werden von Hand gebohrt, solange die Box noch offen ist, mit dem Forstner Ø 20 wie die Lüftungslöcher.
+
+## Akzeptanzkriterien
+
+1. In `modell/parameter.json` steht ein neuer Block (z. B. `verankerung`): Durchmesser 20, Lochmitte z = 866 ab
+   Heckende, Höhen 115 und 215 mm über dem Ladeboden (y in Welt-Koordinaten), gilt für S1 und S2 gespiegelt, mit
+   `_hinweis` auf ADR 0016. Es gibt keine festverdrahteten Zahlen in `modell.py` oder `index.html`.
+2. `modell.py` prüft die Löcher und bricht mit klarer Meldung ab, wenn eine Bedingung verletzt ist:
+   - Der Lochrand hält mindestens 5 mm Abstand zu den Schienen an S1/S2, zu den eingefahrenen Schubladen und
+     Brettern (mit Wangen), zu R1 und zu Zapfen.
+   - Der Lochrand hält mindestens 50 mm Abstand zu den Kanten des Wandkörpers.
+
+   Gibt es eine Kollision, die Werte **nicht** selbst verschieben, sondern die Idee auf „Klärung nötig“ setzen,
+   mit den gemessenen Abständen.
+3. Die Löcher hängen als Merkmal an S1/S2, etwa wie `lueftung` an T1/R1. Danach `python3 modell/modell.py`
+   ausführen: Die Zahl der Überschneidungen steigt nicht, `modell/modell.js` ist neu erzeugt.
+4. Zeichnungen:
+   - Die Löcher erscheinen auf dem Einzelbrett-Blatt `brett-s-m` und auf „Box-Bretter“, bemaßt ab
+     Brettunterkante und Hinterkante.
+   - Ein Hinweis steht dabei: „Seil-Verankerung (ADR 0016), Kanten innen und außen ca. R3 brechen“.
+   - Die Lüftungs-Bohrpläne bleiben unverändert.
+   - `.venv/bin/python modell/zeichnungen.py` läuft für beide Eckvarianten, das PDF ist neu erzeugt.
+5. Viewer: S1/S2 zeigen im 3D-Reiter und in der Explosion echte Löcher. Ein Seil im Viewer ist nicht nötig. Die
+   Konsole bleibt ohne Fehler.
+6. In keiner DXF stehen Löcher; der Korpus wird von Hand gebaut.
+7. `List_of_Materials.md`:
+   - §H5 Punkt 1 neu (zwei Löcher, Reepschnur, Schraubkarabiner, Länge mit Knoten am Auto einstellen, Kanten
+     brechen, Hinweis auf ADR 0016).
+   - Punkt 3: „solange die Seile noch nicht sitzen“.
+   - Montagereihenfolge Schritt 6 angepasst.
+   - Der Satz „Winkelpositionen … im Fahrzeug abgenommen“ bezieht sich nur noch auf die optionalen
+     Heckklappen-Ösen.
+   - Tabelle V: V3 hat 10 Stück (8 innen + 2 optional auf B1). V10 hat 2 Sätze (nur Heckklappen-Ösen).
+   - Neu: **V18** Reepschnur 8 mm, statisch, 2 × ca. 1,5 m. **V19** Schraubkarabiner (Kletterkarabiner mit
+     Verschluss), 2 Stück.
+   - In §H oder bei V3 die Regel: Die inneren Eckwinkel bleiben aus dem Seilstreifen hinten an S1/S2 heraus
+     (z 850–882, ab 95 mm Höhe).
+8. `Einkaufsliste.md`:
+   - V3, V10 an die neuen Mengen anpassen. V18 und V19 eintragen, mit Preis aus einer aktuellen Shop-Quelle (Link).
+   - Weil damit Preise neu erhoben sind: Die „Preisstand“-Regel aus AGENTS.md gilt. Entweder nur die neuen Zeilen
+     tragen ein eigenes Datum (2026-12-11), oder der Preisstand bleibt und das steht in „Umsetzung“. Keine
+     anderen Preise ändern.
+   - Kaufreihenfolge Punkt 3 (M8-Sätze/Winkel) auf das Seil umstellen.
+   - Die Gesamtsumme nachziehen.
+9. `README.md` und `AGENTS.md` (Implemented bzw. Tie-down, ADR 0016) erwähnen kurz die Seil-Verankerung.
+10. Unter „Umsetzung“: gemessene Mindestabstände der Löcher zu Schienen, Schublade und R1 pro Seite.
+
+## Offene Fragen
+
+## Umsetzung
+
+(trägt der Runner ein)
