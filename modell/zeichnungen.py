@@ -1566,9 +1566,11 @@ def zeichne_uebersicht(variante, png=False):
 
     blatt.rahmen("Bezeichnungen", "Übersicht aller Kürzel und Langnamen — die Buchstaben sind Eselsbrücken "
                  "(Bottom, Rear, Side, Mid, Top, Fold, Hinge)", 1, VARIANTEN[variante], massstab="ohne (Übersicht)")
+    # Zwei Zeilen, damit die Liste links vom Schriftfeld (ab x = BLATT_B − 190) endet (Idee 0016)
     blatt.text("Blätter: 1 Bezeichnungen · 2–4 Ansichten (1:5) · 5 Box-Bretter (1:10) · "
-               f"6–{5 + len(DETAILBLAETTER)} Einzelbretter zum Sägen (1:5) · "
-               f"{6 + len(DETAILBLAETTER)}–{BLATT_ELEMENTE} Schubladen und Sitz-/Tischbretter, gefräst (1:5) · "
+               f"6–{5 + len(DETAILBLAETTER)} Einzelbretter zum Sägen (1:5) ·",
+               25, 18, 2.2, papier=True, ausrichtung=links)
+    blatt.text(f"{6 + len(DETAILBLAETTER)}–{BLATT_ELEMENTE} Schubladen und Sitz-/Tischbretter, gefräst (1:5) · "
                f"{BLATT_GESAMT - 2}–{BLATT_GESAMT - 1} Bohrplan Liegefläche, {BLATT_GESAMT} Bohrplan R1 (1:10)",
                25, 14, 2.2, papier=True, ausrichtung=links)
 
