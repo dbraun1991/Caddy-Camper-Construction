@@ -148,3 +148,16 @@ Runner, 2026-12-11.
 9. Siehe Werte.
 
 Neue Rohidee: 0016 (Blattliste auf Blatt 1 läuft seit Idee 0012 in den Schriftkopf).
+
+## Nachtrag Director, 2026-12-11 (nach der Umsetzung)
+
+Der Bauherr hat zwei Entscheidungen getroffen, beide stehen in [ADR 0042](../adrs/0042-folding-leg-self-locking-bracket.md):
+
+1. **Verriegelung:** selbstarretierender Klappbeschlag 38 × 38 mm. Eingeklappt müssen Beschlag und Bein samt Fuß in
+   die 47,5 mm unter dem Brett passen. Das testet der Bauherr später am echten Teil.
+2. **Fuß:** 3D-gedruckt und kippbar um eine Achse parallel zu x, also längs zur Schiene.
+   - Die Platte ist in z höchstens 38 mm tief, in x etwa 120–150 mm breit, mit Anschlägen bei ±20°.
+   - Achse aus Stahl (M6/M8), gedruckt in PETG oder ASA, darunter Gummi.
+
+Im Modell bleibt beides unmodelliert. Der Hinweis „Verriegelung offen“ in `parameter.json` und auf dem Blatt
+ist damit überholt. Das bereinigt eine Folge-Idee, wenn das Bein ins Modell kommt.

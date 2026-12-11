@@ -75,3 +75,38 @@ also the direction it folds away.
   modification is due. They get the next free `V` codes at that point.
 - `fahrzeug.ladekante_hoehe` (350, not measured) sets the computed leg length.
   Measure it before buying.
+
+## Amendment 2026-12-11: 3D-printed pivoting foot
+
+The builder wants a 3D-printed foot at the bottom of the leg: a flat plate
+underneath, two arms going up on either side of the leg, joined to the leg by
+an axle. The foot follows the ground, so the ground does not have to be level
+or flat.
+
+- **Axle parallel to x**, the same direction as the fold axis. The foot then
+  tilts along the runner (z). That is the mismatch that matters:
+  - On a sideways slope the car, the box, the board and the leg all tilt
+    together, so the foot stays roughly parallel to the ground.
+  - What differs locally is the fore-aft profile: the leg stands about 1 m
+    behind the rear wheels, on a kerb, a driveway edge or gravel.
+
+  A second axis (ball joint) is not needed.
+- **The foot must fold with the leg.** Folded, the leg is horizontal, and a
+  free foot swings into line with it. The plate then stands on edge, and its
+  depth along z becomes its height under the board. Therefore:
+  - The plate is narrow along z: at most the leg section, 38 mm, including the
+    rubber pad.
+  - It may be wide along x, about 120–150 mm, which is less than the 236 mm
+    between the cheeks. That width also gives sideways stability.
+  - The arms stay short.
+- **Tilt stops** at about ±20°, so the foot cannot flip over when the leg is
+  set down. Light friction (a wave or friction washer) keeps it from flopping.
+- **Axle:** steel bolt M6/M8 with a lock nut through the lower leg strip, not
+  printed. The arms are printed lying flat, so the layers carry the load along
+  their length and are not pulled apart. Walls and infill high.
+- **Material:** PETG or ASA, not PLA. A parked car gets well above 60 °C
+  inside, and PLA creeps under load at that temperature.
+- **Rubber pad** glued underneath, against slipping.
+- The leg length in the model (415.5 mm, idea 0015) is measured to the ground
+  and already includes the foot. The axle position is a detail of the later
+  build, not of the model.
