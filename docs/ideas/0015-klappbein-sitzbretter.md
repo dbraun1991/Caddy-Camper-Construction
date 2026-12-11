@@ -1,0 +1,41 @@
+# 0015: Klappbares, längenverstellbares Bein unter den Sitzbrettern C1/C2
+
+Status: Rohidee · Value: – · Stand: 2026-12-11
+Quelle: Gespräch 2026-12-11 (Bauherr: unter den Sitzbänken an der äußersten Kante ein Bein zum Abklappen, je nach Untergrund leicht kürzer oder länger)
+Berührt: – (offen; vermutlich modell/parameter.json, modell/modell.py, modell/modell.js, index.html, modell/zeichnungen.py, List_of_Materials.md, Einkaufsliste.md, README.md)
+Konflikte: –
+Hängt ab von: –
+
+## Idee
+
+Ein Bein an der Außenkante jedes Sitzbretts, nach innen unter das Brett klappbar. Im Bankmodus steht es auf dem Boden.
+So geht das Gewicht der sitzenden Person in den Boden statt als Hebel über die Schienen in die Box. Das entlastet die
+170-kg-Schienen, und das Kippmoment sinkt (bisher ~770 Nm bei zwei Personen, ADR 0016, Nachtrag 2026-12-11). Die
+Seil-Verankerung (Idee 0014) bleibt als Sicherung, falls das Bein nicht ausgeklappt ist.
+
+Platz laut Modell (mm):
+- C1 (Brett x 250–522, Unterseite y 65,5, Wangen x 250–268 und 504–522, Wangen-Unterkante y 41).
+- Zwischen den Wangen ist es 236 mm breit und 47,5 mm hoch bis zur Oberkante von B1 (y 18), auf einer Länge von 870 mm.
+- Ein zusammengeklapptes Bein darf deshalb höchstens etwa 40 mm dick sein.
+- Die Beinlänge ist etwa 415 mm (Brettunterseite 65,5 + `fahrzeug.ladekante_hoehe` 350). Die 350 sind **nicht gemessen**.
+
+Vorschlag (Director): Teleskop-Rohr Ø 25–30 mit Rastknopf (Verstellweg ≥ 100 mm), eventuell mit einem Stellfuß zum
+Feinjustieren. Dazu ein Klappbeschlag, der ausgeklappt einrastet, und eine Klapperhalterung für die Fahrt. Bein
+so einstellen, dass es ohne Last gerade aufsteht, dann erst setzen. Ein zu langes Bein verspannt die Schiene.
+
+## Akzeptanzkriterien
+
+(fehlt — vor „Agent Ready“ eintragen, nach Klärung der Fragen)
+
+## Offene Fragen
+
+1. Nur C1/C2 oder auch der Tisch C3? Unter C3 ist nur zwischen den Wangen etwa 24 mm Platz, das Bein wäre etwa 640 mm lang.
+2. Bauart: Teleskop, Teleskop mit Stellfuß oder nur Stellfuß? Kaufen oder selbst bauen?
+3. Soll das Bein ins Modell (Viewer im Bankmodus ausgeklappt, Zeichnungen)? Oder reicht ein Eintrag in Bauteil- und
+   Einkaufsliste?
+4. Messung am Auto: Wie weit ist es von der Unterseite des ausgezogenen Sitzbretts bis zum Boden? Damit wäre auch
+   `fahrzeug.ladekante_hoehe` geklärt.
+
+## Umsetzung
+
+(trägt der Runner ein)

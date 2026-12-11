@@ -83,6 +83,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0015](0015-klappbein-sitzbretter.md) | Klappbares, verstellbares Bein unter C1/C2 | – | 4 Fragen offen (welche Bretter, Bauart, Modell?, Maß bis Boden) |
 | [0013](0013-griffloecher-seitenwaende.md) | Grifflöcher in S1/S2 zum Ein- und Ausheben | – | 4 Fragen offen (Fingerplatz 20 mm, Form, Lage, R1?) |
 
 ## Umgesetzt
