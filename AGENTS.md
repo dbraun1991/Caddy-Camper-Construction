@@ -133,6 +133,15 @@ down.
   `klappt_mit`, knuckles as `MODELL.scharnierrollen` (viewer only). Drawn on the
   Bohrplan sheets, "Box-Bretter" and the overview (`zeichne_scharniere()`);
   smallest vent-hole-to-leaf distance 22.5 mm. Stack 390 mm.
+- Folding legs under the seat boards (idea 0015, 2026-12-11, expected values, lock at 90° deliberately
+  open): `klappbein` in `modell/parameter.json`, parts `C1-K`/`C2-K` (`_klappbeine()`, travel with their
+  board, `klappachse` + `box_ausgeklappt`; length = board underside + `fahrzeug.ladekante_hoehe`, not
+  measured), checks folded clearance to `B1`/cheeks ≥ 5 mm and floor contact; deployed overlaps in
+  `MODELL.kollisionen_klappbein` (`klappbein_kollisionen()`). Viewer: button "Beine ausgeklappt" — a leg
+  stands only while its board is extended, never in the driving modes; Bankmodus sets it on, other modes
+  off; the leg rotates in its own pivot group that travels in z. Explosion C1/C2 and the sheet
+  `elemente-c1-c3` (`zeichne_klappbein()`: side view 1:10 + folded leg in the cross-section) show it. Not in
+  any DXF, not in `Einkaufsliste.md` until the hardware is chosen.
 - Exploded-view tab "Explosion" ([ADR 0036](docs/adrs/0036-exploded-view-tab.md), 2026-11-17):
   dropdown Box / D1/D2 / D3 / C1/C2 / C3, slider "Auseinander" 0–250 mm,
   code labels + long name on hover/tap, toggleable legend code → long name,

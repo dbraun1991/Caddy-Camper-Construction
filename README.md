@@ -53,7 +53,8 @@ Einzige Voraussetzung: Internetverbindung beim ersten Öffnen (Three.js wird per
 | Rücksitze umgeklappt / hochgeklappt / ausgebaut | Button „Rücksitze“ (Fahrmodus 2 klappt sie automatisch hoch) |
 | Schublade / Brett einzeln aus- oder einfahren | Klick bzw. Tipp auf das Element (Schlaf-, Bank- und Packmodus; nicht in den Fahrmodi). Der Modus-Button stellt die Grundstellung wieder her |
 | Ansicht zurücksetzen | Reset-Button (Standardansicht: von hinten rechts, Caddy-Hülle sichtbar, Standard-Drehpunkt) |
-| Überschneidungen anzeigen | Button „Überschneidungen“ — rot, bezogen auf den eingefahrenen Zustand |
+| Klappbeine | Button „Beine ausgeklappt“ — die Beine unter den Sitzbrettern C1/C2 (Klappbein, Erwartungswerte, [Idee 0015](docs/ideas/0015-klappbein-sitzbretter.md)) klappen bis zum Boden, aber nur bei ausgefahrenem Brett; eingefahren und in den Fahrmodi immer eingeklappt. Im Bankmodus voreingestellt an, sonst aus; ein Klick auf ein Brett nimmt sein Bein mit |
+| Überschneidungen anzeigen | Button „Überschneidungen“ — rot, bezogen auf den eingefahrenen Zustand (Klappbeine auch ausgeklappt geprüft) |
 | Legende ein-/ausblenden | Button „Legende“ — am Handy (≤ 700 px Breite) standardmäßig ausgeblendet, weil sie sonst die Szene verdeckt |
 | Explosionsansicht | Reiter „Explosion“: ein Bauteil per Auswahl (Box, D1/D2, D3, C1/C2, C3), Regler „Auseinander“ 0–250 mm, Kürzel als Etiketten (abschaltbar), Button „Legende“ mit Kürzel → Langname aller Teile des gewählten Objekts (am Handy standardmäßig aus), Langname beim Zeigen/Antippen, Zapfen grün; direkt verlinkbar mit `index.html#explosion` ([ADR 0036](docs/adrs/0036-exploded-view-tab.md)) |
 | Werkzeichnungen | Reiter „Statisch · Werkzeichnungen“ (oben rechts), direkt verlinkbar mit `index.html#statisch` |

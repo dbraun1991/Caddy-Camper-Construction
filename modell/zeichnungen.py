@@ -980,6 +980,7 @@ def zeichne_elemente(variante, datei, titel, nr, png=False):
                ausrichtung=links)
     blatt.text("Querschnitt C1 / C2, zusammengebaut (Blick von der Heckklappe)", 318, 66 + (h_wange + hb) * M + 8, 2.6,
                papier=True, ausrichtung=links)
+    zeichne_klappbein(blatt, alle, p, c1, h_wange)
 
     hinweise = [
         "Zum Nachmessen nach Lieferung: alle Teile",
@@ -1018,6 +1019,60 @@ def zeichne_elemente(variante, datei, titel, nr, png=False):
         cairosvg.svg2png(url=str(pfad), write_to=str(pfad.with_suffix(".png")),
                          output_width=2400, background_color="white")
     return pfad
+
+
+def zeichne_klappbein(blatt, alle, p, c1, h_wange):
+    """Klappbein C1-K/C2-K (Idee 0015, Erwartungswerte, Verriegelung offen) auf dem Blatt Sitz-/Tischbretter:
+    eingeklappt gestrichelt im Querschnitt (1:5), dazu eine Seitenansicht 1:10 mit ausgeklapptem Bein (durchgezogen)
+    und eingeklapptem (gestrichelt), bemaßt: Drehpunkt ab Brettende und Beinlänge."""
+    beine = [t for t in alle if t.get("klappbein_von") == "C1"]
+    if not beine:
+        return
+    bein, kb = beine[0], p["klappbein"]
+    links = (bd.TextAlign.LEFT, bd.TextAlign.CENTER)
+    # Querschnitt (Ursprung: linke Brettkante, Wangen-Unterkante), eingeklappt gestrichelt
+    (bx0, bx1), (by0, by1), _ = bein["box"]
+    y_unten = teil(alle, "C1-Wa")["box"][1][0]
+    blatt.rechteck(bx0 - c1[0][0], by0 - y_unten, bx1 - c1[0][0], by1 - y_unten, "verdeckt")
+
+    # Seitenansicht 1:10: u = ab äußerem Brettende (Heckseite, links), v = Höhe über dem Ladeboden
+    m_alt, mitte_alt = blatt.m, blatt.mitte
+    blatt.m, blatt.mitte = 1 / 10, (330, 136)
+    brett = teil(alle, "C1")["box"]
+    z0, u_b, o_b = brett[2][0], brett[1][0], brett[1][1]
+    w_u = teil(alle, "C1-Wa")["box"][1][0]
+    gezeigt = 520                                                   # Brett nur vorn gezeichnet (Bruchkante)
+    for v0, v1 in ((u_b, o_b), (w_u, u_b)):
+        blatt.linie(blatt.p(gezeigt, v0)[:2], blatt.p(0, v0)[:2], blatt.p(0, v1)[:2], blatt.p(gezeigt, v1)[:2],
+                    ebene="kontur")
+    blatt.linie(blatt.p(gezeigt, w_u - 4)[:2], blatt.p(gezeigt - 8, (w_u + o_b) / 2)[:2],
+                blatt.p(gezeigt + 8, (w_u + o_b) / 2)[:2], blatt.p(gezeigt, o_b + 4)[:2], ebene="sichtbar")
+    (_, (ay0, ay1), (az0, az1)) = bein["box_ausgeklappt"]
+    blatt.rechteck(az0 - z0, ay0, az1 - z0, ay1, "kontur")
+    (_, (ey0, ey1), (ez0, ez1)) = bein["box"]
+    blatt.rechteck(ez0 - z0, ey0, ez1 - z0, ey1, "verdeckt")
+    ka = bein["klappachse"]
+    blatt.ebenen["sichtbar"].append(bd.Pos(*blatt.p(ka["z"] - z0, ka["y"])[:2]) * bd.Circle(0.8).edges()[0])
+    boden = ay0
+    blatt.linie(blatt.p(-60, boden)[:2], blatt.p(gezeigt, boden)[:2], ebene="sichtbar")
+    blatt.mass((ka["z"] - z0, o_b), (0, o_b), 5, fmt(kb["drehpunkt_innen"]))
+    blatt.mass((az0 - z0, ay1), (az0 - z0, ay0), 7,
+               f"{fmt(bein['laenge'])}")
+    blatt.text(f"Beinlänge {fmt(bein['laenge'])} inkl. Gummifuß {fmt(kb['gummifuss'])}, verstellbar ± {fmt(kb['verstellweg'])}",
+               blatt.mitte[0] + 8, blatt.mitte[1] + (boden + 140) * blatt.m, 2.2, papier=True, ausrichtung=links)
+    blatt.text(f"= Brettunterseite {fmt(u_b)} + Ladekante {fmt(p['fahrzeug']['ladekante_hoehe'])} (nicht gemessen)",
+               blatt.mitte[0] + 8, blatt.mitte[1] + (boden + 90) * blatt.m, 2.2, papier=True, ausrichtung=links)
+    blatt.text("Boden", blatt.mitte[0] + 30, blatt.mitte[1] + boden * blatt.m - 3, 2.2, papier=True, ausrichtung=links)
+    oben = blatt.mitte[1] + o_b * blatt.m
+    blatt.text("Klappbein C1-K / C2-K — Seitenansicht 1:10, Heckseite links", 318, oben + 24, 2.6,
+               papier=True, ausrichtung=links)
+    for i, zeile in enumerate([
+            "Erwartungswerte, Verriegelung offen (Idee 0015).",
+            "Ausgeklappt durchgezogen, eingeklappt gestrichelt; Drehpunkt (○)",
+            "an der Brettunterseite, mittig zwischen den Wangen.",
+            f"Im Querschnitt unten: Bein eingeklappt, {fmt(bein['abstand_b1'])} über B1."]):
+        blatt.text(zeile, 318, oben + 19.5 - i * 3.5, 2.2, papier=True, ausrichtung=links)
+    blatt.m, blatt.mitte = m_alt, mitte_alt
 
 
 # ── Letzte Blätter: Bohrplan Lüftungslöcher T1 / F1 / F2 und R1, 1:10 (ADR 0035) ────

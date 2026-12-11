@@ -317,8 +317,55 @@ def teile(p=None, eckausbildung=None):
     p = p or lade_parameter()
     eck = eckausbildung or p["eckausbildung"]
     alle = _korpus(p, eck) + _einbauten(p) + _liegeflaeche(p)
+    alle += _klappbeine(p, alle)
     _lueftung(p, alle)
     return alle
+
+
+def _klappbeine(p, alle):
+    """Klappbein unter den Sitzbrettern C1/C2 (Idee 0015, Erwartungswerte, Verriegelung offen).
+
+    Drehachse quer (entlang x) an der Brettunterseite, `drehpunkt_innen` vom äußeren Brettende (z0 des Bretts),
+    in x mittig zwischen den Wangen. Eingeklappt (= `box`, wie alle Teile im eingefahrenen Zustand) liegt das Bein
+    flach unter dem Brett und zeigt von der Achse in die Box (+z). Ausgeklappt (+90° um x) steht es senkrecht
+    außen an der Achse bis zum Boden: Länge = Brettunterseite über dem Ladeboden + `fahrzeug.ladekante_hoehe`.
+    Am Teil: `klappachse` {y, z, winkel} und `box_ausgeklappt` (beide im eingefahrenen Zustand des Elements; der
+    Viewer verschiebt das Bein wie sein Brett um `auszug`). Prüft den Abstand eingeklappt zu B1 und zu den Wangen
+    — auf dem ganzen Fahrweg gleich, weil B1 durchläuft und die Wangen mitfahren — und dass es ausgeklappt genau
+    bis zum Boden reicht."""
+    kb = p.get("klappbein")
+    if not kb:
+        return []
+    nach_id = {t["id"]: t for t in alle}
+    breite, dicke = kb["querschnitt"]
+    mind = kb["mindestabstand"]
+    boden = -p["fahrzeug"]["ladekante_hoehe"]           # Straße, Ladeboden = y 0
+    b1_oben = nach_id["B1"]["box"][1][1]
+    out = []
+    for el in kb["elemente"]:
+        brett = nach_id[el]
+        wa, wb = nach_id[f"{el}-Wa"]["box"][0], nach_id[f"{el}-Wb"]["box"][0]
+        innen = (min(wa[1], wb[1]), max(wa[0], wb[0]))   # lichte Weite zwischen den Wangen
+        xm = (innen[0] + innen[1]) / 2
+        u = brett["box"][1][0]                           # Brettunterseite
+        za = brett["box"][2][0] + kb["drehpunkt_innen"]  # Drehachse
+        laenge = round(u - boden, 2)
+        x = (xm - breite / 2, xm + breite / 2)
+        ein = [list(x), [u - dicke, u], [za, za + laenge]]
+        aus = [list(x), [u - laenge, u], [za - dicke, za]]
+        frei_b1 = round(ein[1][0] - b1_oben, 2)
+        frei_wange = round(min(x[0] - innen[0], innen[1] - x[1]), 2)
+        assert frei_b1 >= mind, (f"Klappbein {el}-K: eingeklappt nur {frei_b1} mm über B1 (mind. {mind}) — "
+                                 f"Querschnitt {breite} × {dicke} passt nicht in {u - b1_oben} mm unter dem Brett")
+        assert frei_wange >= mind, f"Klappbein {el}-K: nur {frei_wange} mm zur Wange (mind. {mind})"
+        assert ein[2][1] <= brett["box"][2][1], f"Klappbein {el}-K: eingeklappt ({laenge} mm) länger als das Brett"
+        assert abs(aus[1][0] - boden) <= 1, f"Klappbein {el}-K: ausgeklappt {aus[1][0] - boden} mm über dem Boden"
+        seite = "links" if el == "C1" else "rechts"
+        out.append(_teil(f"{el}-K", f"Klappbein Sitzbrett {seite}", "brett", "holz", *ein, brett["faehrt"],
+                         auszug=brett["auszug"], klappbein_von=el, laenge=laenge,
+                         klappachse={"y": u, "z": za, "winkel": 90}, box_ausgeklappt=aus,
+                         abstand_b1=frei_b1, abstand_wange=frei_wange))
+    return out
 
 
 def _raster(a, b, rand, abstand):
@@ -691,6 +738,8 @@ def explosion(p=None, alle=None, bretter3d=None):
                 von = t.get("zapfen_von", t["id"])
                 if von == el:
                     liste.append(eintrag(t["id"], "teil", [0, 1, 0]))
+                elif t.get("klappbein_von") == el:      # Klappbein (Idee 0015) nach unten
+                    liste.append(eintrag(t["id"], "teil", [0, -1.4, 0]))
                 elif von in (f"{el}-Wa", f"{el}-Wb"):
                     liste.append(eintrag(t["id"], "teil", [-1 if von.endswith("a") else 1, 0, 0]))
             liste += [eintrag(f"E-{el}-{s}", "schiene", [v * 1.6, 0, 0]) for s, v in (("a", -1), ("b", 1))]
@@ -771,6 +820,29 @@ def kollisionen(liste, toleranz=0.01):
     return out
 
 
+def klappbein_kollisionen(alle):
+    """Überschneidungen der Klappbeine in der anderen Lage (Idee 0015): ausgeklappt, ihr Element ausgefahren,
+    alle anderen Teile eingefahren bzw. mit ihrem Element ausgefahren. Boxen in Welt-mm (so ausgefahren), mit
+    `element`, damit der Viewer sie nur bei ausgeklapptem Bein zeigt. Eingeklappt prüft schon kollisionen()."""
+    out = []
+    for bein in (t for t in alle if t.get("klappbein_von")):
+        el, auszug = bein["klappbein_von"], bein["auszug"]
+
+        def verschoben(t):
+            b = [list(r) for r in t["box"]]
+            if t is bein:
+                b = [list(r) for r in t["box_ausgeklappt"]]
+            if t.get("faehrt") and (t["id"] == el or t["id"].startswith(el + "-") or t["id"].startswith(f"E-{el}-")):
+                b[2] = [z - auszug for z in b[2]]
+            return dict(t, box=b)
+
+        liste = [verschoben(t) for t in alle]
+        for k in kollisionen(liste):
+            if bein["id"] in (k["a"], k["b"]) and not k["gewollt"]:
+                out.append(dict(k, element=el, klappbein=bein["id"]))
+    return out
+
+
 def fahrzeug_pruefung(p=None):
     """Passt der Plan ins nachgemessene Fahrzeug? Status: ok · knapp (kein Spiel) · anpassen."""
     p = p or lade_parameter()
@@ -821,6 +893,7 @@ def main():
              "varianten": {e: kollisionen(teile(p, e)) for e in ECKAUSBILDUNGEN}}
     daten["kollisionen"] = daten["varianten"][p["eckausbildung"]]
     daten["fahrzeug_pruefung"] = fahrzeug_pruefung(p)
+    daten["kollisionen_klappbein"] = klappbein_kollisionen(daten["teile"])   # Beine ausgeklappt (Idee 0015)
     _, daten["klappachsen"], daten["scharnierrollen"] = _scharniere(p)
     daten["schubladen_3d"] = schubladen_3d(p, teile(p))   # Kastenbretter statt Quader im 3D-Reiter (ADR 0024)
     daten["explosion"] = explosion(p, daten["teile"], daten["schubladen_3d"])   # Reiter „Explosion“ (ADR 0036)
@@ -831,7 +904,8 @@ def main():
         encoding="utf-8")
     gewollt = sum(k["gewollt"] for k in daten["kollisionen"])
     print(f"{ziel.relative_to(ORDNER.parent)}: {len(daten['teile'])} Teile, "
-          f"{len(daten['kollisionen']) - gewollt} Überschneidungen (+ {gewollt} gewollte: Zapfen, Matratze auf Scharnier)")
+          f"{len(daten['kollisionen']) - gewollt} Überschneidungen (+ {gewollt} gewollte: Zapfen, Matratze auf Scharnier)"
+          + (f", Klappbeine ausgeklappt: {len(daten['kollisionen_klappbein'])}" if p.get("klappbein") else ""))
     for pr in daten["fahrzeug_pruefung"]:
         print(f"  [{pr['status']:8}] {pr['was']}: Plan {pr['plan']} / Fahrzeug {pr['fahrzeug']} → {pr['ergebnis']}")
 

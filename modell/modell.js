@@ -47,6 +47,27 @@ window.MODELL = {
    "abstand_hindernis": 15,
    "_abstand_hindernis": "Lochrand mindestens so weit von Scharnierblättern (H1/H2), von den Wänden unter T1 (S1/S2, M1/M2, R1 mit Zapfen) und bei R1 von allem, was an R1 anliegt (Stirnflächen und Zapfen von M1/M2, eigene Zapfen)"
   },
+  "klappbein": {
+   "_hinweis": "Erwartungswerte, Umbau für später, Verriegelung offen (Idee 0015). Klappbares, längenverstellbares Bein an der Außenkante der Sitzbretter: im Bankmodus auf dem Boden, damit das Gewicht der sitzenden Person in den Boden geht statt als Hebel über die Schienen in die Box (ADR 0016, Nachtrag 2026-12-11). Eingeklappt liegt es unter dem Brett zwischen den Wangen, nach innen Richtung Box",
+   "elemente": [
+    "C1",
+    "C2"
+   ],
+   "_elemente": "Nur die Sitzbretter, nicht das Tischbrett C3 (Bauherr 2026-12-11)",
+   "querschnitt": [
+    38,
+    38
+   ],
+   "_querschnitt": "Holzbein aus zwei Leisten 38 × 38 (Breite x × Dicke), eingeklappt unter dem Brett",
+   "drehpunkt_innen": 40,
+   "_drehpunkt_innen": "Drehachse (quer, entlang x) an der Brettunterseite, so weit innen vom äußeren Brettende (Heckseite); in x mittig zwischen den Wangen. Ausgeklappt steht das Bein außen am Drehpunkt (zum Brettende hin), eingeklappt zeigt es von dort in die Box",
+   "verstellweg": 50,
+   "_verstellweg": "± so viel längenverstellbar (zwei Leisten mit Langloch und Sterngriff, ca. 100 mm gesamt) — nur dokumentiert, keine Geometrie",
+   "gummifuss": 10,
+   "_gummifuss": "Gummifuß, in der Beinlänge enthalten. Beinlänge wird berechnet: Brettunterseite über dem Ladeboden + fahrzeug.ladekante_hoehe (nicht gemessen)",
+   "mindestabstand": 5,
+   "_mindestabstand": "Eingeklappt mindestens so viel Luft zu B1 und zu den Wangen"
+  },
   "matratze": {
    "breite": 1100,
    "laenge": 1980,
@@ -4024,6 +4045,96 @@ window.MODELL = {
      1980
     ]
    ]
+  },
+  {
+   "id": "C1-K",
+   "name": "Klappbein Sitzbrett links",
+   "gruppe": "brett",
+   "material": "holz",
+   "faehrt": "bretter",
+   "box": [
+    [
+     367.0,
+     405.0
+    ],
+    [
+     27.5,
+     65.5
+    ],
+    [
+     38.5,
+     454.0
+    ]
+   ],
+   "auszug": 870,
+   "klappbein_von": "C1",
+   "laenge": 415.5,
+   "klappachse": {
+    "y": 65.5,
+    "z": 38.5,
+    "winkel": 90
+   },
+   "box_ausgeklappt": [
+    [
+     367.0,
+     405.0
+    ],
+    [
+     -350.0,
+     65.5
+    ],
+    [
+     0.5,
+     38.5
+    ]
+   ],
+   "abstand_b1": 9.5,
+   "abstand_wange": 99.0
+  },
+  {
+   "id": "C2-K",
+   "name": "Klappbein Sitzbrett rechts",
+   "gruppe": "brett",
+   "material": "holz",
+   "faehrt": "bretter",
+   "box": [
+    [
+     -405.0,
+     -367.0
+    ],
+    [
+     27.5,
+     65.5
+    ],
+    [
+     38.5,
+     454.0
+    ]
+   ],
+   "auszug": 870,
+   "klappbein_von": "C2",
+   "laenge": 415.5,
+   "klappachse": {
+    "y": 65.5,
+    "z": 38.5,
+    "winkel": 90
+   },
+   "box_ausgeklappt": [
+    [
+     -405.0,
+     -367.0
+    ],
+    [
+     -350.0,
+     65.5
+    ],
+    [
+     0.5,
+     38.5
+    ]
+   ],
+   "abstand_b1": 9.5,
+   "abstand_wange": 99.0
   }
  ],
  "kategorien": {
@@ -8492,6 +8603,7 @@ window.MODELL = {
    "status": "anpassen"
   }
  ],
+ "kollisionen_klappbein": [],
  "klappachsen": {
   "F1": {
    "y": 342.0,
@@ -14346,6 +14458,16 @@ window.MODELL = {
       0
      ],
      "zapfen": true
+    },
+    {
+     "id": "C1-K",
+     "quelle": "teil",
+     "richtung": [
+      0,
+      -1.4,
+      0
+     ],
+     "zapfen": false
     },
     {
      "id": "E-C1-a",

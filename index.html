@@ -290,6 +290,7 @@
     <button id="btnFahr2"                  onclick="setMode('fahren2')">Fahrmodus 2</button>
     <button id="btnCaddy" class="active"   onclick="toggleCaddy()">Caddy-Hülle</button>
     <button id="btnSeats"                  onclick="toggleRearSeats()">Rücksitze: umgeklappt</button>
+    <button id="btnBeine"                  onclick="toggleBeine()">Beine ausgeklappt</button>
     <button id="btnKoll"                   onclick="toggleKollisionen()">Überschneidungen</button>
     <button id="btnLegende"                onclick="toggleLegende()">Legende</button>
     <button                                onclick="resetCam()">↺ Reset</button>
@@ -635,6 +636,21 @@
     klappGruppe[r.achse].add(rolle);
   });
 
+  // Klappbeine unter den Sitzbrettern (Idee 0015, Erwartungswerte): Drehpunkt quer an der Brettunterseite,
+  // eingeklappt liegt das Bein unter dem Brett, ausgeklappt (+90° um x) steht es bis zum Boden. Die Drehgruppe
+  // fährt mit ihrem Brett in z (statt des Beins selbst), wie F1/F2 um ihre Achsen klappen.
+  var beine = [];   // { gruppe, element, winkel }
+  MODELL.teile.filter(function (t) { return t.klappachse; }).forEach(function (t) {
+    var mesh = meshById[t.id], ka = t.klappachse;
+    var b = beweglich.filter(function (b) { return b.mesh === mesh; })[0];
+    var g = new THREE.Group();
+    g.position.set(0, ka.y * S, ka.z * S);
+    sg.add(g);
+    anhaengen(mesh, g, ka);
+    if (b) { b.mesh = g; b.z = ka.z; }
+    beine.push({ gruppe: g, element: t.klappbein_von, winkel: ka.winkel });
+  });
+
   // Rechnerische Überschneidungen (aus modell.py) — per Button einblendbar
   var kollG = new THREE.Group();
   scene.add(kollG);
@@ -644,6 +660,14 @@
     var m = teilBox({ box: k.box }, mKoll, kollG);
     m.renderOrder = 20;
   });
+  // Überschneidungen der ausgeklappten Beine (Brett ausgefahren) — nur sichtbar, solange das Bein ausgeklappt ist
+  var kollBein = {};
+  (MODELL.kollisionen_klappbein || []).forEach(function (k) {
+    if (!kollBein[k.element]) { kollBein[k.element] = new THREE.Group(); kollBein[k.element].visible = false; kollG.add(kollBein[k.element]); }
+    var m = teilBox({ box: k.box }, mKoll, kollBein[k.element]);
+    m.renderOrder = 20;
+  });
+  fehler = fehler.concat(MODELL.kollisionen_klappbein || []);
 
   // ── Caddy-Hülle (VW Caddy Mk3 Kombi) ──────────────────────────────────────
   // Nachgemessen (2026-10-17) und daher aus MODELL.parameter.fahrzeug: Breite zwischen den Radkästen,
@@ -868,11 +892,18 @@
   // Ausgefahrene Elemente (C1…C3, D1…D3). Der Modus setzt die Grundstellung, ein Klick auf ein
   // Element fährt es danach einzeln aus/ein (nicht in den Fahrmodi: dort liegen F1/F2 auf der Box).
   var modus = 'schlafen', ausgefahren = {};
+  // Beine (Idee 0015): Schalter „Beine ausgeklappt“; ein Bein steht nur, wenn sein Brett ausgefahren ist
+  var beineAus = false;
   var ELEMENT_NAME = {};
   MODELL.teile.forEach(function (t) { if (/^[CD]\d$/.test(t.id)) ELEMENT_NAME[t.id] = t.name; });
   function positionieren() {
     beweglich.forEach(function (b) {   // ausgefahren = um die volle Schienenlänge in −z
       b.mesh.position.z = (b.z - (ausgefahren[b.element] ? b.auszug : 0)) * S;
+    });
+    beine.forEach(function (bn) {      // eingefahrenes Brett und Fahrmodi: immer eingeklappt
+      var steht = beineAus && !!ausgefahren[bn.element] && modus !== 'fahren1' && modus !== 'fahren2';
+      bn.gruppe.rotation.x = steht ? bn.winkel * Math.PI / 180 : 0;
+      if (kollBein[bn.element]) kollBein[bn.element].visible = steht;
     });
     var offen = Object.keys(ausgefahren).filter(function (k) { return ausgefahren[k]; }).sort();
     infoEl.textContent = (modeLabels[modus] || '') +
@@ -941,6 +972,8 @@
     modus = m;
     beweglich.forEach(function (b) { ausgefahren[b.element] = (b.faehrt === 'schubladen' && m === 'pack') ||
                                                               (b.faehrt === 'bretter' && m === 'bank'); });
+    beineAus = m === 'bank';            // Bankmodus: Beine ausgeklappt, sonst eingeklappt (Idee 0015)
+    document.getElementById('btnBeine').classList.toggle('active', beineAus);
     // Fahrmodi: F1 über die obere Achse auf T1, F2 über die untere Achse auf F1 (je 180°)
     var geklappt = m === 'fahren1' || m === 'fahren2';
     klappF1.rotation.x = geklappt ? KA.F1.winkel * Math.PI / 180 : 0;
@@ -966,6 +999,12 @@
     // Hochgeklappt nur in den Fahrmodi (ADR 0019): sonst liegt F1 dort, wo die Lehne steht
     var folge = modus === 'fahren1' || modus === 'fahren2' ? ['umgeklappt', 'hochgeklappt', 'ausgebaut'] : ['umgeklappt', 'ausgebaut'];
     setRuecksitze(folge[(folge.indexOf(rsZustand) + 1) % folge.length]);
+  };
+
+  window.toggleBeine = function () {
+    beineAus = !beineAus;
+    document.getElementById('btnBeine').classList.toggle('active', beineAus);
+    positionieren();
   };
 
   window.toggleKollisionen = function () {

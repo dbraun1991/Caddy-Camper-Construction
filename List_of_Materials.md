@@ -24,6 +24,7 @@ Die Holzplatten von Box und Liegefläche tragen seit 2026-11-07 sprechende Buchs
 | | F2 | Klappbrett Kopfende, zu den Kopfstützen der Vordersitze *(A3)* |
 | **C — Auszugbretter** | C1 / C2 | Sitzbrett links / Sitzbrett rechts |
 | | C3 | Tischbrett Mitte |
+| | C1-K / C2-K | Klappbein Sitzbrett links / Klappbein Sitzbrett rechts — Umbau für später, Erwartungswerte ([Idee 0015](docs/ideas/0015-klappbein-sitzbretter.md)) |
 | **D — Schubladen** | D1 / D2 / D3 | Schubladenkasten links / rechts / Mitte |
 | | D1-S, D1-E1, D1-E2, D1-B … | Teile eines Kastens: Seitenwand (Side), Kastenfront mit Griff (End 1), Kastenrückwand (End 2), Boden (Bottom) — [ADR 0024](docs/adrs/0024-cnc-drawer-boxes-finger-joints-and-lightening-windows.md), [ADR 0027](docs/adrs/0027-no-drawer-front-panels-box-front-with-grip-cut-out.md) |
 | | ~~D1-F / D2-F / D3-F~~ | *entfallen (2026-11-12, ADR 0027): früher die Frontblenden — Kürzel nicht neu vergeben* |
@@ -117,6 +118,16 @@ Alle drei fahren **870 mm** auf Vollauszug-Schienen aus — **kein Klappen**, re
 Das Element ist 42,5 mm hoch, Schiene C1/C2 bei 18–94 mm (steht auf B1), C3 bei 239–315 mm. Ausgefahren stehen nur Arretierungshebel (30 mm), äußeres Teleskopteil (430 × 30 mm) und mittleres Teleskopteil (430 × 55 mm) vor, der Rest bleibt im Gehäuse (gemessen 2026-11-12). Das Brett schließt bündig mit dem 55-mm-Teil ab (sitzt mittig in der Schiene, bestätigt); die Lochreihe liegt 9,5 mm unter der Brettunterseite in der Wange. Die Wange endet genau 15 mm unter der Lochmitte ([ADR 0031](docs/adrs/0031-boards-flush-with-the-middle-runner-member-minimal-cheeks.md)) — so viel Holz braucht die 5-mm-Schraube, mehr Wange trägt nichts, weil die Stahlschiene die Länge trägt. **Verbindung Brett ↔ Wangen** (gezapft, ausdrücklich gewünscht für die Stabilität; [ADR 0029](docs/adrs/0029-cheeks-sized-to-the-moving-runner-member-flush-seat-taller-middle-drawer.md)): je Wange **5 Durchzapfen 50 × 18 mm** durch Schlitze im Brett, verleimt, Zapfen 1 mm länger und bündig geschliffen — die Schlitze legen den Wangenabstand fest, damit die Schienen parallel laufen. Fertigung (CNC oder Zuschnitt + Stichsäge) noch offen.
 
 > **Beinfreiheit Sitz ↔ ausgefahrener Tisch** (Sitzfläche 83,5 mm): bis Schienenkörper C3 155,5 mm, bis 55-mm-Teleskopteil 166 mm, bis Tischwangen und Innenteil 178,5 mm, bis Brettunterseite 203 mm, bis Tischoberkante 221 mm. Die Sitzfläche liegt bei 350 mm Ladekante (Annahme, nicht gemessen) rund 43,5 cm über dem Boden — etwa Stuhlhöhe.
+
+### Klappbein (später)
+
+Umbau für später, alle Maße sind **Erwartungswerte**, die Verriegelung bei 90° ist bewusst offen ([Idee 0015](docs/ideas/0015-klappbein-sitzbretter.md)). An der Außenkante jedes Sitzbretts (Klappbein Sitzbrett links / rechts, C1-K / C2-K, nicht am Tischbrett C3) sitzt ein Bein, das sich unter das Brett klappen lässt. Im Bankmodus steht es auf dem Boden: Das Gewicht der sitzenden Person geht dann in den Boden statt als Hebel über die Schienen in die Box. Das entlastet die 170-kg-Schienen und senkt das Kippmoment ([ADR 0016](docs/adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag 2026-12-11).
+
+- **Bein:** Holz 38 × 38 aus zwei Leisten. Die untere hat ein Langloch und wird mit einer Sterngriffschraube festgeklemmt, das ergibt etwa 100 mm Verstellweg (± 50). Unten sitzt ein Gummifuß (10 mm, in der Länge enthalten).
+- **Länge** laut Modell 415,5 mm = Brettunterseite 65,5 mm + Ladekante 350 mm (nicht gemessen).
+- **Drehpunkt** an der Brettunterseite, 40 mm innen vom äußeren Brettende, mittig zwischen den Wangen. Eingeklappt liegt das Bein unter dem Brett und zeigt in die Box: 9,5 mm Luft zu B1, 99 mm zu jeder Wange.
+- **Beschlag:** offen. Vorschläge stehen in der Idee: selbstarretierender Klappbeschlag für Tischbeine, Scharnier mit Anschlag und Riegel oder Teleskop-Rohr.
+- **Einstellen:** Das Bein muss ohne Last gerade aufstehen, erst dann setzen. Ein zu langes Bein verspannt die Schiene.
 
 > **Auf dem Tischbrett C3 darf auch jemand sitzen** — zumindest darf es dabei nicht brechen. Deshalb läuft C3 wie C1/C2 auf der 170-kg-Schiene ([ADR 0021](docs/adrs/0021-table-board-on-170-kg-runners.md)). Das Brett trägt nur noch quer zwischen den Wangen (348 mm bei C3, 236 mm bei C1/C2) — dafür reichen 18 mm; die Wangen tragen in der Länge.
 
