@@ -380,7 +380,9 @@ down.
 
 - Ventilation hole Ø 20 confirmed (builder, 2026-12-11: F1 drilled with a
   Forstner Ø 20 in the planned diagonal grid, worked well; F2 and T1 next).
-  `R1` gets the same grid — done by idea 0012 (model, drawings, viewer). Grip holes in `S1/S2` for lifting the box: idea 0013, open questions.
+  `R1` gets the same grid — done by idea 0012 (model, drawings, viewer). Grip holes in `S1/S2`: idea 0013 rejected by the builder (2026-12-11) — lift the box by
+  reaching behind `R1` until the fingers are under it; the drawers are not easy to remove, so only 20 mm
+  behind `S1/S2`. Forstner bits up to ~Ø 40 are available. Don't propose grip holes again unless asked.
 - Check on the car whether the upright rear seat back clears the top hinge
   knuckle (~4 mm proud of the box at z 900, ~340 mm high) in Fahrmodus 2
   ([ADR 0037](docs/adrs/0037-strap-hinges-layout-plate-on-the-fixed-side.md)).

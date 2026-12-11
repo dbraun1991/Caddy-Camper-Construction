@@ -83,7 +83,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0013](0013-griffloecher-seitenwaende.md) | Grifflöcher in S1/S2 zum Ein- und Ausheben | – | 4 Fragen offen (Fingerplatz 20 mm, Form, Lage, R1?) |
 
 ## Umgesetzt
 
@@ -108,6 +107,7 @@ flowchart TD
 
 | # | Idee | Grund |
 |---|---|---|
+| [0013](0013-griffloecher-seitenwaende.md) | Grifflöcher in S1/S2 zum Ein- und Ausheben | 2026-12-11, Bauherr: vorerst keine Löcher; zum Anheben an R1 greifen, bis die Finger unter der Box sind (Schubladen nicht leicht herausnehmbar, hinter S1/S2 nur 20 mm) |
 
 ---
 

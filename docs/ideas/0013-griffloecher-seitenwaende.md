@@ -1,6 +1,6 @@
 # 0013: Grifflöcher in den Seitenwänden S1/S2 zum Ein- und Ausheben der Box
 
-Status: Rohidee · Value: – · Stand: 2026-12-11
+Status: Verworfen · Value: – · Stand: 2026-12-11
 Quelle: Gespräch 2026-12-11 (Bauherr: Löcher in S1/S2 würden das seltene Ein-/Ausbauen erleichtern, dafür reichen wenige)
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, index.html, List_of_Materials.md, README.md
 Konflikte: ADR 0016 (Zurrwinkel außen am hinteren Ende von S1/S2, Fläche muss frei bleiben); ADR 0032 (Erleichtern der Seitenwände, offen; hier geht es nur um Griffe, nicht ums Gewicht)
@@ -22,6 +22,17 @@ Was das Modell vorgibt (mm, Welt-Koordinaten):
   nur von der Heckklappe aus an das vordere Ende. An das hintere Ende kommt man erst, wenn die Box halb draußen ist.
 - Zum Vergleich: Hinter der Rückwand R1 liegen bis zu den Schubladen (Rückseite z = 846,5) gut 35 mm Luft, dort
   greift es sich besser. Vorn ist die Box offen, da greift man B1 oder T1 direkt.
+
+## Entscheidung (Bauherr, 2026-12-11)
+
+**Vorerst keine Grifflöcher.** Zum kurzen Anheben greift man an der Rückwand R1 (dahinter gut 35 mm Luft), bis die
+Finger unter der Box sind. Antworten auf die offenen Fragen, falls die Idee wieder aufgegriffen wird:
+
+1. Fingerplatz: Die Schubladen lassen sich nicht leicht herausnehmen. Vor dem Ausheben bleiben sie also drin, hinter
+   S1/S2 bleiben nur 20 mm.
+2. Form: Es gibt Forstnerbohrer bis etwa Ø 40. Ein Langloch wäre also nicht auf Ø 20 beschränkt.
+3. Lage und Anzahl: nicht entschieden.
+4. R1: Dort greift man ohne Loch, ein Griffloch ist nicht geplant.
 
 ## Akzeptanzkriterien
 

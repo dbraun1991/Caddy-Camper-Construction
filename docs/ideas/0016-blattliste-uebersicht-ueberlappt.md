@@ -1,6 +1,6 @@
 # 0016: Blattliste auf dem Übersichtsblatt läuft in den Schriftkopf
 
-Status: Agent Ready · Value: 4 · Stand: 2026-12-11
+Status: In Arbeit (Runner, 2026-12-11 16:07) · Value: 4 · Stand: 2026-12-11
 Quelle: Runner, 2026-12-11, bei Idee 0015 (Folge von Idee 0012)
 Berührt: modell/zeichnungen.py, docs/zeichnungen/
 Konflikte: –
