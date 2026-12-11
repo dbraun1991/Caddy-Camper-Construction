@@ -105,9 +105,21 @@ accessory cord, a climbing carabiner and the hole edge in 18 mm birch ply
     high).
   - `R1` starts at z = 882.
 
-  Proposed: hole centres at z = 866, at 115 and 215 mm above the load floor
+  Hole centres at z = 866, at **180 and 280 mm** above the load floor
   (y in world coordinates). The model checks the clearances (idea
   [0014](../ideas/0014-seil-verankerung-s1-s2.md)).
+  - First planned at 115 and 215 mm. Changed by the builder on 2026-12-11,
+    before any hole was drilled (idea
+    [0017](../ideas/0017-seilloecher-hoeher.md)). At 115 the lower hole sat at
+    the height of the drawer runner (y 99–152), only 6 mm behind its end
+    (z 850). A runner mounted by hand a few millimetres further back would
+    have run into the hole. With both holes above the runner (lower hole edge
+    18 mm above it), the clearance no longer depends on where the runner sits
+    lengthwise.
+  - The height has no structural reason: the cord presses on the lower hole
+    edge, and the wall carries that in compression into `B1` at any height.
+    A higher hole only gives a slightly longer lever if the cord pulls
+    sideways, which is negligible at about 250 N.
 - **Hole edges:** broken well, about R3, inside and outside, against cord wear.
 - **Corner angles (`V3`) inside the box** must stay out of that strip.
 - **Tailgate eyes** stay as before: optional, a bracket on `B1`, not counted

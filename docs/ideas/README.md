@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0017](0017-seilloecher-hoeher.md) | Seillöcher in S1/S2 höher setzen (y 180/280), über die Schubladenschiene | 7 | vor dem Bohren nötig; Folge von 0014 |
 
 ## In Arbeit
 
