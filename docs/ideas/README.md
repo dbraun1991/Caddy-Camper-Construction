@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0019](0019-schienenplan-s-m.md) | Schienenplan: Lage aller Schienen auf S1/S2 und M1/M2 | 8 | drei neue Blätter 15–17, 1:5, je Wandseite eine Ansicht |
 
 ## In Arbeit
 
@@ -84,6 +83,7 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0018](0018-seilloecher-box-bretter-stumpf.md) | Seillöcher fehlen auf „Box-Bretter“ in der Eckvariante `stumpf` | – | vom Runner gefunden, bei 0017 |
+| [0020](0020-box-bretter-seilloch-masse.md) | Seilloch-Maße überlappen sich auf „Box-Bretter“ | – | vom Runner gefunden, bei 0019 |
 
 ## Umgesetzt
 
@@ -105,6 +105,7 @@ flowchart TD
 | [0014](0014-seil-verankerung-s1-s2.md) | Verankerung an den Rücksitz-Ösen mit Reepschnur + Karabiner | 7 | 2026-12-11 · 2 × Ø 20 je Seitenwand, V19/V20, Löcher in Viewer + Blättern |
 | [0016](0016-blattliste-uebersicht-ueberlappt.md) | Blattliste auf dem Übersichtsblatt läuft in den Schriftkopf | 4 | 2026-12-11 · Liste auf zwei Zeilen, links vom Schriftfeld |
 | [0017](0017-seilloecher-hoeher.md) | Seillöcher in S1/S2 höher setzen (y 180/280), über die Schubladenschiene | 7 | 2026-12-11 · Abstand Schiene 22,25 (18 in der Höhe), Oberkante 30 |
+| [0019](0019-schienenplan-s-m.md) | Schienenplan: Lage aller Schienen auf S1/S2 und M1/M2 | 8 | 2026-12-13 · Blätter 15–17, je Wandseite eine Ansicht, Höhen ab Oberkante B1 |
 
 ## Verworfen
 

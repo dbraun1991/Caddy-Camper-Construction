@@ -6,7 +6,8 @@ Eckausbildung nach docs/zeichnungen/<variante>/: ein Übersichtsblatt „Bezeich
 (alle Kürzel mit Langnamen und Isometrie), drei DIN-A3-Blätter im Maßstab 1:5, das
 Zuschnittblatt „Box-Bretter“ (1:10) und drei Einzelbrett-Blätter (1:5), auf denen jeder
 Zapfen, Schlitz und jede Aussparung zum Sägen bemaßt ist, dazu zwei Schubladenblätter (1:5,
-Kastenbretter D1/D2 und D3 mit der Kontur der CNC-Dateien, bemaßt). Alle Blätter zusammen als
+Kastenbretter D1/D2 und D3 mit der Kontur der CNC-Dateien, bemaßt), und am Ende drei
+Schienenpläne (1:5, Lage der Schienen je Wandfläche). Alle Blätter zusammen als
 werkzeichnungen.pdf zum Drucken auf A3 (braucht cairosvg + pypdf).
 Rechnerische Überschneidungen (modell.kollisionen) werden rot hinterlegt, gewollte
 Überdeckungen (Zapfen steckt in Schlitz/Aussparung) grün.
@@ -85,8 +86,8 @@ class Blatt:
     def __init__(self, mitte, massstab=M):
         self.mitte = mitte                     # Papierposition des Modell-Ursprungs (u=0, v=0)
         self.m = massstab                      # mm Modell → mm Papier
-        self.ebenen = {n: [] for n in ("rahmen", "abfall", "verdeckt", "sichtbar", "kontur", "zapfen", "kollision",
-                                       "scharnier", "scharnier_unten", "mass", "text")}
+        self.ebenen = {n: [] for n in ("rahmen", "abfall", "schiene", "anriss", "lochlinie", "verdeckt", "sichtbar", "kontur", "zapfen", "kollision",
+                                       "scharnier", "scharnier_unten", "bezug", "mass", "text")}
         self.draft = bd.Draft(font_size=3.0, font=SCHRIFT, decimal_precision=0, display_units=False,
                               arrow_length=2.2, line_width=0.18, pad_around_text=1.0, extension_gap=1.0)
 
@@ -208,8 +209,14 @@ class Blatt:
         svg.add_layer("scharnier", line_weight=0.25, fill_color=(0.55, 0.6, 0.68, 0.45), line_color=(0.25, 0.3, 0.4))
         svg.add_layer("scharnier_unten", line_weight=0.25, fill_color=None, line_color=(0.25, 0.3, 0.4),
                       line_type=bd.LineType.ISO_DASH)
+        # Schienenplan (Idee 0019): Schiene hell gefüllt, Lochlinie strichpunktiert, Anriss und Bezugslinie farbig
+        svg.add_layer("schiene", line_weight=0.35, fill_color=(0.86, 0.91, 0.97), line_color=(0.2, 0.3, 0.45))
+        svg.add_layer("lochlinie", line_weight=0.2, fill_color=None, line_color=(0.2, 0.3, 0.45),
+                      line_type=bd.LineType.CENTER)
+        svg.add_layer("anriss", line_weight=0.35, fill_color=None, line_color=(0.85, 0.45, 0.0))
         svg.add_layer("sichtbar", line_weight=0.35, fill_color=None, line_color=(0.0, 0.0, 0.0))
         svg.add_layer("kontur", line_weight=0.5, fill_color=None, line_color=(0.0, 0.0, 0.0))
+        svg.add_layer("bezug", line_weight=0.8, fill_color=None, line_color=(0.12, 0.24, 0.55))
         svg.add_layer("mass", line_weight=0.18, fill_color=(0.12, 0.24, 0.55), line_color=(0.12, 0.24, 0.55))
         svg.add_layer("text", line_weight=0.01, fill_color=(0.0, 0.0, 0.0), line_color=None)
         # unsichtbare Blattecken, damit jede SVG exakt A3 groß ist
@@ -462,7 +469,7 @@ def zeichne_bretter(variante, png=False):
                    25, 26, 2.2, papier=True, ausrichtung=links)
     blatt.text(f"Ohne Schubladen und Sitz-/Tischbretter — die kommen gefräst, bemaßt auf den Blättern "
                f"{BLATT_ELEMENTE - len(SCHUBLADENBLAETTER)}–{BLATT_ELEMENTE}. Lüftungslöcher: Blätter "
-               f"{BLATT_GESAMT - 2}–{BLATT_GESAMT}.",
+               f"{BLATT_BOHRPLAN}–{BLATT_BOHRPLAN + 2}.",
                25, 14, 2.2, papier=True, ausrichtung=links)
     x0, y0 = 120, 46
     for x, kopf in ((x0, "Pos."), (x0 + 22, "Langname"), (x0 + 72, "Maß"), (x0 + 96, "mm"), (x0 + 104, "Stk.")):
@@ -499,8 +506,17 @@ ELEMENTBLATT = ("elemente-c1-c3", "Sitz-/Tischbretter C1–C3")   # Bretter + Wa
 BOHRPLAN = ("bohrplan-liegeflaeche", "Bohrplan Liegefläche T1 / F1 / F2")   # Lüftungslöcher von Hand (ADR 0035)
 BOHRPLAN_RAND = ("bohrplan-randmasse", "Bohrplan Liegefläche — Randmaße")    # Schräglinien ab Brettkante
 BOHRPLAN_R1 = ("bohrplan-r1", "Bohrplan Rückwand R1")   # Lüftungslöcher R1, beide Anreißmethoden (ADR 0035, 2026-12-11)
-BLATT_GESAMT = 1 + len(ANSICHTEN) + 1 + len(DETAILBLAETTER) + len(SCHUBLADENBLAETTER) + 1 + 3   # Blatt 1 = „Bezeichnungen“
-BLATT_ELEMENTE = BLATT_GESAMT - 3                                    # die letzten drei = Bohrplan
+# Schienenplan (Idee 0019): je Blatt zwei Wandflächen übereinander (Wand, Seite) — "mitte" = Fläche zur
+# Fahrzeugmitte (x = 0; bei S1/S2 die Innenseite), "aussen" = Fläche zur Außensektion
+SCHIENENBLAETTER = [
+    ("schienen-s1-s2", "Schienenplan Seitenwände S1/S2", [("S1", "mitte"), ("S2", "mitte")]),
+    ("schienen-m1", "Schienenplan Trennwand links M1", [("M1", "aussen"), ("M1", "mitte")]),
+    ("schienen-m2", "Schienenplan Trennwand rechts M2", [("M2", "aussen"), ("M2", "mitte")]),
+]
+BLATT_ELEMENTE = 1 + len(ANSICHTEN) + 1 + len(DETAILBLAETTER) + len(SCHUBLADENBLAETTER) + 1   # Blatt 1 = „Bezeichnungen“
+BLATT_BOHRPLAN = BLATT_ELEMENTE + 1                                  # erstes der drei Bohrplan-Blätter
+BLATT_SCHIENEN = BLATT_BOHRPLAN + 3                                  # erstes Schienenplan-Blatt
+BLATT_GESAMT = BLATT_SCHIENEN + len(SCHIENENBLAETTER) - 1
 
 
 def zeichne_seilloecher(blatt, alle, p, id, breite, hoehe, abstand_v, abstand_u, text_v=None):
@@ -1109,7 +1125,7 @@ def zeichne_klappbein(blatt, alle, p, c1, h_wange):
     blatt.m, blatt.mitte = m_alt, mitte_alt
 
 
-# ── Letzte Blätter: Bohrplan Lüftungslöcher T1 / F1 / F2 und R1, 1:10 (ADR 0035) ────
+# ── Bohrplan Lüftungslöcher T1 / F1 / F2 und R1, 1:10 (ADR 0035) ────
 BOHRPLAN_LAGE = {"T1": (40, 128), "F1": (215, 148), "F2": (215, 62)}   # Papier: linke untere Ecke je Brett
 RANDMASS_LAGE = dict(BOHRPLAN_LAGE, F1=(215, 160), F2=(215, 68))                    # Randmaße brauchen mehr Platz zwischen F1/F2
 
@@ -1463,6 +1479,208 @@ def zeichne_bohrplan_r1(variante, datei, titel, nr, png=False):
     return _bohrblatt_schreiben(blatt, variante, datei, png)
 
 
+# ── Letzte Blätter: Schienenplan S1/S2, M1, M2, 1:5 (Idee 0019, §H1) ─────────────
+SCHIENENPLAN_LAGE = [(98, 181), (98, 76)]   # Papier: linke untere Ecke des Wandkörpers, oben / unten
+ANRISS_HOEHE = 150                           # Bleistiftstrich über B1 an M1/M2 (§H1), kein Schienenmaß
+
+
+def schienen_an(alle, id, seite):
+    """Schienen auf einer Wandfläche, von unten nach oben, allein aus der Lage in x: Die Schiene liegt an der
+    Fläche an. Liefert (schienen, vorn_links); vorn_links = Heckklappe links, wenn man frontal auf die Fläche
+    schaut (Blick nach +x, also auf die −x-Fläche der Wand; Links/Rechts aus Fahrersicht: +x = links)."""
+    x0, x1 = teil(alle, id)["box"][0]
+    zur_mitte = x0 if x0 > 0 else x1                     # Wandfläche, die zur Fahrzeugmitte zeigt
+    flaeche = zur_mitte if seite == "mitte" else x0 + x1 - zur_mitte
+    vorn_links = flaeche == x0
+    schienen = [t for t in alle if t["gruppe"] == "schiene"
+                and abs(t["box"][0][1 if vorn_links else 0] - flaeche) < 0.01]
+    return sorted(schienen, key=lambda t: t["box"][1][0]), vorn_links
+
+
+def _auseinander(werte, abstand):
+    """Beschriftungshöhen (aufsteigend) so verschieben, dass sie mindestens `abstand` auseinander liegen."""
+    lagen = []
+    for w in werte:
+        lagen.append(max(w, lagen[-1] + abstand) if lagen else w)
+    return lagen
+
+
+def zeichne_schienenflaeche(blatt, alle, p, id, seite):
+    """Eine Wandfläche frontal: u = im Bild nach rechts ab linker Kante des Wandkörpers, v = über Oberkante B1."""
+    links, rechts = ((a, bd.TextAlign.CENTER) for a in (bd.TextAlign.LEFT, bd.TextAlign.RIGHT))
+    wand = teil(alle, id)
+    _, (y0, y1), (z0, z1) = wand["box"]
+    assert abs(y0 - teil(alle, "B1")["box"][1][1]) < 0.01          # Unterkante Wandkörper = Oberkante B1
+    tiefe, hoehe = z1 - z0, y1 - y0
+    schienen, vorn_links = schienen_an(alle, id, seite)
+    u = (lambda z: z - z0) if vorn_links else (lambda z: z1 - z)
+
+    def lage(box):
+        ua, ub = sorted(u(z) for z in box[2])
+        return ua, box[1][0] - y0, ub, box[1][1] - y0
+
+    def element(t):                                                # E-C1-a → C1
+        return t["id"].split("-")[1]
+
+    # Schienen dieser Seite gefüllt, mit Lochlinie (mittig, ADR 0028) und Beschriftung
+    for t in schienen:
+        ua, va, ub, vb = lage(t["box"])
+        typ = p["schienen"]["typen"][p["schienen"]["zuordnung"][element(t)]]
+        loch, um = (va + vb) / 2, tiefe / 2
+        blatt.flaeche(ua, va, ub, vb, ebene="schiene")
+        blatt.linie(blatt.p(ua, loch), blatt.p(ub, loch), ebene="lochlinie")
+        blatt.text(f"Schiene {modell.ELEMENTE[element(t)]} ({element(t)})", um, loch + 13, 2.8)
+        blatt.text(f"{typ['name'].split(' · ')[0]} · Traglast {fmt(typ['traglast'])} kg · Länge {fmt(ub - ua)}",
+                   um, loch - 13, 2.4)
+
+    # Wandkontur mit Zapfen
+    fertig = _rechteck(blatt, 0, 0, tiefe, hoehe)
+    _, _, behalten, _, _ = brett_geometrie(alle, p, id, "z")
+    kante = behalten[0][1]                                         # v der Körperunterkante im Rohzuschnitt
+    for a, b, c, d in behalten[1:]:
+        a, c = sorted((u(a + z0), u(c + z0)))
+        fertig = fertig + _rechteck(blatt, a, b - kante, c, d - kante)
+    blatt.ebenen["kontur"] += list(fertig.edges())
+
+    if id.startswith("S"):
+        a, b, c, d = lage(teil(alle, "R1")["box"])
+        blatt.rechteck(a, b, c, d, "verdeckt")
+        blatt.text("R1", (a + c) / 2, hoehe * 0.72, 1.9)
+        sl = wand.get("seilloecher")
+        if sl:
+            for y, z in sl["mitten"]:
+                px, py, _ = blatt.p(u(z), y - y0)
+                blatt.ebenen["kontur"].append(bd.Pos(px, py) * bd.Circle(sl["durchmesser"] / 2 * blatt.m).edges()[0])
+            y, z = max(sl["mitten"])
+            blatt.text(f"Seillöcher 2 × Ø {fmt(sl['durchmesser'])}", u(z) + (-20 if vorn_links else 20), y - y0, 2.2,
+                       ausrichtung=rechts if vorn_links else links)
+    else:
+        gegen, _ = schienen_an(alle, id, "aussen" if seite == "mitte" else "mitte")
+        for t in gegen:
+            a, b, c, d = lage(t["box"])
+            blatt.rechteck(a, b, c, d, "verdeckt")
+            blatt.text(f"Gegenseite: Schiene {modell.ELEMENTE[element(t)]} ({element(t)})", tiefe / 2, (b + d) / 2, 2.2)
+        # §H1 „Narrensicher“: der Strich trennt die Schienen beider Wandseiten
+        baender = [[lage(t["box"]) for t in s] for s in (schienen, gegen)]
+        assert all(len({r[3] < ANRISS_HOEHE if r[1] < ANRISS_HOEHE else False for r in b}) == 1 for b in baender)
+        blatt.linie(blatt.p(0, ANRISS_HOEHE), blatt.p(tiefe, ANRISS_HOEHE), ebene="anriss")
+
+    # Bezugslinie Oberkante B1 = 0
+    blatt.linie(blatt.p(-25, 0), blatt.p(tiefe + 45, 0), ebene="bezug")
+    blatt.text("Oberkante B1 = 0", tiefe + 25, -20, 2.8, ausrichtung=links)
+
+    # links: Unterkante / Lochlinie / Oberkante jeder Schiene, alle ab der Bezugslinie
+    marken = []
+    for t in schienen:
+        ua, va, ub, vb = lage(t["box"])
+        marken += [(va, "Unterkante", element(t), ua), ((va + vb) / 2, "Lochlinie", element(t), ua),
+                   (vb, "Oberkante", element(t), ua)]
+    if id.startswith("M"):
+        marken.append((ANRISS_HOEHE, "Bleistiftstrich", "", 0))
+    marken.sort(key=lambda m: m[0])
+    for (v, was, el, ua), vt in zip(marken, _auseinander([m[0] for m in marken], 4.2 / blatt.m)):
+        knick = [(ua, v), (-35, v), (-70, vt), (-80, vt)]
+        for a, b in zip(knick, knick[1:]):                         # einzeln: die Ebene "mass" füllt Streckenzüge
+            blatt.linie(blatt.p(*a), blatt.p(*b), ebene="mass")
+        blatt.text(fmt(round(v, 1)), -85, vt, 3.0, ausrichtung=rechts)
+        blatt.text(f"{was} {el}".strip(), -150, vt, 2.4, ausrichtung=rechts)
+
+    # rechts: Kette der Abstände — B1, Schienen, T1
+    punkte = [0]
+    for t in schienen:
+        punkte += lage(t["box"])[1::2]
+    for a, b in zip(punkte, punkte[1:] + [hoehe]):
+        if b - a < 0.01:
+            continue
+        if (b - a) * blatt.m >= 10:
+            blatt.mass((tiefe, a), (tiefe, b), 9)
+        else:                                                      # schmaler Spalt: eigene Spalte, Zahl daneben
+            blatt.mass((tiefe, a), (tiefe, b), 16, " ")
+            blatt.text(fmt(round(b - a, 1)), tiefe + 92, (a + b) / 2, 2.6, ausrichtung=links)
+    blatt.text(f"Unterkante T1 = {fmt(hoehe)}", tiefe + 92, hoehe + 20, 2.4, ausrichtung=links)
+
+    # unten: Länge ab Korpusfront und Rest bis zur Hinterkante des Wandkörpers, je Schiene eine Zeile
+    vorn, hinten = u(z0), u(z1)
+    nach_vorn = -1 if vorn_links else 1
+    for i, t in enumerate(schienen):
+        ende, abstand = u(t["box"][2][1]), 8 + 7 * i
+        assert abs(t["box"][2][0] - z0) < 0.01                     # vorn bündig zur Korpusfront
+        for a, b, label in ((vorn, ende, f"{element(t)}: {fmt(abs(ende - vorn))}"), (ende, hinten, " ")):
+            a, b = sorted((a, b))
+            blatt.mass((a, 0), (b, 0), abstand, label)
+        v = -abstand / blatt.m
+        blatt.text("0 bündig", vorn + nach_vorn * 12, v, 2.4, ausrichtung=rechts if vorn_links else links)
+        blatt.text(f"Rest {fmt(abs(hinten - ende))}", hinten - nach_vorn * 32, v, 2.4,
+                   ausrichtung=links if vorn_links else rechts)
+
+    # Überschrift und Enden
+    elemente = "/".join(element(t) for t in schienen)
+    if id.startswith("S"):
+        seitentext = "Innenseite"
+    elif seite == "mitte":
+        seitentext = "Seite zur Mitte"
+    else:
+        seitentext = f"Seite zur {'linken' if wand['box'][0][0] > 0 else 'rechten'} Sektion"
+    blatt.text(f"{id} · {langname(alle, id)} · {seitentext} ({elemente})", tiefe / 2, hoehe + 78, 4.0)
+    enden = ["◄ Heckklappe / Korpusfront", "Rückwand R1 ►"] if vorn_links else \
+        ["◄ Rückwand R1", "Heckklappe / Korpusfront ►"]
+    blatt.text(enden[0], 0, hoehe + 42, 3.8, ausrichtung=links)
+    blatt.text(enden[1], tiefe, hoehe + 42, 3.8, ausrichtung=rechts)
+
+
+def zeichne_schienenplan(variante, datei, titel, flaechen, nr, png=False):
+    p = modell.lade_parameter()
+    alle = modell.teile(p, variante)
+    blatt = Blatt((0, 0))
+    for (id, seite), lage in zip(flaechen, SCHIENENPLAN_LAGE):
+        blatt.mitte = lage
+        zeichne_schienenflaeche(blatt, alle, p, id, seite)
+    trennwand = flaechen[0][0].startswith("M")
+    hinweise = [
+        "Jede Ansicht: Blick frontal auf die Fläche,",
+        "wie beim Anschrauben. Achtung: Heckklappe",
+        "mal links, mal rechts!",
+        "",
+        "Höhen ab Oberkante B1 (= Unterkante des",
+        "Wandkörpers), nicht ab Zapfenende.",
+        "",
+        "Schienenkörper vorn bündig zur Korpusfront;",
+        f"der Arretierungshebel (ca. {fmt(p['schienen']['hebel_vorn'])} mm) steht vor.",
+        "",
+        "Schienen paarweise mit Abstandsklotz auf",
+        "gleiche Höhe lehren (Klotz = Unterkante).",
+        "",
+        "Vorderste zwei Bohrungen je Schiene:",
+        "M6 × 30 durchgeschraubt (V9).",
+        "Übrige Schrauben höchstens 16 mm lang:",
+        "V2 (80 kg) bzw. V18 (170 kg).",
+        "",
+        "Löcher von der Schiene abbohren — ihre Lage",
+        "längs der Schiene ist nicht gemessen.",
+    ] + ([
+        "",
+        f"Bleistiftstrich {fmt(ANRISS_HOEHE)} mm über B1 auf beiden",
+        "Seiten: zur Außensektion liegt alles darunter,",
+        "zur Mitte alles darüber.",
+    ] if trennwand else [])
+    links = (bd.TextAlign.LEFT, bd.TextAlign.CENTER)
+    for i, zeile in enumerate(hinweise):
+        blatt.text(zeile, 332, 255 - i * 5, 2.6, papier=True, ausrichtung=links)
+    blatt.rahmen(titel, "Lage der Schienen je Wandfläche, zum Anreißen und Anschrauben (List_of_Materials.md §H1)",
+                 nr, VARIANTEN[variante])
+    blatt.ebenen["schiene"].append(bd.Pos(31, 42) * bd.Rectangle(12, 3))
+    legende = [(42, None, "Schiene auf dieser Seite"), (37, "lochlinie", "Lochlinie (Mitte der Schiene)"),
+               (32, "verdeckt", "Schiene auf der Gegenseite" if trennwand else "Lage der Rückwand R1"),
+               (27, "bezug", "Bezugslinie Oberkante B1 = 0")]
+    if trennwand:
+        legende.append((22, "anriss", f"Bleistiftstrich {fmt(ANRISS_HOEHE)} mm über B1"))
+    for y, ebene, text in legende:
+        if ebene:
+            blatt.linie((25, y), (37, y), ebene=ebene)
+        blatt.text(text, 40, y, 2.6, papier=True, ausrichtung=links)
+    return _bohrblatt_schreiben(blatt, variante, datei, png)
+
+
 # ── Blatt 1: Übersicht „Bezeichnungen“ ──────────────────────────────────────
 # Isometrie der Box mit Liegefläche (Schlafmodus, ohne Einbauten) und Tabelle aller Kürzel.
 ISO_KAMERA, ISO_ZIEL = (10000, 9000, -13000), (0, 160, 1000)   # von vorn-oben, Fahrerseite (+x)
@@ -1567,12 +1785,14 @@ def zeichne_uebersicht(variante, png=False):
 
     blatt.rahmen("Bezeichnungen", "Übersicht aller Kürzel und Langnamen — die Buchstaben sind Eselsbrücken "
                  "(Bottom, Rear, Side, Mid, Top, Fold, Hinge)", 1, VARIANTEN[variante], massstab="ohne (Übersicht)")
-    # Zwei Zeilen, damit die Liste links vom Schriftfeld (ab x = BLATT_B − 190) endet (Idee 0016)
+    # Drei Zeilen, damit die Liste links vom Schriftfeld (ab x = BLATT_B − 190) endet (Idee 0016)
     blatt.text("Blätter: 1 Bezeichnungen · 2–4 Ansichten (1:5) · 5 Box-Bretter (1:10) · "
                f"6–{5 + len(DETAILBLAETTER)} Einzelbretter zum Sägen (1:5) ·",
-               25, 18, 2.2, papier=True, ausrichtung=links)
+               25, 22, 2.2, papier=True, ausrichtung=links)
     blatt.text(f"{6 + len(DETAILBLAETTER)}–{BLATT_ELEMENTE} Schubladen und Sitz-/Tischbretter, gefräst (1:5) · "
-               f"{BLATT_GESAMT - 2}–{BLATT_GESAMT - 1} Bohrplan Liegefläche, {BLATT_GESAMT} Bohrplan R1 (1:10)",
+               f"{BLATT_BOHRPLAN}–{BLATT_BOHRPLAN + 1} Bohrplan Liegefläche, {BLATT_BOHRPLAN + 2} Bohrplan R1 (1:10) ·",
+               25, 18, 2.2, papier=True, ausrichtung=links)
+    blatt.text(f"{BLATT_SCHIENEN}–{BLATT_GESAMT} Schienenplan: Lage der Schienen auf S1/S2, M1 und M2 (1:5)",
                25, 14, 2.2, papier=True, ausrichtung=links)
 
     ordner = ZIEL / variante
@@ -1629,10 +1849,12 @@ def main():
         for nr, (datei, titel, kasten) in enumerate(SCHUBLADENBLAETTER, len(ANSICHTEN) + 3 + len(DETAILBLAETTER)):
             blaetter.append(zeichne_schublade(variante, datei, titel, kasten, nr, png))
         blaetter.append(zeichne_elemente(variante, *ELEMENTBLATT, BLATT_ELEMENTE, png))
-        blaetter.append(zeichne_bohrplan(variante, *BOHRPLAN, BLATT_GESAMT - 2, png))
+        blaetter.append(zeichne_bohrplan(variante, *BOHRPLAN, BLATT_BOHRPLAN, png))
         if p_lueftung_diagonal():
-            blaetter.append(zeichne_bohrplan_rand(variante, *BOHRPLAN_RAND, BLATT_GESAMT - 1, png))
-        blaetter.append(zeichne_bohrplan_r1(variante, *BOHRPLAN_R1, BLATT_GESAMT, png))
+            blaetter.append(zeichne_bohrplan_rand(variante, *BOHRPLAN_RAND, BLATT_BOHRPLAN + 1, png))
+        blaetter.append(zeichne_bohrplan_r1(variante, *BOHRPLAN_R1, BLATT_BOHRPLAN + 2, png))
+        for nr, (datei, titel, flaechen) in enumerate(SCHIENENBLAETTER, BLATT_SCHIENEN):
+            blaetter.append(zeichne_schienenplan(variante, datei, titel, flaechen, nr, png))
         print("\n".join(str(b.relative_to(ZIEL.parent.parent)) for b in blaetter if b.parent.name == variante
                         and b.stem not in ANSICHTEN))
         try:

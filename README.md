@@ -89,7 +89,7 @@ Die Führungsschienen sind als Teleskop dargestellt ([ADR 0030](docs/adrs/0030-t
 
 ## Werkzeichnungen
 
-Ein Übersichtsblatt „Bezeichnungen“, drei Ansichten nach Dreitafelprojektion (DIN A3 quer, Maßstab 1:5), ein Zuschnittblatt „Box-Bretter“ (1:10), drei Einzelbrett-Blätter (1:5) zum Sägen, zwei Schubladenblätter (1:5: alle Kastenbretter von D1/D2 bzw. D3 flach, Kontur wie die CNC-Dateien, bemaßt), ein Blatt Sitz-/Tischbretter (1:5) und drei Bohrplan-Blätter für die Lüftungslöcher der Liegefläche und der Rückwand R1 (1:10), erzeugt mit [build123d](https://github.com/gumyr/build123d) aus derselben Datenbasis wie der 3D-Viewer:
+Ein Übersichtsblatt „Bezeichnungen“, drei Ansichten nach Dreitafelprojektion (DIN A3 quer, Maßstab 1:5), ein Zuschnittblatt „Box-Bretter“ (1:10), drei Einzelbrett-Blätter (1:5) zum Sägen, zwei Schubladenblätter (1:5: alle Kastenbretter von D1/D2 bzw. D3 flach, Kontur wie die CNC-Dateien, bemaßt), ein Blatt Sitz-/Tischbretter (1:5), drei Bohrplan-Blätter für die Lüftungslöcher der Liegefläche und der Rückwand R1 (1:10) und drei Schienenpläne (1:5) mit der Lage aller Schienen auf Seiten- und Trennwänden, erzeugt mit [build123d](https://github.com/gumyr/build123d) aus derselben Datenbasis wie der 3D-Viewer:
 
 | Ansicht | Blickrichtung | Wände gezapft |
 |---|---|---|
@@ -107,10 +107,13 @@ Ein Übersichtsblatt „Bezeichnungen“, drei Ansichten nach Dreitafelprojektio
 | **Bohrplan Liegefläche T1 / F1 / F2** (1:10) | Lüftungslöcher im 45°-Muster zum Anreißen mit Hilfsraster 70 mm (gebohrt wird jede zweite Kreuzung), Ketten ab Brettkante (Ø 20 bestätigt, [ADR 0035](docs/adrs/0035-ventilation-holes-in-the-sleeping-boards.md)) | [SVG](docs/zeichnungen/gezapft/bohrplan-liegeflaeche.svg) |
 | **Bohrplan Liegefläche — Randmaße** (1:10) | wo jede Schräglinie durch die Bohrungen die Brettkanten trifft, als Maß ab der Ecke unten links — Marken setzen, mit dem Lineal verbinden | [SVG](docs/zeichnungen/gezapft/bohrplan-randmasse.svg) |
 | **Bohrplan Rückwand R1** (1:10) | Lüftungslöcher in R1 im selben Muster, Hilfsraster und Randmaße auf einem Blatt, von hinten gesehen (Außenseite, Beifahrerseite links); Löcher an M1/M2 ausgelassen | [SVG](docs/zeichnungen/gezapft/bohrplan-r1.svg) |
+| **Schienenplan Seitenwände S1/S2** (1:5) | Innenseiten frontal, wie beim Anschrauben: Unterkante, Lochlinie und Oberkante jeder Schiene ab Oberkante B1, Länge ab Korpusfront, Seillöcher | [SVG](docs/zeichnungen/gezapft/schienen-s1-s2.svg) |
+| **Schienenplan Trennwand links M1** (1:5) | beide Seiten einzeln (zur linken Sektion, zur Mitte), Schienen der Gegenseite gestrichelt, Bleistiftstrich 150 mm über B1 | [SVG](docs/zeichnungen/gezapft/schienen-m1.svg) |
+| **Schienenplan Trennwand rechts M2** (1:5) | ebenso (zur rechten Sektion, zur Mitte) | [SVG](docs/zeichnungen/gezapft/schienen-m2.svg) |
 
 Sichtbare Kanten durchgezogen, verdeckte Kanten gestrichelt. **Rot hinterlegt** sind rechnerische Überschneidungen zweier Bauteile — Stellen, an denen der Plan so nicht baubar ist. **Grün** hinterlegt sind gewollte Überdeckungen: Die Zapfen der Wände stecken in Schlitzen und Aussparungen. Dieselben Blätter gibt es für die Rückfallvariante ohne Zapfen (`stumpf`, Ordner nebenan, im Viewer per Auswahlfeld).
 
-**Zum Drucken:** alle 11 Blätter einer Variante in Blattreihenfolge als ein PDF, DIN A3 quer — [gezapft](docs/zeichnungen/gezapft/werkzeichnungen.pdf) · [stumpf](docs/zeichnungen/stumpf/werkzeichnungen.pdf). Beim Drucken „Tatsächliche Größe“ (100 %) wählen, sonst stimmen die Maßstäbe nicht.
+**Zum Drucken:** alle 17 Blätter einer Variante in Blattreihenfolge als ein PDF, DIN A3 quer — [gezapft](docs/zeichnungen/gezapft/werkzeichnungen.pdf) · [stumpf](docs/zeichnungen/stumpf/werkzeichnungen.pdf). Beim Drucken „Tatsächliche Größe“ (100 %) wählen, sonst stimmen die Maßstäbe nicht.
 
 Neu erzeugen nach einer Maßänderung in `modell/parameter.json`:
 

@@ -24,7 +24,7 @@ index.html                 — viewer: tab "Dynamisch" (Three.js r128 via CDN), 
 modell/parameter.json      — single source of all build dimensions (mm)
 modell/modell.py           — derives every part as a box + overlap check → modell/modell.js
                               (stdlib only; generated file is committed)
-modell/zeichnungen.py      — build123d: 14 A3 sheets as SVG per corner variant plus
+modell/zeichnungen.py      — build123d: 17 A3 sheets as SVG per corner variant plus
                               werkzeichnungen.pdf (all sheets, for printing)
                               → docs/zeichnungen/ (committed)
 modell/cnc.py              — 2D DXF per board for a CNC routing service, dogbones +
@@ -207,7 +207,10 @@ down.
   grip, runner band), a sheet for the seat/table elements at 1:5
   (`elemente-c1-c3`, `zeichne_elemente()`: board and cheek flat with notch/tenon
   positions and overall sizes, plus a cross-section, for checking the milled
-  parts), every board on every sheet with its overall length and height
+  parts), three runner sheets at 1:5 at the end of the set (sheets 15–17, `schienen-s1-s2`,
+  `schienen-m1`, `schienen-m2`, `zeichne_schienenplan()`, idea 0019: each wall face seen
+  frontally, runners found by their x position via `schienen_an()`, bottom edge / hole line /
+  top edge from the top of `B1`, opposite-face runners dashed), every board on every sheet with its overall length and height
   dimensioned in addition to the chains (builder, 2026-11-15), an overview sheet
   "Bezeichnungen" (sheet 1: isometric view with board codes + table of every
   code and long name, `zeichne_uebersicht()`), all sheets merged into

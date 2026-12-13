@@ -347,7 +347,7 @@ Die Außenmember der Schienen werden auf die **Flächen** von Seitenwänden (S1/
 | Nicht trennbare Schiene (170 kg, „not separable“) | wird als Ganzes montiert, durch die Löcher der ausgezogenen Schiene; hinten nur mit langer Bit-Verlängerung oder Winkelaufsatz erreichbar. **Vor dem Verleimen an einer Wand trocken ausprobieren**, ggf. Schienen vor dem Aufsetzen von T1 montieren | Der Korpus ist sonst bei der Montage schon geschlossen |
 | Verschrauben | von innen nach außen anreißen, Schienen **paarweise** auf gleiche Höhe lehren (Reststück Multiplex als Abstandslehre) | 1 mm Höhenversatz im Paar blockiert den Vollauszug |
 
-**Montagetabelle** — Unterkante jeder Schiene, gemessen von der **Oberkante B1** (Abstandsklotz in dieser Höhe zuschneiden, Schiene daraufstellen, Vorderkante bündig zur Korpusfront):
+**Montagetabelle** — Unterkante jeder Schiene, gemessen von der **Oberkante B1** (Abstandsklotz in dieser Höhe zuschneiden, Schiene daraufstellen, Vorderkante bündig zur Korpusfront). Gezeichnet, je Wandfläche frontal mit Lochlinien: Schienenpläne [S1/S2](docs/zeichnungen/gezapft/schienen-s1-s2.svg) · [M1](docs/zeichnungen/gezapft/schienen-m1.svg) · [M2](docs/zeichnungen/gezapft/schienen-m2.svg) (Blätter 15–17):
 
 | Wandseite | Schiene | Unterkante über B1 | Band über B1 |
 |---|---|---|---|

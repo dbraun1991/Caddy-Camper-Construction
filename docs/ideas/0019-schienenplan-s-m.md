@@ -1,6 +1,6 @@
 # 0019: Schienenplan — Lage aller Schienen auf S1/S2 und M1/M2
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-13
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-13
 Quelle: Gespräch 2026-12-13 (Bauherr: weitere Ansicht in den statischen Zeichnungen, die die Lage der Schienen auf Seiten- und Trennwänden klar definiert, um sie an der richtigen Stelle anzubringen)
 Berührt: modell/zeichnungen.py, docs/zeichnungen/, index.html, README.md, List_of_Materials.md, AGENTS.md
 Konflikte: –
@@ -78,4 +78,27 @@ Keine. Drei Blätter statt einem, weil sechs Flächen mit Maßen in 1:5 nicht le
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-13, Runner**
+
+- `modell/zeichnungen.py`: `zeichne_schienenplan()` / `zeichne_schienenflaeche()`; `schienen_an()` ordnet die Schienen
+  allein über die Lage in x der Wandfläche zu und leitet daraus die Blickrichtung ab. Blattnummern über
+  `BLATT_ELEMENTE`, `BLATT_BOHRPLAN`, `BLATT_SCHIENEN`; Blattliste auf „Bezeichnungen“ jetzt dreizeilig.
+- `docs/zeichnungen/`: alle Blätter neu („von 17“), je Variante `schienen-s1-s2`, `schienen-m1`, `schienen-m2`, PDF neu.
+- `index.html`: drei neue Einträge im Reiter „Statisch“. `README.md`, `List_of_Materials.md` §H1, `AGENTS.md` nachgezogen.
+
+**Test:** `modell.py` 0 offene Überschneidungen (unverändert), `zeichnungen.py --png` und `cnc.py` laufen durch.
+
+**Kriterien:**
+
+- 1–5: an den PNGs geprüft (alle drei Blätter, beide Varianten), alle Werte gleich der Sollwerttabelle, auch direkt
+  aus dem Modell ausgelesen. `parameter.json` und `modell.py` unverändert. Der Strich 150 mm (§H1) steht als Konstante
+  im Skript, weil er kein Modellmaß ist; das Skript bricht ab, falls er die Schienen beider Seiten nicht mehr trennt.
+- 6–7: beide PDFs haben 17 Seiten, Blattliste endet links vom Schriftkopf, keine Überlappung auf den neuen Blättern.
+- 8: im Headless-Chrome geladen, alle drei Blätter in beiden Varianten, keine Skriptfehler (nur das fehlende
+  `favicon.ico` des lokalen Testservers).
+- 10: Geometrie aller 26 neu geschriebenen DXF mit dem alten Stand verglichen: gleich. Nur Zeitstempel und IDs waren
+  neu, deshalb `docs/cnc/` auf den alten Stand zurückgesetzt.
+
+**Nicht geprüft:** Papierausdruck.
+
+**Nebenbei gefunden:** [0020](0020-box-bretter-seilloch-masse.md).
