@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0021](0021-sitzschienen-1mm-hoeher.md) | Sitzbrettschienen C1/C2 1 mm höher, auf einer Unterlage | 8 | D1/D2 und alle DXF bleiben unverändert |
 
 ## In Arbeit
 

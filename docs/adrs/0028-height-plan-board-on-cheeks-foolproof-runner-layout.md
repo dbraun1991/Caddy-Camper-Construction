@@ -8,6 +8,7 @@ Amended the same day by [ADR 0029](0029-cheeks-sized-to-the-moving-runner-member
 board flush with the runner, cheeks end 2 mm above the 55 mm moving member
 (12.5 mm above the runner bottom), cheeks through-tenoned into the board, `D3`
 taller than `D1/D2`. The heights below are the state of this ADR.
+Amended 2026-12-13: the seat runners sit 1 mm above `B1` (see the amendment at the end).
 
 ## Context
 
@@ -101,3 +102,19 @@ Further facts gathered the same day:
 - `V14` (carrier cheeks) becomes six cheeks of 870 × 39.5 × 18 mm. Joining
   board and cheeks (glue + screws from above, or CNC tabs like the drawer
   bottoms) is not decided yet; `C1`–`C3` are not in a CNC job yet.
+
+## Amendment 2026-12-13: seat runners 1 mm above `B1`
+
+The builder wants the seat runners `C1`/`C2` 1 mm higher instead of standing
+directly on `B1` (idea 0021).
+
+- **Runner 1–77 mm above `B1`** (19–95 above the load floor), hole line at 39.
+  Seat board, cheeks and folding leg move up with it; the leg gets 1 mm longer.
+- **On a hard 1 mm strip that stays in** (aluminium or HPL, `V21`), over the full
+  runner length. With an open gap the screws alone would carry the seat load
+  that `B1` takes today. Cardboard or felt would compress.
+- **`D1/D2` and their runners do not move**, so the drawer boards and their DXF
+  stay as they are. The gaps between seat element and drawer, and between the
+  two runners, shrink from 5 to 4 mm, which still covers the ±0.5 mm runner
+  height tolerance. 4 mm is the new minimum there; no further shimming.
+- The middle section (`D3`, `C3`) is unchanged.
