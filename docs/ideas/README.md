@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0019](0019-schienenplan-s-m.md) | Schienenplan: Lage aller Schienen auf S1/S2 und M1/M2 | 8 | drei neue Blätter 15–17, 1:5, je Wandseite eine Ansicht |
 
 ## In Arbeit
 
