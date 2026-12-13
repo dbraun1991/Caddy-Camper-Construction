@@ -262,7 +262,8 @@ def bemassen(name, blatt, teile, p):
         uL = -W / 2
         blatt.mass((uL, c2[1][1]), (uL, c2[1][0]), 10, fmt(c2[1][1] - c2[1][0]))
         blatt.mass((uL, d2[1][1]), (uL, d2[1][0]), 10, fmt(d2[1][1] - d2[1][0]))
-        blatt.text(f"Spalt je {fmt(d2[1][0] - c2[1][1])}", uL - 200, (c2[1][0] + c2[1][1]) / 2, 2.4)
+        blatt.text(f"Spalt D1 ↔ C1: {fmt(d2[1][0] - c2[1][1])}", uL - 200, (c2[1][0] + c2[1][1]) / 2, 2.4)
+        blatt.text(f"Spalt T1 ↔ D1: {fmt(t1[1][0] - d2[1][1])}", uL - 200, (d2[1][1] + t1[1][0]) / 2, 2.4)
         wange = teil(teile, "C1-Wa")["box"]
         blatt.mass((uL, c2[1][1]), (uL, wange[1][0]), 20, " ")       # zu kurz für die Zahl: Text daneben
         blatt.text(f"C1/C2 mit Wangen {fmt(c2[1][1] - wange[1][0])}", uL - 200, wange[1][0] - 12, 2.4)
@@ -1567,7 +1568,7 @@ def zeichne_schienenflaeche(blatt, alle, p, id, seite):
 
     # Bezugslinie Oberkante B1 = 0
     blatt.linie(blatt.p(-25, 0), blatt.p(tiefe + 45, 0), ebene="bezug")
-    blatt.text("Oberkante B1 = 0", tiefe + 25, -20, 2.8, ausrichtung=links)
+    blatt.text("Oberkante B1 = 0", tiefe + 92, -20, 2.4, ausrichtung=links)   # neben den Pfeilen des schmalen Spalts
 
     # links: Unterkante / Lochlinie / Oberkante jeder Schiene, alle ab der Bezugslinie
     marken = []
@@ -1636,6 +1637,8 @@ def zeichne_schienenplan(variante, datei, titel, flaechen, nr, png=False):
         blatt.mitte = lage
         zeichne_schienenflaeche(blatt, alle, p, id, seite)
     trennwand = flaechen[0][0].startswith("M")
+    dicke = p["elemente"]["unterlage_sitzschiene"]                  # ADR 0028, Nachtrag 2026-12-13
+    unterlage = [f"C1/C2 auf {fmt(dicke)}-mm-Streifen (V21), bleibt drin."] if dicke else []
     hinweise = [
         "Jede Ansicht: Blick frontal auf die Fläche,",
         "wie beim Anschrauben. Achtung: Heckklappe",
@@ -1649,6 +1652,7 @@ def zeichne_schienenplan(variante, datei, titel, flaechen, nr, png=False):
         "",
         "Schienen paarweise mit Abstandsklotz auf",
         "gleiche Höhe lehren (Klotz = Unterkante).",
+        *unterlage,
         "",
         "Vorderste zwei Bohrungen je Schiene:",
         "M6 × 30 durchgeschraubt (V9).",
@@ -1778,7 +1782,7 @@ def zeichne_uebersicht(variante, png=False):
             blatt.text(teilzeile, x0 + 64, y, 2.5, papier=True, ausrichtung=links)
         vorher = g
         y -= 5.2
-    blatt.text("V1 … V17 Verbindungsmittel & Beschläge, G2 … G5 Ausstattung: List_of_Materials.md",
+    blatt.text("V1 … V21 Verbindungsmittel & Beschläge, G2 … G5 Ausstattung: List_of_Materials.md",
                x0, y - 1, 2.2, papier=True, ausrichtung=links)
     blatt.text("Links/rechts immer aus Fahrersicht (Blick nach vorn): links = Fahrerseite.",
                x0, y - 6, 2.2, papier=True, ausrichtung=links)

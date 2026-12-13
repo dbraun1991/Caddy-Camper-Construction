@@ -130,7 +130,8 @@ def _sektionen(p):
 def _einbauten(p):
     """Sitz-/Tischbretter, Schubladenkästen und Schienen (Höhenplan ADR 0028).
 
-    Sektion L/R von unten: Sitzschiene auf B1 mit Sitzbrett-Element (Wangen + Brett oben), Spalt, Kasten,
+    Sektion L/R von unten: Sitzschiene auf `unterlage_sitzschiene` (harter Streifen auf B1, ADR 0028 Nachtrag
+    2026-12-13) mit Sitzbrett-Element (Wangen + Brett oben), Spalt, Kasten,
     Spalt zu T1. Sektion M von unten: Kasten, Tischbrett-Element, Tischschiene 5 mm unter T1.
     Das Element reicht von der Brettoberkante (bündig mit dem 55-mm-Mittelteil, `ueberstand_mittelteil`)
     bis zur Wangen-Unterkante, `rand_lochreihe` unter der Lochreihe (ADR 0031). D1/D2 sind gleich hoch,
@@ -219,12 +220,19 @@ def _einbauten(p):
 
     baender = {}
     gleich = e["schubladenschiene"]["abstand_gleiche_seite"]   # Abstand zur Brettschiene an derselben Wand
-    # Seiten L/R: unten Sitzbrett-Element, darüber Schublade
+    # Seiten L/R: unten Sitzbrett-Element, darüber Schublade. Die Unterlage hebt nur C1/C2: Kasten und Schiene
+    # D1/D2 rechnen weiter ab B1 ohne Unterlage, sonst ändern sich die gefrästen Teile (ADR 0028, Nachtrag 2026-12-13)
+    yC = yB + e["unterlage_sitzschiene"]
+    luft_cd = e["mindestluft_sitz_schublade"]
     for nr, sid in ((1, "L"), (2, "R")):
-        baender[f"C{nr}"] = schienenpaar(sid, yB, "bretter", f"C{nr}")
-        brett_element(f"C{nr}", sek[sid], yB + wl, "sitz")
+        baender[f"C{nr}"] = schienenpaar(sid, yC, "bretter", f"C{nr}")
+        brett_element(f"C{nr}", sek[sid], yC + wl, "sitz")
         baender[f"D{nr}"] = kasten(f"D{nr}", sek[sid], yB + rhC + ue + sp,
-                                   y_min=baender[f"C{nr}"][1] + gleich)   # über der Sitzschiene, gleiche Wand
+                                   y_min=yB + rhC + gleich)   # über der Sitzschiene, gleiche Wand
+        for was, oben, unten in (("Schiene", baender[f"C{nr}"][1], baender[f"D{nr}"][0]),
+                                 ("Sitzbrett/Kasten", yC + rhC + ue, yB + rhC + ue + sp)):
+            assert unten - oben >= luft_cd - 1e-6, \
+                f"{was} C{nr} ↔ D{nr}: nur {round(unten - oben, 2)} mm Luft (mind. {luft_cd})"
     # Mitte: unten Schublade, oben Tischbrett-Element (hängt von oben, 5 mm unter T1)
     y_c3_schiene = H - sp - typ("C3")["hoehe"]     # Tischschiene 5 mm unter T1, das Brett liegt tiefer
     y_c3 = y_c3_schiene + wl                         # Wangen-Unterkante C3

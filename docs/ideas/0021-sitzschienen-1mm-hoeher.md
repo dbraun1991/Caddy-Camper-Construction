@@ -1,6 +1,6 @@
 # 0021: Sitzbrettschienen C1/C2 1 mm höher, auf einer Unterlage
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-13
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-13
 Quelle: Gespräch 2026-12-13 (Bauherr: unten anliegende Schienen 1 mm nach oben) → [ADR 0028](../adrs/0028-height-plan-board-on-cheeks-foolproof-runner-layout.md), Nachtrag 2026-12-13
 Berührt: modell/parameter.json, modell/modell.py, modell/modell.js, modell/zeichnungen.py, docs/zeichnungen/, List_of_Materials.md, Einkaufsliste.md, README.md, AGENTS.md
 Konflikte: ADR 0028 (Sitzschiene steht direkt auf B1) — gelöst: Nachtrag 2026-12-13, Entscheidung des Bauherrn
@@ -59,4 +59,32 @@ Keine. Der Bauherr montiert C1/C2 nach diesen Werten, auch bevor die Idee umgese
 
 ## Umsetzung
 
-(trägt der Runner ein)
+2026-12-13, Runner.
+
+**Geändert**
+- `modell/parameter.json`: `elemente.unterlage_sitzschiene` = 1 und `elemente.mindestluft_sitz_schublade` = 4, Hinweise nachgezogen.
+- `modell/modell.py`: Schienen, Brett, Wangen und Zapfen von C1/C2 rechnen ab B1 + Unterlage, das Bein folgt dem Brett.
+  D1/D2 rechnen weiter ab B1 ohne Unterlage. Neue Prüfung: mindestens 4 mm zwischen C und D an Schiene und Kasten.
+- `modell/zeichnungen.py`: Hinweis „C1/C2 auf 1-mm-Streifen (V21), bleibt drin“ auf den Schienenplänen; „Oberkante B1 = 0“
+  weiter rechts, weil die Pfeile des 1-mm-Maßes durchliefen. Vorderansicht: „Spalt je 5“ wurde zu „Spalt D1 ↔ C1: 4“ und
+  „Spalt T1 ↔ D1: 5“. Übersicht: „V1 … V21“ (stand noch auf V17).
+- `modell/modell.js` und `docs/zeichnungen/` neu erzeugt.
+- `List_of_Materials.md`, `Einkaufsliste.md`, `AGENTS.md`. `README.md` enthielt keine alten Werte und blieb unverändert.
+- V21 steht mit ~10 € als grobe Schätzung in der Einkaufsliste, Teilsumme und Gesamtbudget sind um 10 € nachgezogen.
+
+**Geprüft**
+1. Mit Unterlage 0 sind alle Modelldaten gleich dem alten Stand (bis auf den Parameterblock selbst).
+2. D1/D2: Kasten 88,5–315, Schiene 99–152, unverändert, ebenso D3/C3. Mit Unterlage 2 bricht `modell.py` ab
+   („Schiene C1 ↔ D1: nur 3 mm Luft“).
+3. `modell.py`: 112 Teile, 0 Überschneidungen, Klappbeine ausgeklappt 0. Aus dem Modell gelesen (über dem Ladeboden):
+   Schiene C1/C2 19–95, Brett 66,5–84,5, Wangen 42–66,5, Bein 416,5. Alle Sollwerte bestätigt.
+4. 26 DXF mit ezdxf gegen den letzten Commit verglichen: Geometrie identisch. `docs/cnc/` zurückgesetzt, dort wichen sonst
+   nur Datum und Zeitstempel ab.
+5. Beide PDFs haben 17 Seiten. Angesehen: `schienen-s1-s2` und `schienen-m1` (gezapft), `schienen-m2` (stumpf),
+   `elemente-c1-c3` und `bezeichnungen` (gezapft), Vorderansicht (beide). Werte 1 / 39 / 77 und Kette 1 + 76 + 4 + 53 + 168 stimmen,
+   keine Beschriftung liegt auf einer anderen. Enge Stellen auf der Vorderansicht gab es schon vorher → Idee 0022.
+6. / 7. V21 und alle Höhen nachgezogen, Suche nach den alten Werten in den Dokumenten ohne Treffer.
+8. Viewer in Headless-Chrome: Brett und Bein in Schlaf-, Bank-, Pack- und Fahrmodus 1 ausgemessen. Im Bankmodus reicht das
+   Bein von 66,5 bis −350 (Boden). Keine Skriptfehler, nur ein 404 für `favicon.ico` vom Testserver.
+
+**Nicht geprüft:** Papierausdruck, die übrigen neu erzeugten Blätter einzeln.

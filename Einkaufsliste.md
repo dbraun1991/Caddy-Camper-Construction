@@ -142,12 +142,14 @@ Gut **ein Drittel des Gesamtbudgets**. Beide aus derselben 850-mm-Serie ([ADR 00
 | V17 | Kistenbänder (T-Form), **bereits vorhanden** — 4 groß (Band 145 mm), 2 klein (Band 115 mm): 3 groß Deckplatte ↔ Klappbrett Rücksitz oben, klein–groß–klein zwischen den Klappbrettern unten (ADR 0037) | 6 Stk. | ~15 € ¹ |
 | V19 | Reepschnur 8 mm, statisch, Seil-Verankerung an den Rücksitz-Ösen (ADR 0016) — gebraucht 2 × ca. 1,5 m; online nur als 50-m-Rolle gefunden: [Edelrid PES Cord 8 mm, Bergfreunde](https://www.bergfreunde.de/edelrid-pes-cord-8mm-reepschnur/) ab 71,96 € (Preisstand 2026-12-11) — Meterware im Bergsportladen vor Ort ist meist deutlich günstiger, Preis nicht belegt | 3 m | ~72 € ⁴ |
 | V20 | Schraubkarabiner (Kletterkarabiner mit Verschluss), z. B. [Salewa HMS Screw G2, Sport-Conrad](https://www.sport-conrad.com/produkte/salewa/screw-g2.html) 12,70 € (Preisstand 2026-12-11) | 2 Stk. | ~25 € ⁴ |
-| | | **Teilsumme** | **~251 €** |
+| V21 | Unterlage Sitzschienen C1/C2: Streifen 870 × ca. 19 × 1 mm, hart (Alu oder HPL) | 4 Stk. | ~10 € ⁵ |
+| | | **Teilsumme** | **~261 €** |
 
 ¹ V15/V16/V17 am 2026-10-17 ergänzt — grobe Schätzung, Quellen noch nicht geprüft.  
 ² V9 (M6 statt M5) und V18 am 2026-11-12 nach dem Datenblatt der 170-kg-Schiene geändert bzw. ergänzt ([ADR 0028](docs/adrs/0028-height-plan-board-on-cheeks-foolproof-runner-layout.md)) — grobe Schätzung.  
 ³ V3/V10: Menge am 2026-12-11 gesenkt (Seil statt Winkel an den Rücksitz-Ösen, [ADR 0016](docs/adrs/0016-rear-lashing-eyes-carry-the-hold-down.md), Nachtrag), Preis unverändert vom Preisstand Oktober 2026 (für weniger Stück eher etwas günstiger).  
-⁴ V19/V20 am 2026-12-11 neu, Preise an dem Tag aus den verlinkten Shops — eigener Preisstand, der Preisstand oben gilt für die übrigen Zeilen. V19 ist mit der ganzen 50-m-Rolle gerechnet (vorsichtig).
+⁴ V19/V20 am 2026-12-11 neu, Preise an dem Tag aus den verlinkten Shops — eigener Preisstand, der Preisstand oben gilt für die übrigen Zeilen. V19 ist mit der ganzen 50-m-Rolle gerechnet (vorsichtig).  
+⁵ V21 am 2026-12-13 neu ([ADR 0028](docs/adrs/0028-height-plan-board-on-cheeks-foolproof-runner-layout.md), Nachtrag) — grobe Schätzung, Preis nicht recherchiert.
 
 ---
 
@@ -178,11 +180,11 @@ Gut **ein Drittel des Gesamtbudgets**. Beide aus derselben 850-mm-Serie ([ADR 00
 |---|---|---|---|
 | Holz + Zuschnitt | 390 € | 467 € | 571 € |
 | Schienen | 501 € | 501 € | 501 € |
-| Befestigungsmaterial | 251 € | 251 € | 251 € |
+| Befestigungsmaterial | 261 € | 261 € | 261 € |
 | Ausbau / Sonstiges | 135 € | 230 € | 680 € |
-| **Summe** | **~1.275 €** | **~1.450 €** | **~2.005 €** |
+| **Summe** | **~1.285 €** | **~1.460 €** | **~2.015 €** |
 | + Puffer 10 % (Verschnitt, Nachkauf, Versand) | ~130 € | ~145 € | ~200 € |
-| **Gesamt** | **~1.405 €** | **~1.595 €** | **~2.205 €** |
+| **Gesamt** | **~1.415 €** | **~1.605 €** | **~2.215 €** |
 
 ### Realistische Planungsgröße: **~1.600 €**
 
@@ -203,6 +205,6 @@ Die kommerzielle Alternative [Moonbox 111](https://www.moonbox.de/products/moonb
 Die Montagereihenfolge in [§H](./List_of_Materials.md#montagereihenfolge) gibt die Kaufreihenfolge vor — der fertige Korpus liefert das verbindliche Innenmaß, nicht die Zeichnung:
 
 1. **Jetzt:** Holz 18 mm + 12 mm mit Zuschnitt (oder die 18-mm-Teile CNC-gefräst, §1), Leim, Dübel, Schrauben V1/V2/V7, Winkel V3, Spanngurte V11 → Korpus bauen, die Seillöcher in S1/S2 vor dem Verleimen bohren
-2. **Schienen** E1 (3 Paare) + E2 (3 Paare), Durchsteckschrauben V9 → Arretierung und Stärke prüfen, einmessen und montieren (Bretter C1–C3 kommen aus dem CNC-Auftrag der Schubladen)
+2. **Schienen** E1 (3 Paare) + E2 (3 Paare), Durchsteckschrauben V9, Unterlagestreifen V21 → Arretierung und Stärke prüfen, einmessen und montieren (Bretter C1–C3 kommen aus dem CNC-Auftrag der Schubladen)
 3. **Für den Einbau im Fahrzeug:** Reepschnur V19 und Schraubkarabiner V20 für die Rücksitz-Ösen (Seil durch die zwei Löcher in S1/S2, Länge am Auto mit Knoten einstellen, ADR 0016, Nachtrag 2026-12-11); M8-Sätze V10 nur für die optionalen Heckklappen-Ösen (Gewinde erst am Auto prüfen)
 4. **Zuletzt:** Matratze G1 + Bezug G2 — erst messen, wenn die Liegefläche real liegt; Scharniere V17, Gurtschlaufen V15 und Ausgleich V16 beim Anpassen von F1/F2 im Fahrzeug

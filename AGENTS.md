@@ -363,12 +363,15 @@ down.
     Still open: hole size of the 80 kg runner. The 170 kg lock does
     hold when extended (builder, 2026-11-12).
     Drawer runners (user, 2026-11-12, "narrenkompatibel"): outer `D1/D2` runner
-    as low as possible but ≥ 5 mm above the seat runner (99–152, windows
+    as low as possible but ≥ 5 mm above the seat runner, computed without its shim (99–152, windows
     above), middle `D3` as high as possible but ≥ 5 mm under the `C3` runner
     (181–234, hole grid below; `abstand_gleiche_seite`), whole mm. On `M1/M2`
     the outer-section face has every runner below 134 mm
     above `B1`, the middle face every runner above 163 mm; `modell.py` asserts ≥ 10 mm to the opposite face, so the M6
     through-bolts (V9, M6 × 30) land on bare wall. Mounting table in §H1.
+    Seat runners `C1/C2` sit 1 mm above `B1` (19–95) on a hard strip `V21` that stays in (ADR 0028
+    amendment 2026-12-13, idea 0021, `elemente.unterlage_sitzschiene`; 0 = directly on `B1`). It lifts only the
+    seat elements; `D1/D2` and all DXF stay, so 4 mm remain between `C` and `D` (`mindestluft_sitz_schublade`, asserted).
   - ~~Drawer fronts (inset vs. overlay) and the front-panel overlaps~~ —
     resolved by [ADR 0027](docs/adrs/0027-no-drawer-front-panels-box-front-with-grip-cut-out.md)
     (2026-11-12): no front panels at all; full-width panels would have blocked

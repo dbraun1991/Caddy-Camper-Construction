@@ -45,7 +45,7 @@
     "waende": ["S1", "S2"],
     "durchmesser": 20,
     "z": 866,
-    "_z": "Lochmitte ab Heckende (z = 0): im freien Streifen hinter der eingefahrenen Schublade (bis 846,5) und vor R1 (ab 882), Schienen enden bei 850 (Schublade) bzw. 870 (Sitz, bis 94 hoch)",
+    "_z": "Lochmitte ab Heckende (z = 0): im freien Streifen hinter der eingefahrenen Schublade (bis 846,5) und vor R1 (ab 882), Schienen enden bei 850 (Schublade) bzw. 870 (Sitz, bis 95 hoch)",
     "hoehen": [180, 280],
     "_hoehen": "Lochmitten über dem Ladeboden (y in Welt-Koordinaten); beide über der Schubladenschiene (y 99–152), damit eine von Hand etwas weiter hinten montierte Schiene nicht ins Loch läuft (Idee 0017)",
     "abstand_teile": 5,
@@ -123,6 +123,10 @@
     "rand_lochreihe": 15,
     "_rand_lochreihe": "Holz unter der Lochmitte der 170-kg-Schiene in der Wange: ~3 × Schraubendurchmesser (5 mm, V18), damit die Schraube nicht zum Rand ausbricht. Seit ADR 0031 endet die Wange genau hier (23 mm über der Schienen-Unterkante, Wange 24,5 mm)",
     "spalt_hoehe": 5,
+    "unterlage_sitzschiene": 1,
+    "_unterlage_sitzschiene": "Die Schienen C1/C2 sitzen so viel über B1, auf einem harten Streifen (V21), der drin bleibt und die Last auf B1 überträgt (ADR 0028, Nachtrag 2026-12-13). Hebt nur C1/C2 samt Brett, Wangen, Zapfen und Bein; D1/D2 bleiben, die Unterlage geht von der Luft dazwischen ab. 0 = Schiene direkt auf B1",
+    "mindestluft_sitz_schublade": 4,
+    "_mindestluft_sitz_schublade": "So viel bleibt zwischen C1/C2 und D1/D2 mindestens, an den Schienen und zwischen Sitzbrett und Kasten — sonst bricht modell.py ab (ADR 0028, Nachtrag 2026-12-13)",
     "schubladenschiene": {
       "_hinweis": "Lage der Schubladenschiene am Kasten (ADR 0028): Außenschubladen D1/D2 so tief wie möglich (Platz für Fenster darüber), Mitte D3 so hoch wie möglich (Lochraster darunter). An M1/M2 liegen so alle Schienen der Außensektion unten, alle der Mitte oben. Höhen auf ganze mm gerundet (Abstandsklötze)",
       "aussen": "unten",
@@ -130,7 +134,7 @@
       "abstand_kasten": 5,
       "mindestabstand_gegenseite": 10,
       "abstand_gleiche_seite": 5,
-      "_abstand_gleiche_seite": "Schubladenschiene mindestens so weit von der Brettschiene an derselben Wandseite (D1/D2 über C1/C2, D3 unter C3)"
+      "_abstand_gleiche_seite": "Schubladenschiene mindestens so weit von der Brettschiene an derselben Wandseite (D1/D2 über C1/C2, D3 unter C3). Bei C1/C2 ohne `unterlage_sitzschiene` gerechnet, die geht davon ab"
     },
     "spiel_seitlich": 1,
     "vorstand_front": 1.5,
